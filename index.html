@@ -579,7 +579,6 @@ textarea{resize:none;height:64px}
       <div>
         <h2>창업 문의</h2>
         <p>예비 점주님의 희망 지역과 연락처를 남겨 주세요. 작성하신 내용은 메일로 전달되며, 가맹 모집을 시작하면 문의해 주신 순서대로 먼저 안내드리겠습니다.</p>
-          <p class="mailto">메일 문의 <a href="mailto:lohnt@naver.com">lohnt@naver.com</a></p>
       </div>
       <img src="assets/char-cheese.svg" alt="" aria-hidden="true">
     </div>
@@ -614,7 +613,7 @@ textarea{resize:none;height:64px}
       </div>
       <!-- 연락처, 이메일, 개인정보보호 책임자는 확정 후 추가 -->
       <p class="corp"><img class="klogan" src="assets/klogan.png" alt="Klogän"><b>케이 로건(Logan)</b> <span class="nowrap">대표자 이성일</span><span class="nowrap">사업자등록번호 301-37-28983</span></p>
-      <p><span class="nowrap">경기도 의정부시 신흥로 265, 5층</span><span class="nowrap">창업 문의 <a class="mail" href="mailto:lohnt@naver.com">lohnt@naver.com</a></span></p>
+      <p><span class="nowrap">경기도 의정부시 신흥로 265, 5층</span></p>
       <p><span>© 2026 BULKKAE. All rights reserved.</span></p>
     </div>
 
@@ -772,7 +771,7 @@ f.addEventListener('submit',e=>{
   const v=k=>(f[k].value||'').trim()||'-';
   const body=`성함: ${v('name')}\n연락처: ${v('phone')}\n희망 창업 지역: ${v('area')}\n외식업 운영 경험: ${v('exp')}\n\n문의하실 내용:\n${v('msg')}`;
   location.href='mailto:lohnt@naver.com?subject='+encodeURIComponent('[불깨 창업 문의] '+v('name'))+'&body='+encodeURIComponent(body);
-  done.textContent='메일 앱이 열리면 보내기를 눌러 주세요. 메일 앱이 열리지 않으면 lohnt@naver.com으로 보내 주세요.';
+  done.textContent='메일 앱이 열리면 보내기를 눌러 주세요.';
 });
 }
 </script>
