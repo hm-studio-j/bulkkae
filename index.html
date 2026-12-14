@@ -601,7 +601,7 @@ textarea{resize:none;height:64px}
       <p class="done" id="done" role="status"></p>
     </form>
 
-    <div class="pol"><a href="#">이용약관</a><a href="#">개인정보처리방침</a></div>
+    <div class="pol"><a href="#">이용약관</a><a href="privacy.html">개인정보처리방침</a></div>
 
     <div class="info">
       <div class="row1">
@@ -611,9 +611,8 @@ textarea{resize:none;height:64px}
           <a class="handle" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">@bulkkae_official</a>
         </div>
       </div>
-      <!-- 연락처, 이메일, 개인정보보호 책임자는 확정 후 추가 -->
       <p class="corp"><img class="klogan" src="assets/klogan.png" alt="Klogän"><b>케이 로건(Logan)</b> <span class="nowrap">대표자 이성일</span><span class="nowrap">사업자등록번호 301-37-28983</span></p>
-      <p><span class="nowrap">경기도 의정부시 신흥로 265, 5층</span></p>
+      <p><span class="nowrap">경기도 의정부시 신흥로 265, 5층</span><span class="nowrap">이메일 <a class="mail" href="mailto:klog12080@gmail.com">klog12080@gmail.com</a></span></p>
       <p><span>© 2026 BULKKAE. All rights reserved.</span></p>
     </div>
 
@@ -770,7 +769,7 @@ f.addEventListener('submit',e=>{
   if(!f.agree.checked){done.textContent='개인정보 수집과 이용에 동의해 주세요.';return}
   const v=k=>(f[k].value||'').trim()||'-';
   const body=`성함: ${v('name')}\n연락처: ${v('phone')}\n희망 창업 지역: ${v('area')}\n외식업 운영 경험: ${v('exp')}\n\n문의하실 내용:\n${v('msg')}`;
-  location.href='mailto:lohnt@naver.com?subject='+encodeURIComponent('[불깨 창업 문의] '+v('name'))+'&body='+encodeURIComponent(body);
+  location.href='mailto:klog12080@gmail.com?subject='+encodeURIComponent('[불깨 창업 문의] '+v('name'))+'&body='+encodeURIComponent(body);
   done.textContent='메일 앱이 열리면 보내기를 눌러 주세요.';
 });
 }
