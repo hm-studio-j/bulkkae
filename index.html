@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://bulkkae.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="갓 모양 용기에 담긴 불깨 떡볶이 3종과 불깨 로고">
+<meta property="og:image:alt" content="갓 모양 용기에 담긴 불깨 떡볶이와 불깨 로고">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="불깨 BULKKAE | 갓 쓴 도깨비의 떡볶이">
@@ -126,8 +126,9 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-menu .head{position:absolute;left:160px;top:140px;width:1600px;display:flex;justify-content:space-between;align-items:end}
 .s-menu .head .lead{font-size:18px;text-align:right;width:520px}
 .s-menu .photo{position:absolute;left:160px;top:318px;width:1600px;height:400px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.s-menu .photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.s-menu .items{position:absolute;left:160px;top:718px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.s-menu .photo picture{display:block;width:100%;height:100%}
+.s-menu .photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.s-menu .items{position:absolute;left:160px;top:718px;width:1600px;display:grid;grid-template-columns:repeat(2,1fr);border-bottom:2px solid var(--ink)}
 .s-menu .items div{padding:26px 0 28px;text-align:center;border-right:1px solid var(--line)}
 .s-menu .items div:last-child{border-right:0}
 .s-menu .items h3{font-size:30px}
@@ -387,7 +388,7 @@ textarea{resize:none;height:64px}
   .s-ask .map{display:none!important}
 }
 @media (max-width:1100px) and (min-width:700px){
-  .s-menu .items{grid-template-columns:repeat(3,1fr)}
+  .s-menu .items{grid-template-columns:repeat(2,1fr)}
   .s-menu .items div{border-bottom:0;border-right:1px solid var(--line)}
   .s-menu .items div:last-child{border-right:0}
   .s-start .flow{grid-template-columns:repeat(4,1fr)}
@@ -456,13 +457,12 @@ textarea{resize:none;height:64px}
         <h2 class="h2">시그니처 떡볶이</h2>
         <p class="lead cupnote">컵에 챙 모양 홀더를 끼우면 전통 갓의 실루엣이 됩니다.<br>바깥은 블랙, 안쪽은 화이트라 떡볶이의 붉은색이 그대로 드러납니다.</p>
       </div>
-      <p class="lead">떡 3종과 소스 2종에서 하나씩 고릅니다.<br>현장 조리 메뉴는 1인분 280g 기준입니다.</p>
+      <p class="lead">메뉴 2종과 소스 2종에서 하나씩 고릅니다.<br>현장 조리 메뉴는 1인분 280g 기준입니다.</p>
     </div>
-    <div class="photo"><img src="assets/menu-three.webp" alt="갓 모양 용기에 담긴 옹심이 치즈, 대왕치즈, 가래떡 떡볶이"></div>
+    <div class="photo"><picture><source media="(max-width:1100px), (max-height:620px)" srcset="assets/menu-three-m.webp"><img src="assets/menu-three.webp" alt="갓 모양 용기에 담긴 불깨 치즈볼과 대왕치즈 떡볶이"></picture></div>
     <div class="items">
-      <div><h3>옹심이 치즈</h3><p class="p">9,900원</p><p class="d">동그란 떡 안에 치즈가 들어 있습니다.</p></div>
-      <div><h3>대왕치즈</h3><p class="p">13,900원</p><p class="d">굵은 떡을 가르면 치즈가 늘어납니다.</p></div>
-      <div><h3>가래떡</h3><p class="p">8,900원</p><p class="d">쫀득한 가래떡 그대로의 맛입니다.</p></div>
+      <div><h3>치즈볼</h3><p class="p">9,900원</p><p class="d">치즈가 든 동그란 떡 3개입니다.</p></div>
+      <div><h3>대왕치즈</h3><p class="p">9,900원</p><p class="d">굵은 떡을 가르면 치즈가 늘어납니다.</p></div>
     </div>
     <div class="more">
       <div class="sauce"><b>소스</b><span>기본맛</span><span class="hot">엄청 매운맛</span></div>
@@ -564,7 +564,7 @@ textarea{resize:none;height:64px}
       <dl>
         <div><dt>지금 바로 창업할 수 있나요?</dt><dd>아직은 어렵습니다. 팝업과 파일럿 매장 검증, 정보공개서 등록을 마친 뒤 모집을 시작합니다.</dd></div>
         <div><dt>창업 비용은 얼마인가요?</dt><dd>메뉴 구성과 매장 규격이 정해진 뒤 산정합니다. 확정된 비용은 모집 시작 후 정보공개서로 안내드립니다.</dd></div>
-        <div><dt>어떤 메뉴를 판매하나요?</dt><dd>옹심이 치즈, 대왕치즈, 가래떡 시그니처 3종과 냉동 밀키트가 기본입니다. 토핑 선택형 메뉴는 개발하고 있습니다.</dd></div>
+        <div><dt>어떤 메뉴를 판매하나요?</dt><dd>치즈볼과 대왕치즈 시그니처 2종, 냉동 밀키트가 기본입니다. 토핑 선택형 메뉴는 개발하고 있습니다.</dd></div>
         <div><dt>창업 문의를 남기면 계약이 되나요?</dt><dd>아닙니다. 모집 소식을 먼저 받아 보시는 문의이며, 계약이나 비용 부담과는 관계가 없습니다.</dd></div>
       </dl>
     </div>
