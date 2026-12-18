@@ -156,6 +156,17 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .note{font-size:15px;color:#777;margin-top:18px}
 
 /* 해외 스크린 */
+.s-booth{background:var(--ink);color:var(--paper)}
+.s-booth .h2{position:absolute;left:160px;top:176px}
+.s-booth .h2 b{display:block;font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.04em;color:var(--red);margin-bottom:14px}
+.s-booth .lead{position:absolute;left:976px;top:214px;width:784px;color:#CFCAC0;font-size:19px}
+.s-booth .wall{position:absolute;left:160px;top:372px;width:1600px;height:544px;margin:0;border-radius:var(--r);overflow:hidden;background:#C9CACC;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.s-booth .wall img{width:100%;height:100%;object-fit:cover;object-position:center}
+.s-booth .foot-row{position:absolute;left:160px;top:952px;width:1600px;display:flex;justify-content:space-between;align-items:center}
+.s-booth .note{margin:0;color:#8E897F}
+.s-booth .see{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;padding:10px 20px;border:1.5px solid var(--paper);border-radius:999px;transition:.2s}
+.s-booth .see svg{width:18px}
+.s-booth .see:hover{background:var(--paper);color:var(--ink)}
 .s-screen{background:var(--ink);color:var(--paper)}
 .s-screen .h2{position:absolute;left:160px;top:230px}
 .s-screen .cities{position:absolute;left:160px;top:350px;width:784px}
@@ -335,6 +346,13 @@ textarea{resize:none;height:64px}
   .s-store th{width:72px}
   .s-store th,.s-store td{padding:14px 0}
 
+  .s-booth .h2 b{font-size:14px;margin-bottom:8px}
+  .s-booth .lead{margin:14px 0 24px;font-size:16px}
+  .s-booth .wall{aspect-ratio:1666/566;box-shadow:none}
+  .s-booth .wall img{height:100%}
+  .s-booth .foot-row{flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px}
+  .s-booth .note{font-size:13px}
+  .s-booth .see{font-size:15px}
   .s-screen .cities{margin:20px 0 28px}
   .s-screen .city b{font-size:clamp(48px,14vw,96px)}
   .s-screen .city span{font-size:15px}
@@ -502,6 +520,18 @@ textarea{resize:none;height:64px}
   </div>
 </section>
 
+<section class="sec s-booth" id="booth" data-label="팝업 부스" data-cat="store" data-dark>
+  <div class="stage">
+    <h2 class="h2"><b>POP-UP BOOTH</b>도깨비 기와 부스</h2>
+    <p class="lead">잠실 롯데월드몰 팝업 부스의 외벽 그래픽입니다.<br>은색 벽에 기와 처마를 두르고, 불꽃 속 치즈볼과 대왕치즈를 크게 그렸습니다.</p>
+    <figure class="wall"><img src="assets/promo/booth-rear.jpg" alt="기와 처마 아래 불꽃 속 치즈볼과 대왕치즈 떡볶이, 소나무와 불깨 로고를 그린 부스 후면 외벽 시안"></figure>
+    <div class="foot-row">
+      <p class="note">부스 외벽 그래픽은 디자인 시안입니다. 실측과 시공 일정에 맞춰 확정합니다.</p>
+      <a class="see" href="promo.html#booth">부스·패키지 디자인 더 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="sec s-screen" id="screen" data-label="해외 스크린" data-cat="promo" data-dark>
   <div class="stage">
     <h2 class="h2">세계의 대형 스크린에 불깨를</h2>
@@ -631,7 +661,7 @@ textarea{resize:none;height:64px}
     <div class="map">
       <div><h4>브랜드</h4><a href="#brand">불깨 이야기</a></div>
       <div><h4>메뉴</h4><a href="#menu">시그니처 떡볶이</a><a href="#menu">냉동 밀키트</a></div>
-      <div><h4>매장</h4><a href="#store">잠실 팝업</a></div>
+      <div><h4>매장</h4><a href="#store">잠실 팝업</a><a href="#booth">팝업 부스</a></div>
       <div><h4>홍보</h4><a href="#screen">해외 스크린</a><a href="#promo">홍보 계획</a></div>
       <div><h4>창업 안내</h4><a href="#start">창업 절차</a><a href="#faq">자주 묻는 질문</a><a href="#ask">창업 문의</a></div>
     </div>

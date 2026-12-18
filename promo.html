@@ -79,6 +79,10 @@ p{text-wrap:pretty}
 .slot.wide{grid-column:span 2;aspect-ratio:auto}
 .slot.photo img{object-fit:cover;padding:0}
 .slot.wide.photo img{height:auto}
+.slot.fill{aspect-ratio:auto;min-height:240px}
+.slot.full{grid-column:1/-1;aspect-ratio:auto}
+.slot.full img{height:auto;max-height:620px;padding:28px}
+.slot.full.photo img{max-height:none;padding:0}
 .slot.empty{background:transparent;border:1.5px dashed #BDB6A8;flex-direction:column;gap:8px;color:#9A938A;font-size:15px;font-weight:600}
 .slot.empty svg{width:28px;opacity:.7}
 .dark .slot{border-color:#333}
@@ -121,7 +125,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 
 <section class="head">
   <h1>홍보 이미지</h1>
-  <p>불깨를 알리는 화면과 현장을 모았습니다.<br>시안은 실제 집행 이미지로 순서대로 바꿔 갑니다.</p>
+  <p>불깨를 알리는 화면과 현장, 매장과 패키지 디자인을 모았습니다.<br>시안은 실제 집행 이미지로 순서대로 바꿔 갑니다.</p>
 </section>
 
 <nav class="tabs" aria-label="홍보 항목">
@@ -131,6 +135,9 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
   <a href="#outdoor">국내 옥외광고</a>
   <a href="#heebab">전속 모델 히밥</a>
   <a href="#community">숏폼과 지역 커뮤니티</a>
+  <a href="#booth">팝업 부스</a>
+  <a href="#package">패키지</a>
+  <a href="#goods">스티커</a>
 </nav>
 
 <main>
@@ -211,6 +218,41 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
     <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>이미지 준비 중</div>
     <div class="slot empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg>이미지 준비 중</div>
   </div>
+</section>
+
+<section class="group dark" id="booth">
+  <header>
+    <h2><b>POP-UP BOOTH</b>도깨비 기와 부스</h2>
+    <p>잠실 롯데월드몰 팝업 부스의 외벽 그래픽입니다.<br>은색 벽에 기와 처마를 두르고 검정·빨강·흰색 세 가지 색만 씁니다.</p>
+  </header>
+  <div class="grid">
+    <figure class="slot full photo"><img src="assets/promo/booth-rear.jpg" alt="기와 처마 아래 불꽃 속 치즈볼과 대왕치즈 떡볶이, 소나무와 불깨 로고를 그린 부스 후면 외벽 시안" loading="lazy"></figure>
+    <figure class="slot full photo"><img src="assets/promo/booth-front.jpg" alt="주문하는 곳과 받는 곳 안내, 앉은 도깨비와 달리는 도깨비, 소나무와 불깨 로고를 그린 부스 전면 외벽 시안" loading="lazy"></figure>
+  </div>
+  <p class="note">부스 외벽 이미지는 디자인 시안입니다. 실측과 시공 일정에 맞춰 확정합니다.</p>
+</section>
+
+<section class="group" id="package">
+  <header>
+    <h2>패키지</h2>
+    <p>갓 쓴 도깨비와 불깨 붓글씨 로고를 은색 파우치와 쇼핑백에 담았습니다.</p>
+  </header>
+  <div class="grid">
+    <figure class="slot wide"><img src="assets/promo/pack-bag.jpg" alt="떡을 든 도깨비와 소나무 그래픽을 입힌 은색 불깨 쇼핑백 앞뒤 시안" loading="lazy"></figure>
+    <figure class="slot fill"><img src="assets/promo/pack-pouch.jpg" alt="불깨 로고와 떡을 든 도깨비를 그린 대왕치즈떡 밀키트 파우치 두 가지 맛 시안" loading="lazy"></figure>
+  </div>
+  <p class="note">패키지 이미지는 디자인 시안입니다. 냉동 밀키트는 출시 일정이 정해지면 안내드립니다.</p>
+</section>
+
+<section class="group" id="goods">
+  <header>
+    <h2>스티커</h2>
+    <p>도깨비와 갓, 장독대, 소나무, 잠실 롯데월드타워까지 불깨 그래픽을 스티커로 만들었습니다.</p>
+  </header>
+  <div class="grid">
+    <figure class="slot full"><img src="assets/promo/goods-sticker.jpg" alt="도깨비, 갓, 태극, 장독대, 떡, 롯데월드타워와 남산타워를 담은 불깨 스티커 시트 시안" loading="lazy"></figure>
+  </div>
+  <p class="note">스티커 이미지는 디자인 시안입니다.</p>
 </section>
 
 </main>
