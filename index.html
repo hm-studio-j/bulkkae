@@ -89,8 +89,8 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-hero .btn{display:inline-flex;align-items:center;gap:14px;font-size:18px;font-weight:700;padding:15px 28px;border:2px solid var(--ink);border-radius:999px;transition:.2s}
 .s-hero .btn:hover{background:var(--ink);color:var(--paper)}
 .s-hero .btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-.s-hero .insta{background:var(--ink);color:var(--paper)}
-.s-hero .insta:hover{background:var(--red);border-color:var(--red)}
+.s-hero .insta,.s-hero .tiktok{background:var(--ink);color:var(--paper)}
+.s-hero .insta:hover,.s-hero .tiktok:hover{background:var(--red);border-color:var(--red)}
 .btn svg,.go svg{width:20px}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 @media (prefers-reduced-motion:no-preference) and (min-width:1101px) and (min-height:621px){
@@ -248,13 +248,18 @@ textarea{resize:none;height:64px}
 .s-ask .info .sns svg{width:20px}
 .s-ask .info .sns .handle{width:auto;height:auto;border-radius:0;background:none;color:#A9A49A;font-size:15px;margin-left:4px}
 .s-ask .info .sns .handle:hover{color:var(--paper)}
+.s-ask .info .sns .handle+a{margin-left:16px}
 .s-ask .info b{color:var(--paper);font-weight:700}
 .s-ask .info .corp{display:flex;align-items:center;flex-wrap:wrap}
 .s-ask .info .corp b{margin-right:16px}
 .s-ask .info .klogan{height:22px;width:auto;margin-right:14px;filter:invert(1) brightness(1.9)}
 .s-ask .info .mail{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 .s-ask .info span{margin-right:16px}
-.s-ask .map{position:absolute;left:976px;top:820px;width:784px;display:grid;grid-template-columns:repeat(4,104px) 1fr;column-gap:32px}
+.s-ask .map{position:absolute;left:976px;top:820px;width:560px;display:grid;grid-template-columns:repeat(5,auto);justify-content:start;column-gap:28px}
+.s-ask .qrs{position:absolute;left:1568px;top:820px;width:192px;display:flex;gap:16px}
+.s-ask .qrs a{display:block;width:88px;text-align:center;font-size:13px;font-weight:700;color:#A9A49A;line-height:1}
+.s-ask .qrs a:hover{color:var(--paper)}
+.s-ask .qrs img{display:block;width:88px;height:88px;border-radius:8px;margin-bottom:10px}
 .s-ask .map h4{font-size:17px;color:var(--paper);font-weight:700;margin-bottom:14px}
 .s-ask .map a{display:block;font-size:15px;color:#A9A49A;line-height:2;white-space:nowrap}
 .s-ask .map a:hover{color:var(--paper)}
@@ -385,7 +390,11 @@ textarea{resize:none;height:64px}
   .s-ask .info .row1 img{width:150px}
   .s-ask .info p span{display:block;margin-right:0}
   .s-ask .info .corp span{flex-basis:100%}
-  .s-ask .map{display:none!important}
+  .s-ask .map,.s-ask .qrs{display:none!important}
+}
+@media (max-width:480px){
+  .s-hero .sns-btn{width:46px;height:46px;padding:0;justify-content:center;flex:none}
+  .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
 @media (max-width:1100px) and (min-width:700px){
   .s-menu .items{grid-template-columns:repeat(2,1fr)}
@@ -425,10 +434,11 @@ textarea{resize:none;height:64px}
     <img class="mark" src="assets/logo-brush.svg" alt="불깨 붓글씨 로고">
     <div class="copy">
       <p class="t1">갓 쓴 도깨비의 떡볶이, 불깨</p>
-      <p class="t2">2027년 2월 잠실 롯데월드몰 팝업 오픈 예정!</p>
+      <p class="t2">2027년 2월 1일 잠실 롯데월드몰 팝업 오픈 예정!</p>
       <div class="btns">
         <a class="btn" href="#ask">창업 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        <a class="btn insta" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 인스타그램</a>
+        <a class="btn insta sns-btn" href="https://www.instagram.com/bulkkae_official/" aria-label="불깨 인스타그램" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> <span>인스타그램</span></a>
+        <a class="btn tiktok sns-btn" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg> <span>틱톡</span></a>
       </div>
     </div>
   </div>
@@ -465,7 +475,7 @@ textarea{resize:none;height:64px}
       <div><h3>대왕치즈</h3><p class="p">9,900원</p><p class="d">굵은 떡을 가르면 치즈가 늘어납니다.</p></div>
     </div>
     <div class="more">
-      <div class="sauce"><b>소스</b><span>기본맛</span><span class="hot">엄청 매운맛</span></div>
+      <div class="sauce"><b>소스</b><span>기본맛</span><span class="hot">강렬한맛</span></div>
       <div class="kit">
         <img src="assets/mealkit.webp" alt="불깨 냉동 밀키트 포장">
         <div><h3>냉동 밀키트</h3><p>떡과 소스를 담은 380g 구성입니다.</p></div>
@@ -480,11 +490,11 @@ textarea{resize:none;height:64px}
   <div class="stage">
     <div class="txt">
       <h2 class="h2">잠실 롯데월드몰 팝업</h2>
-      <p class="lead">현장에서 바로 조리한 떡볶이를 갓 용기에 담아 드리고, 냉동 밀키트도 함께 판매합니다.</p>
+      <p class="lead">현장에서 바로 조리한 치즈볼과 대왕치즈 떡볶이를 갓 용기에 담아 드립니다.</p>
       <table>
         <tr><th>장소</th><td>잠실 롯데월드몰</td></tr>
-        <tr><th>오픈</th><td><span class="nowrap">2027년 2월</span> 예정</td></tr>
-        <tr><th>판매</th><td>현장 조리 떡볶이, 냉동 밀키트</td></tr>
+        <tr><th>오픈</th><td><span class="nowrap">2027년 2월 1일</span> 예정</td></tr>
+        <tr><th>판매</th><td><span class="nowrap">치즈볼(3개) 9,900원,</span> <span class="nowrap">대왕치즈 9,900원</span></td></tr>
         <tr><th>체험</th><td>시식과 떡·소스 투표, 도깨비 포토존</td></tr>
       </table>
       <p class="note">운영 기간과 시식·체험 프로그램은 롯데월드몰과 협의해 확정합니다.</p>
@@ -512,7 +522,7 @@ textarea{resize:none;height:64px}
   <div class="stage">
     <h2 class="h2">불깨를 알리는 방법</h2>
     <p class="lead head-lead">잠실 팝업 오픈에 맞춰 준비하고 있는 홍보 계획입니다.<br>차량과 옥외광고, 전속 모델 히밥의 콘텐츠로 브랜드를 알리고 팝업 방문으로 이어지게 합니다.</p>
-    <div class="car"><img src="assets/car-side.webp" alt="불꽃과 치즈 떡볶이 그래픽으로 래핑한 메르세데스-AMG SL 63 불깨 아트카 측면 시안"></div>
+    <div class="car"><img src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 메르세데스-AMG SL 63 불깨 아트카 측면 시안"></div>
     <div class="ads">
       <img src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
       <img src="assets/ad-bus.webp" alt="불깨 그래픽을 입힌 버스 광고 시안">
@@ -609,6 +619,8 @@ textarea{resize:none;height:64px}
         <div class="sns">
           <a href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer" aria-label="불깨 인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a class="handle" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">@bulkkae_official</a>
+          <a href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer" aria-label="불깨 틱톡"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+          <a class="handle" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer">@bulkkae</a>
         </div>
       </div>
       <p class="corp"><img class="klogan" src="assets/klogan.png" alt="Klogän"><b>케이 로건(Logan)</b> <span class="nowrap">대표자 이성일</span><span class="nowrap">사업자등록번호 301-37-28983</span></p>
@@ -622,6 +634,11 @@ textarea{resize:none;height:64px}
       <div><h4>매장</h4><a href="#store">잠실 팝업</a></div>
       <div><h4>홍보</h4><a href="#screen">해외 스크린</a><a href="#promo">홍보 계획</a></div>
       <div><h4>창업 안내</h4><a href="#start">창업 절차</a><a href="#faq">자주 묻는 질문</a><a href="#ask">창업 문의</a></div>
+    </div>
+
+    <div class="qrs">
+      <a href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-instagram.svg" alt="불깨 인스타그램 QR코드">Instagram</a>
+      <a href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><img src="assets/qr-tiktok.svg" alt="불깨 틱톡 QR코드">TikTok</a>
     </div>
   </div>
 </section>
