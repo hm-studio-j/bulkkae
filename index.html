@@ -85,7 +85,16 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-hero .mark{position:absolute;left:680px;top:250px;width:560px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .s-hero .copy{position:absolute;left:160px;top:672px;width:1600px;text-align:center;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
 .s-hero .copy .t1{font-size:50px;font-weight:800;letter-spacing:-0.025em;line-height:1.25}
-.s-hero .copy .t2{font-size:22px;font-weight:700;color:var(--red);margin:16px 0 40px}
+.s-hero .copy .t2{font-size:22px;font-weight:700;color:var(--red);margin:16px 0 40px;display:flex;justify-content:center;align-items:center;gap:18px;white-space:nowrap}
+.s-hero .copy .t2 .bar{width:3px;height:1em;border-radius:2px;background:currentColor;opacity:.6}
+.s-hero .copy .t2 .dt{color:var(--ink);font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+@media (min-width:1101px) and (min-height:621px){
+  /* 날짜 줄 폭 = 제목(갓~깨) 폭. 버튼 줄은 원래 크기 그대로 가운데 */
+  .s-hero .copy{display:grid;justify-content:center;justify-items:stretch}
+  .s-hero .copy .t2{width:0;min-width:100%;justify-content:space-between;gap:0;font-size:24px}
+  .s-hero .copy .btns{width:0;min-width:100%;flex-wrap:nowrap}
+  .s-hero .copy .btns .btn{flex:none;white-space:nowrap}
+}
 .s-hero .btn{display:inline-flex;align-items:center;gap:14px;font-size:18px;font-weight:700;padding:15px 28px;border:2px solid var(--ink);border-radius:999px;transition:.2s}
 .s-hero .btn:hover{background:var(--ink);color:var(--paper)}
 .s-hero .btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
@@ -312,7 +321,9 @@ textarea{resize:none;height:64px}
   .s-hero .mark{max-width:380px;margin:0 auto 36px}
   .s-hero .copy{text-align:center}
   .s-hero .copy .t1{font-size:clamp(26px,7vw,40px)}
-  .s-hero .copy .t2{font-size:16px;margin:12px 0 28px}
+  .s-hero .copy .t2{font-size:16px;margin:12px 0 28px;flex-direction:column;gap:4px}
+  .s-hero .copy .t2 .bar{display:none}
+  .s-hero .copy .t2 .dt{font-size:15px}
   .s-hero .btn{font-size:15px;padding:12px 18px;gap:8px}
   .s-hero .btn svg{width:18px}
   .s-hero .btns{gap:10px;flex-wrap:nowrap}
@@ -460,7 +471,7 @@ textarea{resize:none;height:64px}
     <img class="mark" src="assets/logo-brush.svg" alt="불깨 붓글씨 로고">
     <div class="copy">
       <p class="t1">갓 쓴 도깨비의 떡볶이, 불깨</p>
-      <p class="t2"><span class="nowrap">2027년 2월 1일 ~ 2월 28일</span> <span class="nowrap">잠실 롯데월드몰 팝업 오픈!</span></p>
+      <p class="t2"><span class="dt">2027. 2. 1 ~ 2. 28</span><span class="bar" aria-hidden="true"></span><span class="ev">잠실 롯데월드몰 팝업 오픈</span></p>
       <div class="btns">
         <a class="btn" href="#ask">창업 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a class="btn insta sns-btn" href="https://www.instagram.com/bulkkae_official/" aria-label="불깨 인스타그램" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> <span>인스타그램</span></a>
