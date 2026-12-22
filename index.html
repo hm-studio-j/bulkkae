@@ -118,31 +118,20 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .h2{font-size:64px;line-height:1.12}
 .lead{font-size:20px;color:#444;line-height:1.7}
 
-/* 브랜드 */
-.s-brand{background:var(--ink);color:var(--paper)}
-.s-brand .lead{color:#CFCAC0}
-.s-brand .txt{position:absolute;left:160px;top:446px;width:784px}
-.s-brand .h2{margin-bottom:32px}
-.s-brand .lead+.lead{margin-top:16px}
-.s-brand .arch{position:absolute;left:976px;top:262px;width:784px}
-.s-brand .arch text{font-family:var(--en);font-weight:900;fill:var(--red)}
-.s-brand .char{position:absolute;left:1148px;top:430px;width:440px;filter:invert(1)}
-.s-brand .spark{position:absolute;left:1700px;top:250px;width:52px;color:var(--paper)}
+
+.s-hero .faq-btn{font-size:17px;font-weight:800;letter-spacing:0}
 
 /* 메뉴 */
+.s-menu .items{position:absolute;left:160px;top:310px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-bottom:2px solid var(--ink)}
+.s-menu .items div{padding-bottom:26px;text-align:center}
+.s-menu .items img{width:100%;height:390px;object-fit:cover;border-radius:14px;margin-bottom:22px}
+.s-menu .items h3{font-size:30px}
+.s-menu .items .p{font-size:20px;font-weight:700;margin:4px 0 6px}
+.s-menu .items .d{font-size:16px;color:#666}
 .s-menu{background:var(--paper)}
 .s-menu .cupnote{font-size:18px;margin-top:14px;text-align:left!important;width:auto!important}
 .s-menu .head{position:absolute;left:160px;top:140px;width:1600px;display:flex;justify-content:space-between;align-items:end}
 .s-menu .head .lead{font-size:18px;text-align:right;width:520px}
-.s-menu .photo{position:absolute;left:160px;top:318px;width:1600px;height:400px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.s-menu .photo picture{display:block;width:100%;height:100%}
-.s-menu .photo img{width:100%;height:100%;object-fit:cover;object-position:center}
-.s-menu .items{position:absolute;left:160px;top:718px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
-.s-menu .items div{padding:26px 0 28px;text-align:center;border-right:1px solid var(--line)}
-.s-menu .items div:last-child{border-right:0}
-.s-menu .items h3{font-size:30px}
-.s-menu .items .p{font-size:20px;font-weight:700;margin:4px 0 6px}
-.s-menu .items .d{font-size:16px;color:#666}
 .s-menu .more{position:absolute;left:160px;top:908px;width:1600px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .s-menu .sauce{display:flex;gap:36px;font-size:18px}
 .s-menu .sauce b{width:72px}
@@ -153,29 +142,20 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-menu .kit p{font-size:16px;color:#555}
 .s-menu .kit .p{font-size:24px;font-weight:800}
 
-/* 매장 */
+/* 팝업공간 */
 .s-store{background:var(--paper)}
-.s-store .pic{top:0;bottom:0;right:auto;width:calc(var(--gx) + 944px*var(--s));background:url(assets/booth.webp) center/cover no-repeat}
-.s-store .txt{position:absolute;left:1112px;top:304px;width:648px}
+.s-store .pics{position:absolute;left:160px;top:246px;width:784px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.s-store .pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--ink)}
+.s-store .pics div{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#E9E4D9;color:#6B665C;font-size:20px;font-weight:700}
+.s-store .txt{position:absolute;left:976px;top:262px;width:784px}
 .s-store .h2{margin-bottom:22px}
-.s-store table{width:100%;border-collapse:collapse;margin-top:48px;font-size:19px}
+.s-store table{width:100%;border-collapse:collapse;margin-top:40px;font-size:19px}
 .s-store th{text-align:left;width:120px;font-weight:700;vertical-align:top}
 .s-store th,.s-store td{padding:20px 0;border-bottom:1px solid var(--line)}
 .s-store tr:first-child th,.s-store tr:first-child td{border-top:2px solid var(--ink)}
 .note{font-size:15px;color:#777;margin-top:18px}
 
 /* 해외 스크린 */
-.s-booth{background:var(--ink);color:var(--paper)}
-.s-booth .h2{position:absolute;left:160px;top:152px}
-.s-booth .h2 b{display:block;font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.04em;color:var(--red);margin-bottom:14px}
-.s-booth .lead{position:absolute;left:976px;top:197px;width:784px;color:#CFCAC0;font-size:19px}
-.s-booth .wall{position:absolute;left:160px;top:350px;width:1600px;margin:0;display:flex;flex-direction:column;gap:14px}
-.s-booth .wall img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.s-booth .foot-row{position:absolute;left:160px;top:928px;width:1600px;display:flex;justify-content:space-between;align-items:center}
-.s-booth .note{margin:0;color:#8E897F}
-.s-booth .see{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;padding:10px 20px;border:1.5px solid var(--paper);border-radius:999px;transition:.2s}
-.s-booth .see svg{width:18px}
-.s-booth .see:hover{background:var(--paper);color:var(--ink)}
 .s-screen{background:var(--ink);color:var(--paper)}
 .s-screen .h2{position:absolute;left:160px;top:200px}
 .s-screen .cities{position:absolute;left:160px;top:350px;width:784px}
@@ -228,16 +208,8 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-start .flow div{border:1px solid rgba(246,243,236,.45);border-radius:var(--r);padding:22px 24px;min-height:150px}
 .s-start .law{position:absolute;left:160px;top:936px;width:1600px;font-size:16px;color:rgba(246,243,236,.85)}
 
-.s-faq{background:var(--paper)}
 
 /* 자주 묻는 질문 */
-.s-faq .h2{position:absolute;left:160px;top:290px}
-.s-faq .head-lead{position:absolute;left:160px;top:394px;width:640px}
-.s-faq .faq{position:absolute;left:976px;top:290px;width:784px}
-.s-faq dl{border-top:2px solid var(--ink)}
-.s-faq dl div{padding:26px 0;border-bottom:1px solid var(--line)}
-.s-faq dt{font-size:22px;font-weight:800;margin-bottom:8px}
-.s-faq dd{font-size:18px;color:#444;line-height:1.7}
 
 /* 창업 문의와 푸터 */
 .s-ask{background:var(--paper)}
@@ -329,22 +301,10 @@ textarea{resize:none;height:64px}
   .s-hero .btn svg{width:18px}
   .s-hero .btns{gap:10px;flex-wrap:nowrap}
 
-  .s-brand .stage{display:flex;flex-direction:column}
-  .s-brand .h2{margin-bottom:20px}
-  .s-brand .arch{width:100%!important;margin-top:40px}
-  .s-brand .spark{display:none}
-  .s-brand .char{width:80%!important;max-width:420px;margin:-20% auto 0}
 
   .s-menu .head{display:block}
   .s-menu .head .lead{text-align:left;margin-top:10px;width:auto}
   .s-menu .cupnote{font-size:15px}
-  .s-menu .photo{margin-top:24px;aspect-ratio:16/9}
-  .s-menu .items{grid-template-columns:1fr}
-  .s-menu .items div{border-right:0;border-bottom:1px solid var(--line);padding:18px 0}
-  .s-menu .items div:last-child{border-bottom:0}
-  .s-menu .items h3{font-size:22px}
-  .s-menu .items .p{font-size:18px}
-  .s-menu .items .d{font-size:15px}
   .s-menu .more{grid-template-columns:1fr;gap:18px;margin-top:20px}
   .s-menu .sauce{gap:20px;font-size:16px;flex-wrap:wrap}
   .s-menu .kit{grid-template-columns:88px 1fr;gap:6px 16px}
@@ -354,19 +314,7 @@ textarea{resize:none;height:64px}
   .s-menu .kit .p{font-size:18px;grid-column:2}
 
 
-  .s-store .pic{display:block;height:min(62vw,420px)!important;width:auto}
-  .s-store .stage{padding-top:40px}
-  .s-store table{font-size:16px;margin-top:28px}
-  .s-store th{width:72px}
-  .s-store th,.s-store td{padding:14px 0}
 
-  .s-booth .h2 b{font-size:14px;margin-bottom:8px}
-  .s-booth .lead{margin:14px 0 24px;font-size:16px}
-  .s-booth .wall{position:static!important;width:100%!important;gap:8px}
-  .s-booth .wall img{border-radius:8px;box-shadow:none}
-  .s-booth .foot-row{flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px}
-  .s-booth .note{font-size:13px}
-  .s-booth .see{font-size:15px}
   .s-screen .cities{margin:20px 0 28px}
   .s-screen .city b{font-size:clamp(48px,14vw,96px)}
   .s-screen .city span{font-size:15px}
@@ -402,10 +350,6 @@ textarea{resize:none;height:64px}
   .s-start .flow div{min-height:0;padding:16px}
   .s-start .law{margin-top:20px;font-size:14px}
 
-  .s-faq .head-lead{margin:14px 0 28px}
-  .s-faq dl div{padding:18px 0}
-  .s-faq dt{font-size:17px}
-  .s-faq dd{font-size:15px}
 
   .s-ask .stage{padding-bottom:0}
   .s-ask .side{gap:20px;padding:32px 24px;border-radius:var(--r) var(--r) 0 0}
@@ -435,15 +379,80 @@ textarea{resize:none;height:64px}
   .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
 @media (max-width:1100px) and (min-width:700px){
-  .s-menu .items{grid-template-columns:repeat(3,1fr)}
-  .s-menu .items div{border-bottom:0;border-right:1px solid var(--line)}
-  .s-menu .items div:last-child{border-right:0}
   .s-start .flow{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:1100px) and (min-width:820px){
   .stage{max-width:960px;padding-left:40px;padding-right:40px}
   .s-ask .stage{max-width:960px}
   .s-ask form{grid-template-columns:1fr 1fr!important}
+}
+/* 태블릿과 휴대폰: 메뉴, 팝업공간 */
+@media (max-width:1100px), (max-height:620px){
+  .s-menu .items{margin-top:24px;gap:16px}
+  .s-menu .items img{height:auto;aspect-ratio:4/3;margin-bottom:14px}
+  .s-menu .items h3{font-size:22px}
+  .s-menu .items .p{font-size:18px}
+  .s-menu .items .d{font-size:15px}
+  .s-store .txt{margin-top:28px}
+  .s-store table{font-size:16px;margin-top:22px}
+  .s-store th{width:72px}
+  .s-store th,.s-store td{padding:14px 0}
+}
+/* 휴대폰 최적화 */
+@media (max-width:699px){
+  .stage{padding:56px 20px}
+  .h2,.s-start .h2{font-size:clamp(27px,7.6vw,34px)}
+  .s-hero .stage{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 20px 48px}
+  .s-hero .mark{width:min(68vw,300px)!important;margin:0 auto 32px}
+  .s-hero .copy .t2{font-size:17px}
+  .s-hero .copy .t2 .dt{font-size:16px}
+  .s-hero .btn{min-height:48px;font-size:16px}
+  .s-hero .sns-btn{width:48px;height:48px}
+  .s-hero .faq-btn{font-size:14px}
+  .s-hero .btns{flex-wrap:wrap;justify-content:center;gap:10px}
+  .s-hero .btns .btn:first-child{flex:0 0 100%;max-width:232px;margin:0 calc(50% - 116px);justify-content:center}
+  .gnb .logo{padding:10px 0}
+
+  .s-menu .items{grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
+  .s-menu .items div{display:grid;grid-template-columns:136px 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:16px;padding:14px 0;text-align:left;border-bottom:1px solid var(--line)}
+  .s-menu .items div:last-child{border-bottom:0}
+  .s-menu .items img{grid-column:1;grid-row:1/-1;aspect-ratio:1/.86;margin:0;border-radius:12px}
+  .s-menu .items h3{grid-column:2;grid-row:2;font-size:20px}
+  .s-menu .items .p{grid-column:2;grid-row:3;font-size:19px;font-weight:800;margin:2px 0 4px}
+  .s-menu .items .d{grid-column:2;grid-row:4;line-height:1.5}
+  .s-menu .kit{grid-template-columns:108px 1fr}
+  .s-menu .kit img{width:108px;height:auto;aspect-ratio:3/2;grid-row:span 2;align-self:center}
+  .s-menu .kit p{font-size:15px;line-height:1.5}
+
+  .s-store .pics{gap:8px}
+  .s-store .pics img{border-radius:12px}
+  .s-store .pics div{border-radius:12px;font-size:16px}
+  .note,.s-screen .note,.s-promo .note{font-size:14px}
+
+  .s-screen .city{padding:20px 0}
+  .s-promo .list h3{font-size:18px}
+  .s-promo .more{width:44px;height:44px}
+  .s-start .intro{margin-bottom:32px}
+  .s-start .path{margin-bottom:40px}
+  .s-start .flow{grid-template-columns:1fr}
+  .s-start .flow div{padding:16px 18px}
+
+
+  .s-ask .stage{padding-bottom:0}
+  .s-ask .side{flex-direction:row;align-items:center;gap:14px;padding:24px 20px}
+  .s-ask .side h2{font-size:25px;margin-bottom:8px}
+  .s-ask .side img{width:92px;flex:none;align-self:center}
+  .s-ask form{padding:22px 20px}
+  .agree label{min-height:44px;font-size:16px}
+  .agree{font-size:14px;line-height:1.6}
+  .go{width:100%;min-height:54px}
+  .done:empty{display:none}
+  .s-ask .pol{margin:40px -20px 0;padding:4px 20px;gap:4px 22px;flex-wrap:wrap}
+  .s-ask .pol a{display:inline-flex;align-items:center;min-height:44px}
+  .s-ask .info{margin:0 -20px;padding:28px 20px calc(32px + env(safe-area-inset-bottom));font-size:14px;line-height:1.8}
+  .s-ask .info .sns a:not(.handle){width:44px;height:44px}
+  .s-ask .info .sns .handle{min-height:44px}
+  .gnb nav{max-height:calc(100dvh - 64px);overflow-y:auto}
 }
 </style>
 </head>
@@ -453,9 +462,9 @@ textarea{resize:none;height:64px}
   <a class="logo" href="#main" aria-label="불깨 홈"><img src="assets/logo-h.svg" alt="불깨 BULKKAE"></a>
   <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   <nav id="gnbnav">
-    <a href="#brand" data-cat="brand">브랜드</a>
+    <a href="brand.html">브랜드 소개</a>
     <a href="#menu" data-cat="menu">메뉴</a>
-    <a href="#store" data-cat="store">매장</a>
+    <a href="#store" data-cat="store">팝업공간</a>
     <a href="#screen" data-cat="promo">홍보</a>
     <a href="#start" data-cat="start">창업 안내</a>
     <a class="ask" href="#ask"><span>창업 문의</span></a>
@@ -478,24 +487,9 @@ textarea{resize:none;height:64px}
         <a class="btn insta sns-btn" href="https://www.instagram.com/bulkkae_official/" aria-label="불깨 인스타그램" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> <span>인스타그램</span></a>
         <a class="btn tiktok sns-btn" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg> <span>틱톡</span></a>
         <a class="btn blog sns-btn" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer" aria-label="불깨 네이버 블로그"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.6l5 7.3V4H19v16h-4.6l-5-7.3V20H5z"/></svg> <span>블로그</span></a>
+        <a class="btn sns-btn faq-btn" href="faq.html" aria-label="자주 묻는 질문">FAQ</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec s-brand" id="brand" data-label="브랜드" data-cat="brand" data-dark>
-  <div class="stage">
-    <div class="txt">
-      <h2 class="h2">매운맛을 깨우는 도깨비</h2>
-      <p class="lead">도깨비는 한국 설화 속에서 자유롭고 장난기 많은 존재입니다.<br>불깨는 ‘불’과 ‘도깨비’를 합친 이름으로, 한국의 매운맛을 대담하고 유쾌하게 풀어냅니다.</p>
-      <p class="lead">익숙한 떡볶이를 전통 갓의 실루엣을 닮은 용기에 담았습니다.<br>캐릭터와 용기, 매장 그래픽까지 블랙과 레드 두 가지 색으로 맞춥니다.</p>
-    </div>
-    <svg class="arch" viewBox="0 0 1240 560" aria-hidden="true">
-      <path id="arc" d="M 30 500 Q 620 40 1210 500" fill="none"/>
-      <text font-size="236"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="1150" lengthAdjust="spacingAndGlyphs">BULKKAE</textPath></text>
-    </svg>
-    <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>
-    <img class="char" src="assets/char-sit.svg" alt="갓을 쓴 불깨 도깨비 캐릭터">
   </div>
 </section>
 
@@ -508,16 +502,15 @@ textarea{resize:none;height:64px}
       </div>
       <p class="lead">메뉴 3종과 소스 2종에서 하나씩 고릅니다.</p>
     </div>
-    <div class="photo"><picture><source media="(max-width:1100px), (max-height:620px)" srcset="assets/menu-three-m.webp"><img src="assets/menu-three.webp" alt="갓 모양 검정 용기에 담긴 치즈볼, 치즈가 흘러나오는 대왕치즈, 가래떡 떡볶이"></picture></div>
     <div class="items">
-      <div><h3>치즈볼</h3><p class="p">11,900원</p><p class="d">치즈가 든 동그란 떡입니다.</p></div>
-      <div><h3>대왕치즈</h3><p class="p">11,900원</p><p class="d">굵은 떡을 가르면 치즈가 늘어납니다.</p></div>
-      <div><h3>가래떡</h3><p class="p">9,900원</p><p class="d">길고 굵은 가래떡을 통째로 담습니다.</p></div>
+      <div><img src="assets/menu-cheeseball.webp" width="4" height="3" alt="불깨 갓 용기에 담긴 치즈볼 떡볶이"><h3>치즈볼</h3><p class="p">11,900원</p><p class="d">치즈가 든 동그란 떡입니다.</p></div>
+      <div><img src="assets/menu-daewang.webp" width="4" height="3" alt="불깨 갓 용기에 담긴, 속에서 치즈가 흘러나오는 대왕치즈 떡볶이"><h3>대왕치즈</h3><p class="p">11,900원</p><p class="d">굵은 떡을 가르면 치즈가 늘어납니다.</p></div>
+      <div><img src="assets/menu-garae.webp" width="4" height="3" alt="불깨 갓 용기에 담긴 가래떡 떡볶이"><h3>가래떡</h3><p class="p">9,900원</p><p class="d">길고 굵은 가래떡을 통째로 담습니다.</p></div>
     </div>
     <div class="more">
       <div class="sauce"><b>소스</b><span>보통맛</span><span class="hot">강렬한맛</span></div>
       <div class="kit">
-        <img src="assets/mealkit.webp" alt="불깨 냉동 밀키트 포장">
+        <img src="assets/mealkit-v2.webp" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장" loading="lazy">
         <div><h3>대왕치즈 냉동 밀키트</h3><p>라면사리가 들어 있는 2~3인분, 온라인 5만 개 한정입니다.</p></div>
         <span class="p">11,900원</span>
       </div>
@@ -525,11 +518,17 @@ textarea{resize:none;height:64px}
   </div>
 </section>
 
-<section class="sec s-store" id="store" data-label="매장" data-cat="store" data-pic>
-  <div class="bleed pic" role="img" aria-label="스테인리스와 소나무 그래픽으로 꾸민 불깨 팝업 부스 시안"></div>
+<section class="sec s-store" id="store" data-label="팝업공간" data-cat="store">
   <div class="stage">
+    <!-- 팝업공간 사진 4칸 (비워 둠). 사진이 나오면 <div>팝업 공간</div> 을 <img src="assets/파일이름.webp" alt="사진 설명"> 으로 바꾸면 됨. 가로 4, 세로 3 비율 -->
+    <div class="pics">
+      <div>팝업 공간</div>
+      <div>팝업 공간</div>
+      <div>팝업 공간</div>
+      <div>팝업 공간</div>
+    </div>
     <div class="txt">
-      <h2 class="h2">잠실 롯데월드몰 팝업</h2>
+      <h2 class="h2">잠실 롯데월드몰<br>팝업공간</h2>
       <p class="lead">현장에서 바로 조리한 떡볶이를 갓 용기에 담아 드립니다.</p>
       <table>
         <tr><th>장소</th><td>잠실 롯데월드몰</td></tr>
@@ -537,18 +536,6 @@ textarea{resize:none;height:64px}
         <tr><th>체험</th><td>시식과 떡·소스 투표, 도깨비 포토존</td></tr>
       </table>
       <p class="note">운영 시간과 시식·체험 프로그램은 롯데월드몰과 협의해 확정합니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec s-booth" id="booth" data-label="팝업 부스" data-cat="store" data-dark>
-  <div class="stage">
-    <h2 class="h2"><b>POP-UP BOOTH</b>도깨비 기와 부스</h2>
-    <p class="lead">잠실 롯데월드몰 팝업 부스의 외벽 그래픽입니다.<br>은색 벽에 기와 처마를 두르고, 갓 쓴 도깨비와 붉은 소나무, 장독대를 그렸습니다.</p>
-    <figure class="wall"><img src="assets/promo/booth-v3-front.jpg" alt="주문하는 곳과 받는 곳 안내, 앉은 도깨비와 달리는 도깨비, 붉은 소나무와 장독대, 불깨 현판을 그린 부스 전면 외벽 시안"><img src="assets/promo/booth-v3-menu.jpg" alt="불깨 메뉴 치즈볼과 대왕치즈, 떡을 든 도깨비, 붉은 소나무와 BULKKAE 로고를 그린 부스 측면 외벽 시안"></figure>
-    <div class="foot-row">
-      <p class="note">부스 외벽 그래픽은 디자인 시안입니다. 실측과 시공 일정에 맞춰 확정합니다.</p>
-      <a class="see" href="promo.html#booth">부스·패키지 디자인 더 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -574,11 +561,11 @@ textarea{resize:none;height:64px}
   <div class="stage">
     <h2 class="h2">불깨를 알리는 방법</h2>
     <p class="lead head-lead">잠실 팝업 오픈에 맞춰 준비하고 있는 홍보 계획입니다.<br>차량과 옥외광고, 전속 모델 히밥의 콘텐츠로 브랜드를 알리고 팝업 방문으로 이어지게 합니다.</p>
-    <div class="car"><img src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 메르세데스-AMG SL 63 불깨 아트카 측면 시안"></div>
+    <div class="car"><img loading="lazy" src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 메르세데스-AMG SL 63 불깨 아트카 측면 시안"></div>
     <div class="ads">
-      <img src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
-      <img src="assets/ad-bus.webp" alt="불깨 그래픽을 입힌 버스 광고 시안">
-      <img src="assets/ad-subway.webp" alt="지하철 역사 불깨 광고 시안">
+      <img loading="lazy" src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
+      <img loading="lazy" src="assets/ad-bus.webp" alt="불깨 그래픽을 입힌 버스 광고 시안">
+      <img loading="lazy" src="assets/ad-subway.webp" alt="지하철 역사 불깨 광고 시안">
     </div>
     <ul class="list">
       <li><a class="more" href="promo.html#artcar" aria-label="브랜드 아트카 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>브랜드 아트카</h3><p>메르세데스-AMG SL 63 차량 전체를 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다.<br>도심을 달리며 브랜드를 알리고 공식 SNS의 팝업 소식과 연결합니다.</p></li>
@@ -615,21 +602,6 @@ textarea{resize:none;height:64px}
       <div><h4>검토 후 계약</h4><p>정보공개서를 받으신 날부터 14일이 지난 뒤 계약을 진행합니다.</p></div>
     </div>
     <p class="law">가맹사업법상 가맹본부는 정보공개서를 제공한 날부터 14일이 지나기 전에는 가맹금을 받거나 가맹계약을 체결할 수 없습니다.</p>
-  </div>
-</section>
-
-<section class="sec s-faq" id="faq" data-label="자주 묻는 질문" data-cat="start">
-  <div class="stage">
-    <h2 class="h2">자주 묻는 질문</h2>
-    <p class="lead head-lead">예비 점주님께서 많이 궁금해하시는 내용을 모았습니다.<br>더 궁금하신 점은 창업 문의로 남겨 주세요.</p>
-    <div class="faq">
-      <dl>
-        <div><dt>지금 바로 창업할 수 있나요?</dt><dd>아직은 어렵습니다. 팝업과 파일럿 매장 검증, 정보공개서 등록을 마친 뒤 모집을 시작합니다.</dd></div>
-        <div><dt>창업 비용은 얼마인가요?</dt><dd>메뉴 구성과 매장 규격이 정해진 뒤 산정합니다. 확정된 비용은 모집 시작 후 정보공개서로 안내드립니다.</dd></div>
-        <div><dt>어떤 메뉴를 판매하나요?</dt><dd>매장과 팝업에서는 치즈볼, 대왕치즈, 가래떡을 판매하고, 온라인에서는 대왕치즈 냉동 밀키트를 판매합니다.</dd></div>
-        <div><dt>창업 문의를 남기면 계약이 되나요?</dt><dd>아닙니다. 모집 소식을 먼저 받아 보시는 문의이며, 계약이나 비용 부담과는 관계가 없습니다.</dd></div>
-      </dl>
-    </div>
   </div>
 </section>
 
@@ -685,11 +657,11 @@ textarea{resize:none;height:64px}
     </div>
 
     <div class="map">
-      <div><h4>브랜드</h4><a href="#brand">불깨 이야기</a></div>
+      <div><h4>브랜드</h4><a href="brand.html">브랜드 소개</a></div>
       <div><h4>메뉴</h4><a href="#menu">시그니처 떡볶이</a><a href="#menu">냉동 밀키트</a></div>
-      <div><h4>매장</h4><a href="#store">잠실 팝업</a><a href="#booth">팝업 부스</a><a href="faq.html">메뉴·팝업 질문</a></div>
+      <div><h4>팝업공간</h4><a href="#store">잠실 팝업</a><a href="faq.html">메뉴·팝업 질문</a></div>
       <div><h4>홍보</h4><a href="#screen">해외 스크린</a><a href="#promo">홍보 계획</a></div>
-      <div><h4>창업 안내</h4><a href="#start">창업 절차</a><a href="#faq">자주 묻는 질문</a><a href="#ask">창업 문의</a></div>
+      <div><h4>창업 안내</h4><a href="#start">창업 절차</a><a href="faq.html">자주 묻는 질문</a><a href="#ask">창업 문의</a></div>
     </div>
 
     <div class="qrs">
@@ -830,7 +802,7 @@ document.addEventListener('click',e=>{
 });
 
 // 모바일에서 현재 섹션 표시
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&mq.matches){idx=secs.indexOf(en.target);mark(idx)}}),{threshold:.45});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&mq.matches){idx=secs.indexOf(en.target);mark(idx)}}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>io.observe(x));
 
 // 창업 문의: 작성 내용을 담아 메일 앱을 열어 줌
