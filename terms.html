@@ -28,6 +28,9 @@ ul{padding-left:20px}
 li+li{margin-top:4px}
 .date{margin-top:32px;font-size:15px;color:#777}
 footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20px,6vw,160px)}
+@media (max-width:900px){header a{padding:12px 0}main a{display:inline-block;padding:10px 0}}
+footer .corp{display:flex;flex-wrap:wrap;gap:2px 14px}footer .corp span{white-space:nowrap}
+dd,li,td,th,p{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -38,25 +41,25 @@ footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20p
 
 <main>
   <h1>이용약관</h1>
-  <p class="intro">이 약관은 케이 로건(Logan)(이하 ‘회사’)이 운영하는 불깨 웹사이트(bulkkae.com, 이하 ‘사이트’)를 이용할 때 지켜야 할 사항을 정합니다.</p>
+  <p class="intro">이 약관은 케이 로건(Logan)(이하 <span style="white-space:nowrap">‘회사’)이</span> 운영하는 불깨 웹사이트(bulkkae.com, 이하 <span style="white-space:nowrap">‘사이트’)를</span> 이용할 때 지켜야 할 사항을 정합니다.</p>
 
   <section>
     <h2>1. 사이트의 목적</h2>
-    <p>사이트는 떡볶이 브랜드 불깨의 브랜드, 메뉴, 매장·팝업 소식과 창업 안내를 알리기 위해 운영합니다. 사이트에서는 상품을 판매하거나 결제를 받지 않습니다.</p>
+    <p>사이트는 떡볶이 브랜드 불깨의 브랜드, 메뉴, 매장과 팝업 소식과 창업 안내를 알리기 위해 운영합니다. 사이트에서는 상품을 판매하거나 결제를 받지 않습니다.</p>
   </section>
 
   <section>
     <h2>2. 정보의 제공과 변경</h2>
     <ul>
       <li>메뉴, 가격, 운영 일정 등은 사정에 따라 바뀔 수 있으며, 바뀐 내용은 사이트와 공식 SNS에 알립니다.</li>
-      <li>‘디자인 시안’으로 표시한 이미지와 영상은 실제 매장·상품·광고와 다를 수 있습니다.</li>
+      <li>‘디자인 시안’으로 표시한 이미지와 영상은 실제 매장, 상품, 광고와 다를 수 있습니다.</li>
       <li>창업 안내는 참고용 정보이며, 가맹 조건은 정보공개서와 가맹계약서로 확정합니다.</li>
     </ul>
   </section>
 
   <section>
     <h2>3. 저작권</h2>
-    <p>사이트의 글, 사진, 영상, 로고, 캐릭터, 디자인의 권리는 회사 또는 정당한 권리자에게 있습니다. 출처를 밝힌 링크 공유는 자유롭게 하실 수 있지만, 허락 없이 복제·배포·수정하거나 상업적으로 이용할 수 없습니다.</p>
+    <p>사이트의 글, 사진, 영상, 로고, 캐릭터, 디자인의 권리는 회사 또는 정당한 권리자에게 있습니다. 출처를 밝힌 링크 공유는 자유롭게 하실 수 있지만, 허락 없이 복제, 배포, 수정하거나 상업적으로 이용할 수 없습니다.</p>
   </section>
 
   <section>
@@ -91,10 +94,10 @@ footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20p
   <section>
     <h2>9. 약관의 변경</h2>
     <p>약관의 내용이 바뀌면 시행 7일 전부터 이 페이지에 알려 드립니다.</p>
-    <p class="date">공고일 2026년 12월 18일 · 시행일 2026년 12월 18일</p>
+    <p class="date">공고일 2026년 12월 18일<br>시행일 2026년 12월 18일</p>
   </section>
 </main>
 
-<footer>케이 로건(Logan) · 대표자 이성일 · 사업자등록번호 301-37-28983 · 경기도 의정부시 신흥로 265, 5층 · © 2026 BULKKAE</footer>
+<footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
 </body>
 </html>

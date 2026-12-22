@@ -32,6 +32,9 @@ th{width:28%;font-weight:700;color:var(--ink)}
 tr:first-child th,tr:first-child td{border-top:1px solid var(--ink)}
 .date{margin-top:32px;font-size:15px;color:#777}
 footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20px,6vw,160px)}
+@media (max-width:900px){header a{padding:12px 0}main a{display:inline-block;padding:10px 0}}
+footer .corp{display:flex;flex-wrap:wrap;gap:2px 14px}footer .corp span{white-space:nowrap}
+dd,li,td,th,p{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -42,7 +45,7 @@ footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20p
 
 <main>
   <h1>개인정보처리방침</h1>
-  <p class="intro">케이 로건(Logan)(이하 ‘회사’)은 불깨 웹사이트(bulkkae.com)의 창업 문의를 받으면서 개인정보 보호법 등 관련 법령을 지킵니다. 회사는 「개인정보 보호법」 제30조에 따라 개인정보를 어떻게 처리하는지 다음과 같이 알려 드립니다.</p>
+  <p class="intro">케이 로건(Logan)(이하 <span style="white-space:nowrap">‘회사’)은</span> 불깨 웹사이트(bulkkae.com)의 창업 문의를 받으면서 개인정보 보호법 등 관련 법령을 지킵니다. 회사는 「개인정보 보호법」 제30조에 따라 개인정보를 어떻게 처리하는지 다음과 같이 알려 드립니다.</p>
 
   <section>
     <h2>1. 개인정보의 처리 목적</h2>
@@ -80,7 +83,7 @@ footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20p
       <tr><th>이전 항목</th><td>2항의 항목 중 이용자가 메일에 적은 항목</td></tr>
       <tr><th>보유 기간</th><td>3항과 같음 (문의일로부터 1년)</td></tr>
     </table>
-    <p style="margin-top:12px">국외 이전을 원하지 않으시면 문의 양식 대신 아래 개인정보 보호책임자에게 전화나 다른 방법으로 연락 방법을 요청하실 수 있습니다.</p>
+    <p style="margin-top:12px">국외 이전을 원하지 않으시면 문의 양식 대신 아래 개인정보 보호책임자에게 다른 연락 방법을 요청하실 수 있습니다.</p>
   </section>
 
   <section>
@@ -133,10 +136,10 @@ footer{background:var(--ink);color:#A9A49A;font-size:14px;padding:32px clamp(20p
   <section>
     <h2>12. 개인정보처리방침의 변경</h2>
     <p>이 방침의 내용이 바뀌면 시행 7일 전부터 이 페이지에 알려 드립니다.</p>
-    <p class="date">공고일 2026년 12월 14일 · 시행일 2026년 12월 14일</p>
+    <p class="date">공고일 2026년 12월 14일<br>시행일 2026년 12월 14일</p>
   </section>
 </main>
 
-<footer>케이 로건(Logan) · 대표자 이성일 · 사업자등록번호 301-37-28983 · 경기도 의정부시 신흥로 265, 5층 · © 2026 BULKKAE</footer>
+<footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
 </body>
 </html>
