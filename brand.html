@@ -87,7 +87,7 @@ main{width:100%}
 .b .sum{color:var(--ink);display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:32px 0;font-weight:800;font-size:clamp(22px,2.4vw,34px)}
 .sum i{font-style:normal;color:#8E897F}
 .sum b{color:var(--red)}
-.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
 .chars li{background:#fff;border:1px solid var(--line);border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:14%}
 .chars img{width:100%;height:100%;object-fit:contain}
 .cols{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;color:#fff;font-weight:800;font-size:20px}
@@ -105,13 +105,23 @@ main{width:100%}
   .b p{font-size:16px;line-height:1.65}
   .b p br{display:none}
   .b.top .art{max-width:400px}
-  .chars{grid-template-columns:1fr 1fr;gap:12px}
+  .chars{gap:8px}
+  .chars li{border-radius:12px;padding:10%}
   .cols div{min-height:120px;padding:18px;font-size:18px}
   .packs{grid-template-columns:1fr;gap:12px}
   .b .sum{padding:22px 0;font-size:22px}
   .go a{flex:1 1 100%}
   .gnb .logo{padding:12px 0}
   .gnb .ask,.gnb .back{min-height:44px;display:inline-flex;align-items:center}
+}
+/* 휴대폰 간격 정리 */
+@media (max-width:699px){
+  .b{gap:20px;padding:36px 20px}
+  .b.top{padding:36px 20px 32px}
+  .b.top .art{max-width:280px}
+  .b p+p{margin-top:8px}
+  .b .sum{padding:18px 0}
+  .cols div{min-height:92px}
 }
 </style>
 </head>
@@ -162,7 +172,6 @@ main{width:100%}
   <ul class="chars full">
     <li><img src="assets/char-sit.svg" alt="앉아 있는 불깨 도깨비" loading="lazy"></li>
     <li><img src="assets/char-cheese.svg" alt="떡을 든 불깨 도깨비" loading="lazy"></li>
-    <li><img src="assets/char-noodle.svg" alt="면을 먹는 불깨 도깨비" loading="lazy"></li>
     <li><img src="assets/char-run.svg" alt="달리는 불깨 도깨비" loading="lazy"></li>
   </ul>
 </section>

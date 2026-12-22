@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>불깨 BULKKAE | 홍보 이미지</title>
-<meta name="claude:search" content="불깨 홍보 이미지 모음. 홍보 영상, 브랜드 아트카, 국내 옥외광고, 패키지, 스티커.">
-<meta name="description" content="불깨 홍보 이미지 모음. 홍보 영상, 브랜드 아트카, 국내 옥외광고, 패키지, 스티커.">
+<title>불깨 BULKKAE | 홍보 영상</title>
+<meta name="claude:search" content="불깨 홍보 영상과 브랜드 아트카, 국내 옥외광고, 패키지, 스티커를 볼 수 있습니다.">
+<meta name="description" content="불깨 홍보 영상과 브랜드 아트카, 국내 옥외광고, 패키지, 스티커를 볼 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="불깨 BULKKAE">
 <meta property="og:url" content="https://bulkkae.com/promo.html">
-<meta property="og:title" content="불깨 BULKKAE | 홍보 이미지">
-<meta property="og:description" content="불깨 홍보 이미지 모음. 홍보 영상, 브랜드 아트카, 국내 옥외광고, 패키지, 스티커.">
+<meta property="og:title" content="불깨 BULKKAE | 홍보 영상">
+<meta property="og:description" content="불깨 홍보 영상과 브랜드 아트카, 국내 옥외광고, 패키지, 스티커를 볼 수 있습니다.">
 <meta property="og:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="검정 갓 모양 불깨 패키지에 담긴 치즈볼 떡볶이와 대왕치즈 떡볶이">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="불깨 BULKKAE | 홍보 이미지">
-<meta name="twitter:description" content="불깨 홍보 이미지 모음. 홍보 영상, 브랜드 아트카, 국내 옥외광고, 패키지, 스티커.">
+<meta name="twitter:title" content="불깨 BULKKAE | 홍보 영상">
+<meta name="twitter:description" content="불깨 홍보 영상과 브랜드 아트카, 국내 옥외광고, 패키지, 스티커를 볼 수 있습니다.">
 <meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://bulkkae.com/promo.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -28,7 +28,7 @@
 <style>
 /*
   홍보 이미지 모음. 메인과 같은 색(오프화이트, 먹색, 레드)과 서체를 쓴다.
-  본문 폭 1600(좌우 여백 160 기준), 이미지 칸은 3열, 4:3 비율.
+  본문 폭 960, 이미지 칸은 3열, 4:3 비율.
 */
 @font-face{font-family:"Montserrat";font-weight:900;font-display:swap;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
 :root{--red:#D81E14;--wine:#6E1F22;--ink:#111;--paper:#F6F3EC;--line:#D9D3C7;
@@ -114,6 +114,75 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 }
 @media (min-width:901px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:900px){.gnb .logo{padding:12px 0}.gnb .back,.gnb .ask{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
+/* PC: 본문 폭 960으로 통일, 항목마다 한 화면에 들어오는 크기 */
+@media (min-width:901px){
+  :root{--pad:max(40px,calc((100vw - 960px)/2))}
+  .top{display:grid;grid-template-columns:1fr 480px;gap:40px;align-items:center;padding:36px var(--pad)}
+  .top .head{display:block;padding:0}
+  .top .film{padding:0}
+  .head h1{font-size:36px;margin-bottom:12px}
+  .head p,.group header p{font-size:16px}
+  .film video{border-radius:14px}
+  .group{padding:40px var(--pad)}
+  .group header{margin-bottom:20px}
+  .group h2{font-size:28px}
+  .grid{gap:16px}
+  .slot{border-radius:14px}
+  .slot.wide.photo img{height:100%}
+  #artcar .slot{position:relative;aspect-ratio:auto}
+  #artcar .slot.wide{aspect-ratio:1306/420}
+  #artcar .slot img{position:absolute;inset:0;height:100%}
+  #package .slot{height:250px}
+  .slot.full img{height:380px;max-height:none;padding:20px}
+}
+@media (max-width:520px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.four .slot{aspect-ratio:1}.grid.four .slot img{padding:8px}}
+/* 휴대폰: 다른 페이지와 같은 여백, 아트카 앞뒤는 나란히 */
+@media (max-width:699px){
+  :root{--pad:20px}
+  .gnb .logo img{width:120px}
+  .gnb .back{padding:0 8px}
+  .gnb .back svg{display:none}
+  .gnb .back span{display:inline}
+  .gnb .right{gap:8px}
+  .gnb .ask{padding:8px 14px;border-radius:12px}
+  .head{padding-top:32px;padding-bottom:20px}
+  .head h1{font-size:30px}
+  .head p br,.group header p br{display:none}
+  .head p,.group header p{font-size:16px}
+  .film{padding-bottom:20px}
+  .film video,.slot{border-radius:14px}
+  .tabs{justify-content:space-between;gap:0}
+  .tabs a{padding:13px 0;font-size:15px}
+  html{scroll-padding-top:112px}
+  .group{padding:32px 20px}
+  .group header{margin-bottom:18px}
+  .grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #package .slot{grid-column:1/-1;min-height:0}
+  .slot.full img{padding:14px}
+  .note{margin-top:12px}
+  footer{padding-top:32px;padding-bottom:32px}
+}
+@media (max-width:350px){.gnb .logo img{width:100px}.tabs a{font-size:14px}}
+/* 휴대폰: 여백을 줄이고 아트카 정면과 후면은 나란히 */
+@media (max-width:900px){
+  :root{--pad:20px}
+  .head{padding:32px var(--pad) 20px;gap:10px}
+  .head h1{font-size:30px}
+  .film{padding-bottom:20px}
+  .film video,.slot{border-radius:12px}
+  .tabs{gap:0}
+  .tabs a{padding:12px 10px;font-size:15px}
+  .group{padding:36px var(--pad)}
+  .group header{gap:8px;margin-bottom:18px}
+  .group h2{font-size:25px}
+  .grid,.grid.four{gap:10px}
+  #artcar .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #artcar .slot.wide{aspect-ratio:1306/420}
+  .slot.fill{min-height:0}
+  .slot.full img{padding:16px}
+  .note{margin-top:12px}
+  footer{padding-top:32px;padding-bottom:32px}
+}
 </style>
 </head>
 <body>
@@ -126,15 +195,16 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
   </div>
 </header>
 
+<div class="top">
 <section class="head">
-  <h1>홍보 이미지</h1>
-  <p>불깨를 알리는 화면과 현장, 매장과 패키지 디자인을 모았습니다.<br>시안은 실제 집행 이미지로 순서대로 바꿔 갑니다.</p>
+  <h1>홍보 영상</h1>
+  <p>대형 스크린에 띄울 불깨 광고 영상입니다. <br>아래에서 아트카와 옥외광고, 패키지, 스티커 시안도 보실 수 있습니다.</p>
 </section>
 
 <figure class="film">
   <video src="assets/screen-ad-web.mp4" poster="assets/screen-ad.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="불깨 홍보 영상"></video>
-  <figcaption>불깨 홍보 영상</figcaption>
 </figure>
+</div>
 
 <nav class="tabs" aria-label="홍보 항목">
   <a href="#artcar">브랜드 아트카</a>
@@ -152,7 +222,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 <section class="group" id="artcar">
   <header>
     <h2>브랜드 아트카</h2>
-    <p>메르세데스-AMG SL 63 차량 전체를 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다.<br>도심을 달리며 브랜드를 알리고 공식 SNS의 팝업 소식과 연결합니다.</p>
+    <p>메르세데스-AMG SL 63 차량 전체를 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다. <br>도심을 달리며 브랜드를 알리고 공식 SNS의 팝업 소식과 연결합니다.</p>
   </header>
   <div class="grid">
     <figure class="slot wide photo"><img src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고를 입힌 메르세데스-AMG SL 63 불깨 아트카 왼쪽 측면 시안"></figure>
@@ -190,7 +260,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
     <figure class="slot wide"><img src="assets/promo/pack-bag.jpg" alt="떡을 든 도깨비와 소나무 그래픽을 입힌 은색 불깨 쇼핑백 앞뒤 시안" loading="lazy"></figure>
     <figure class="slot fill"><img src="assets/promo/pack-pouch.jpg" alt="불깨 로고와 떡을 든 도깨비를 그린 대왕치즈떡 밀키트 파우치 두 가지 맛 시안" loading="lazy"></figure>
   </div>
-  <p class="note">패키지 이미지는 디자인 시안입니다. 대왕치즈 냉동 밀키트는 라면사리가 들어 있는 2~3인분이며, 온라인 5만 개 한정입니다.</p>
+  <p class="note">패키지 이미지는 디자인 시안입니다. 대왕치즈 냉동 밀키트는 라면사리가 들어 있는 2~3인분이며, 네이버 스마트스토어에서 5만 개 한정으로 판매할 예정입니다.</p>
 </section>
 
 <section class="group" id="goods">
@@ -209,7 +279,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 <footer>
   <div>
     <img class="logo" src="assets/logo-h.svg" alt="불깨 BULKKAE">
-    <p style="margin-top:16px">케이 로건(Logan) &nbsp;대표자 이성일 &nbsp;사업자등록번호 301-37-28983<br>경기도 의정부시 신흥로 265, 5층</p>
+    <p style="margin-top:16px">케이 로건(Logan) &nbsp;대표자 이성일 &nbsp;<span style="white-space:nowrap">사업자등록번호 301-37-28983</span><br>경기도 의정부시 신흥로 265, 5층</p>
   </div>
   <p>© 2026 BULKKAE. All rights reserved.</p>
 </footer>
