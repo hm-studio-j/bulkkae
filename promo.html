@@ -21,6 +21,10 @@
 <meta name="twitter:description" content="불깨 홍보 영상과 브랜드 아트카, 국내 옥외광고, 패키지, 스티커를 볼 수 있습니다.">
 <meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://bulkkae.com/promo.html">
+<link rel="alternate" hreflang="ko" href="https://bulkkae.com/promo.html">
+<link rel="alternate" hreflang="en" href="https://bulkkae.com/promo-en.html">
+<link rel="alternate" hreflang="ja" href="https://bulkkae.com/promo-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://bulkkae.com/promo.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -183,7 +187,14 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
   .note{margin-top:12px}
   footer{padding-top:32px;padding-bottom:32px}
 }
+/* 언어 선택. 휴대폰에서는 홈으로 자리에 놓임(로고가 홈 링크) */
+.lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;color:#6B665C}
+.lang a:hover,.lang a[aria-current]{color:var(--ink)}
+.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:640px){.gnb .right .back{display:none}.lang{order:-1;font-size:13px}.lang a{min-width:30px}.gnb .ask{white-space:nowrap}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"홍보 영상","item":"https://bulkkae.com/promo.html"}]}]}</script>
 </head>
 <body>
 
@@ -192,6 +203,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
   <div class="right">
     <a class="back" href="index.html#promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>메인으로</span></a>
     <a class="ask" href="index.html#ask">창업 문의</a>
+    <div class="lang" role="group" aria-label="언어"><a href="promo.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="promo-en.html" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="promo-ja.html" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a></div>
   </div>
 </header>
 
@@ -260,7 +272,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
     <figure class="slot wide"><img src="assets/promo/pack-bag.jpg" alt="떡을 든 도깨비와 소나무 그래픽을 입힌 은색 불깨 쇼핑백 앞뒤 시안" loading="lazy"></figure>
     <figure class="slot fill"><img src="assets/promo/pack-pouch.jpg" alt="불깨 로고와 떡을 든 도깨비를 그린 대왕치즈떡 밀키트 파우치 두 가지 맛 시안" loading="lazy"></figure>
   </div>
-  <p class="note">패키지 이미지는 디자인 시안입니다. 대왕치즈 냉동 밀키트는 라면사리가 들어 있는 2~3인분이며, 네이버 스마트스토어에서 5만 개 한정으로 판매할 예정입니다.</p>
+  <p class="note">패키지 이미지는 디자인 시안입니다. 대왕치즈 냉동 밀키트는 2~3인분이며 라면사리를 추가할 예정입니다. 잠실 롯데월드몰 팝업과 네이버 스마트스토어에서 판매할 예정이며, 스마트스토어 물량은 5만 개 한정입니다.</p>
 </section>
 
 <section class="group" id="goods">

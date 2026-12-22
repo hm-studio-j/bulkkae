@@ -21,6 +21,10 @@
 <meta name="twitter:description" content="불깨(BULKKAE) 브랜드 소개. 불과 도깨비를 합친 이름, 갓을 닮은 용기, 도깨비 캐릭터, 색과 패키지 디자인 이야기입니다.">
 <meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://bulkkae.com/brand.html">
+<link rel="alternate" hreflang="ko" href="https://bulkkae.com/brand.html">
+<link rel="alternate" hreflang="en" href="https://bulkkae.com/brand-en.html">
+<link rel="alternate" hreflang="ja" href="https://bulkkae.com/brand-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://bulkkae.com/brand.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -123,7 +127,14 @@ main{width:100%}
   .b .sum{padding:18px 0}
   .cols div{min-height:92px}
 }
+/* 언어 선택. 휴대폰에서는 홈으로 자리에 놓임(로고가 홈 링크) */
+.lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;color:#6B665C}
+.lang a:hover,.lang a[aria-current]{color:var(--ink)}
+.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:640px){.gnb .right .back{display:none}.lang{order:-1;font-size:13px}.lang a{min-width:30px}.gnb .ask{white-space:nowrap}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"브랜드 소개","item":"https://bulkkae.com/brand.html"}]}]}</script>
 </head>
 <body>
 
@@ -132,6 +143,7 @@ main{width:100%}
   <div class="right">
     <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>홈으로</span></a>
     <a class="ask" href="index.html#ask">창업 문의</a>
+    <div class="lang" role="group" aria-label="언어"><a href="brand.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="brand-en.html" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="brand-ja.html" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a></div>
   </div>
 </header>
 

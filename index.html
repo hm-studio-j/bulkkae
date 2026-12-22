@@ -21,6 +21,10 @@
 <meta name="twitter:description" content="불과 도깨비를 합친 떡볶이 브랜드 불깨. 시그니처 떡볶이와 냉동 밀키트, 잠실 롯데월드몰 팝업, 창업 문의 안내.">
 <meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://bulkkae.com/">
+<link rel="alternate" hreflang="ko" href="https://bulkkae.com/">
+<link rel="alternate" hreflang="en" href="https://bulkkae.com/en.html">
+<link rel="alternate" hreflang="ja" href="https://bulkkae.com/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://bulkkae.com/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -137,7 +141,7 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-menu .sauce b{width:72px}
 .s-menu .sauce .hot{color:var(--red);font-weight:700}
 .s-menu .kit{display:grid;grid-template-columns:132px 1fr auto;gap:24px;align-items:center}
-.s-menu .kit img{width:132px;height:88px;object-fit:cover;border:1px solid var(--line);border-radius:10px}
+.s-menu .kit img{width:132px;height:88px;object-fit:contain}
 .s-menu .kit h3{font-size:22px}
 .s-menu .kit p{font-size:16px;color:#555}
 .s-menu .kit .p{font-size:24px;font-weight:800}
@@ -539,12 +543,28 @@ textarea{resize:none;height:64px}
   .s-hero .c1{left:5%;top:88px;width:22%}
   .s-hero .c2{right:5%;top:112px;width:16%}
 }
+/* 오른쪽 위 언어 선택 */
+.gnb nav{margin-left:auto}
+.lang{order:3;display:flex;align-items:center;gap:2px;margin-left:24px;margin-right:-8px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;opacity:.65}
+.lang a:hover,.lang a[aria-current]{opacity:1}
+.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:1100px),(max-height:620px){.lang{order:0;margin:0 8px 0 auto;position:relative;z-index:2}}
+/* 그림 아래쪽을 안개처럼 풀어 다음 화면과 이어지게 함 */
+.land{-webkit-mask-image:linear-gradient(#000 45%,transparent 98%);mask-image:linear-gradient(#000 45%,transparent 98%)}
+.tree{-webkit-mask-image:linear-gradient(#000 68%,transparent 98%);mask-image:linear-gradient(#000 68%,transparent 98%)}
+/* 언어를 바꿀 때 화면이 부드럽게 겹쳐 넘어감 */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkkae.com/#org","name":"불깨","alternateName":"BULKKAE","url":"https://bulkkae.com/","logo":"https://bulkkae.com/assets/logo-mark.webp","image":"https://bulkkae.com/assets/og-image.jpg?v=3","description":"불과 도깨비를 합친 이름의 떡볶이 브랜드","parentOrganization":{"@type":"Organization","name":"케이 로건(Logan)","address":{"@type":"PostalAddress","streetAddress":"신흥로 265, 5층","addressLocality":"의정부시","addressRegion":"경기도","addressCountry":"KR"}},"sameAs":["https://www.instagram.com/bulkkae_official/","https://www.tiktok.com/@bulkkae","https://blog.naver.com/bulkkae"]},{"@type":"WebSite","@id":"https://bulkkae.com/#website","url":"https://bulkkae.com/","name":"불깨","alternateName":"BULKKAE","inLanguage":"ko-KR","publisher":{"@id":"https://bulkkae.com/#org"}},{"@type":"Menu","@id":"https://bulkkae.com/#menu-data","name":"불깨 메뉴","url":"https://bulkkae.com/#menu","inLanguage":"ko-KR","hasMenuSection":{"@type":"MenuSection","name":"시그니처 떡볶이","hasMenuItem":[{"@type":"MenuItem","name":"치즈볼","description":"치즈가 든 동그란 떡입니다.","image":"https://bulkkae.com/assets/menu-cheeseball.webp","offers":{"@type":"Offer","price":"11900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"대왕치즈","description":"굵은 떡을 가르면 치즈가 늘어납니다.","image":"https://bulkkae.com/assets/menu-daewang.webp","offers":{"@type":"Offer","price":"11900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"가래떡","description":"길고 굵은 가래떡을 통째로 담습니다.","image":"https://bulkkae.com/assets/menu-garae.webp","offers":{"@type":"Offer","price":"9900","priceCurrency":"KRW"}}]}}]}</script>
 </head>
 <body>
 
 <header class="gnb">
   <a class="logo" href="#main" aria-label="불깨 홈"><img src="assets/logo-h.svg" alt="불깨 BULKKAE"></a>
+  <div class="lang" role="group" aria-label="언어"><a href="index.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="en.html" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="ja.html" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a></div>
   <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   <nav id="gnbnav">
     <a href="brand.html">브랜드 소개</a>
@@ -601,8 +621,8 @@ textarea{resize:none;height:64px}
     <div class="more">
       <div class="sauce"><b>소스</b><span>보통맛</span><span class="hot">강렬한맛</span></div>
       <div class="kit">
-        <img src="assets/mealkit-v2.webp" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장" loading="lazy">
-        <div><h3>대왕치즈 냉동 밀키트</h3><p>라면사리가 들어 있는 2~3인분입니다. 네이버 스마트스토어에서 5만 개 한정으로 판매할 예정입니다. <a class="tl" href="mealkit.html">조리법 보기</a></p></div>
+        <img src="assets/mealkit-cut.webp" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장" loading="lazy">
+        <div><h3>대왕치즈 냉동 밀키트</h3><p>2~3인분, 라면사리 추가 예정. 잠실 팝업과 네이버 스마트스토어(5만 개 한정)에서 판매합니다. <a class="tl" href="mealkit.html">조리법 보기</a></p></div>
         <span class="p">11,900원</span>
       </div>
     </div>
@@ -652,7 +672,7 @@ textarea{resize:none;height:64px}
 <section class="sec s-promo" id="promo" data-label="홍보 계획" data-cat="promo">
   <div class="stage">
     <h2 class="h2">불깨를 알리는 방법</h2>
-    <p class="lead head-lead">잠실 팝업 오픈에 맞춰 준비하고 있는 홍보 계획입니다. <br>차량과 옥외광고, 전속 모델 히밥의 콘텐츠로 브랜드를 알리고 팝업 방문으로 이어지게 합니다.</p>
+    <p class="lead head-lead">잠실 팝업 오픈에 맞춰 준비하고 있는 홍보 계획입니다. <br>차량과 옥외광고, 먹방 크리에이터 히밥과의 협업 콘텐츠로 브랜드를 알리고 팝업 방문으로 이어지게 합니다.</p>
     <div class="car"><img loading="lazy" src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 메르세데스-AMG SL 63 불깨 아트카 측면 시안"></div>
     <div class="ads">
       <img loading="lazy" src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
@@ -662,7 +682,7 @@ textarea{resize:none;height:64px}
     <ul class="list">
       <li><a class="more" href="promo.html#artcar" aria-label="브랜드 아트카 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>브랜드 아트카</h3><p>메르세데스-AMG SL 63 차량 전체를 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다. <br>도심을 달리며 브랜드를 알리고 공식 SNS의 팝업 소식과 연결합니다.</p></li>
       <li><a class="more" href="promo.html#outdoor" aria-label="국내 옥외광고 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>국내 옥외광고</h3><p>버스 정류장과 버스, 지하철 역사 광고로 출퇴근길과 생활권에서 불깨를 알립니다.</p></li>
-      <li><h3>전속 모델 히밥</h3><p>먹방 크리에이터 히밥이 불깨 전속 모델로 함께합니다. <br>히밥 공식 유튜브에서 시그니처 떡볶이와 잠실 팝업 콘텐츠를 선보입니다.</p></li>
+      <li><h3>히밥 협업</h3><p>먹방 크리에이터 히밥과 3개월 동안 협업합니다. <br>히밥 공식 유튜브에서 불깨 영상 2편을 선보일 예정입니다.</p></li>
       <li><h3>숏폼과 지역 커뮤니티</h3><p>먹방과 밀키트 조리 숏폼을 만들고, 잠실과 송파 생활권 커뮤니티에 팝업 위치와 운영 시간을 안내합니다.</p></li>
     </ul>
     <p class="note">차량과 옥외광고 이미지는 디자인 시안입니다. 매체와 집행 일정은 협의를 거쳐 확정합니다.</p>

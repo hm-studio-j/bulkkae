@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BULKKAE | Tteokbokki from the goblin in a gat</title>
+<meta name="claude:search" content="Official website of BULKKAE, a Korean tteokbokki brand. See the menu, the frozen meal kit, the February 2027 pop-up at Lotte World Mall in Seoul, and franchise information.">
+<meta name="description" content="BULKKAE, a Korean tteokbokki brand. Signature tteokbokki, frozen meal kit, Lotte World Mall pop-up in Seoul and franchise inquiries.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BULKKAE">
+<meta property="og:url" content="https://bulkkae.com/en.html">
+<meta property="og:title" content="BULKKAE | Tteokbokki from the goblin in a gat">
+<meta property="og:description" content="BULKKAE, a Korean tteokbokki brand. Signature tteokbokki, frozen meal kit, Lotte World Mall pop-up in Seoul and franchise inquiries.">
+<meta property="og:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cheese Balls and King Cheese tteokbokki in black gat-shaped BULKKAE cups">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BULKKAE | Tteokbokki from the goblin in a gat">
+<meta name="twitter:description" content="BULKKAE, a Korean tteokbokki brand. Signature tteokbokki, frozen meal kit, Lotte World Mall pop-up in Seoul and franchise inquiries.">
+<meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
+<link rel="canonical" href="https://bulkkae.com/en.html">
+<link rel="alternate" hreflang="ko" href="https://bulkkae.com/">
+<link rel="alternate" hreflang="en" href="https://bulkkae.com/en.html">
+<link rel="alternate" hreflang="ja" href="https://bulkkae.com/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://bulkkae.com/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+<style>
+/*
+  기준 화면 1920×1080. 각 섹션은 1920×1080 무대(.stage)를 화면에 맞게 비율 그대로 줄이고 키운다.
+  12단 그리드: 좌우 여백 160, 본문 1600, 단 104, 거터 32. 반폭은 784(왼쪽 x160, 오른쪽 x976).
+  내용 덩어리는 머리 메뉴 아래(88~1080) 세로 중앙(약 y584)에 맞춘다. 휠 한 번에 한 섹션씩 이동. 900px 이하에서는 일반 스크롤.
+  색: 넓은 면은 오프화이트, 먹색, 버건디. 불깨 레드는 아치 글자와 강조에만 쓴다. 서체: 아치 글자 Montserrat Black(워드마크 계열), 한글 Pretendard.
+*/
+@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:900;font-display:block;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
+:root{--r:18px;--red:#D81E14;--wine:#6E1F22;--ink:#111;--paper:#F6F3EC;--line:#D9D3C7;--grey:#8E897F;--s:1;--gx:0px;--gy:0px;
+  --kr:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;--en:"Montserrat",var(--kr)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--kr);color:var(--ink);background:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.6;overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.2;font-weight:800;letter-spacing:-0.02em;text-wrap:balance}
+p{text-wrap:pretty}
+.nowrap{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*:not(main),*::before,*::after{animation:none!important;transition:none!important}}
+/* 섹션 전환: 페이지 전체를 위아래로 미끄러뜨림 */
+main{position:fixed;top:0;left:0;right:0;will-change:transform;transition:transform .95s cubic-bezier(.25,.8,.25,1)}
+main.still{transition:none}
+
+/* 섹션과 무대 */
+.sec{position:relative;height:100vh;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center}
+.bleed{position:absolute;left:0;right:0}
+
+/* 상단 메뉴 */
+.gnb{position:fixed;inset:0 0 auto 0;z-index:30;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gx) + 160px*var(--s));transition:color .3s,background .3s}
+.gnb .logo{width:168px}
+.burger,.m-only{display:none}
+.gnb .logo img{width:100%;transition:filter .3s}
+.gnb nav{display:flex;align-items:center;gap:44px;font-size:16px;font-weight:700}
+.gnb nav a{padding:6px 0;border-bottom:2px solid transparent}
+.gnb nav a:hover,.gnb nav a.on{border-bottom-color:currentColor}
+.gnb .ask{border:1.5px solid currentColor;padding:9px 22px!important;border-radius:999px}
+.gnb .ask:hover{background:currentColor}
+.gnb .ask:hover span{color:var(--paper)}
+body.dark .gnb{color:var(--paper)}
+body.dark .gnb .logo img{filter:invert(1)}
+body.dark .gnb .ask:hover span{color:var(--ink)}
+body.onpic .gnb .logo img{filter:invert(1)}
+
+/* 오른쪽 섹션 점 */
+.dots{position:fixed;right:clamp(16px,2.6vw,48px);top:50%;transform:translateY(-50%);z-index:30;list-style:none;display:flex;flex-direction:column;gap:14px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:13px;font-weight:700;color:var(--ink)}
+.dots span{opacity:0;transform:translateX(6px);transition:.25s}
+.dots i{width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;transition:.25s}
+.dots a.on i{background:currentColor;transform:scale(1.25)}
+.dots a.on span,.dots a:hover span{opacity:1;transform:none}
+.dots a.lt{color:var(--paper)}
+
+/* 메인 */
+.s-hero{background:var(--paper);color:var(--ink)}
+.s-hero .mark{position:absolute;left:680px;top:250px;width:560px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .copy{position:absolute;left:160px;top:672px;width:1600px;text-align:center;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .copy .t1{font-size:50px;font-weight:800;letter-spacing:-0.025em;line-height:1.25}
+.s-hero .copy .t2{font-size:22px;font-weight:700;color:var(--red);margin:16px 0 40px;display:flex;justify-content:center;align-items:center;gap:18px;white-space:nowrap}
+.s-hero .copy .t2 .bar{width:3px;height:1em;border-radius:2px;background:currentColor;opacity:.6}
+.s-hero .copy .t2 .dt{color:var(--ink);font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+@media (min-width:1101px) and (min-height:621px){
+  /* 날짜 줄 폭 = 제목(갓~깨) 폭. 버튼 줄은 원래 크기 그대로 가운데 */
+  .s-hero .copy{display:grid;justify-content:center;justify-items:stretch}
+  .s-hero .copy .t2{width:0;min-width:100%;justify-content:space-between;gap:0;font-size:24px}
+  .s-hero .copy .btns{width:0;min-width:100%;flex-wrap:nowrap}
+  .s-hero .copy .btns .btn{flex:none;white-space:nowrap}
+}
+.s-hero .btn{display:inline-flex;align-items:center;gap:14px;font-size:18px;font-weight:700;padding:15px 28px;border:2px solid var(--ink);border-radius:999px;transition:.2s}
+.s-hero .btn:hover{background:var(--ink);color:var(--paper)}
+.s-hero .btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.s-hero .insta,.s-hero .tiktok,.s-hero .blog{background:var(--ink);color:var(--paper)}
+.s-hero .insta:hover,.s-hero .tiktok:hover,.s-hero .blog:hover{background:var(--red);border-color:var(--red)}
+.btn svg,.go svg{width:20px}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:no-preference) and (min-width:1101px) and (min-height:621px){
+  .js .sec:not(.s-hero) .stage>*:not(.sr){opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .js .sec.in .stage>*:not(.sr){opacity:1;transform:none}
+  .js .sec.in .stage>*:nth-child(2){transition-delay:.38s}
+  .js .sec.in .stage>*:nth-child(3){transition-delay:.46s}
+  .js .sec.in .stage>*:nth-child(4){transition-delay:.54s}
+  .js .sec.in .stage>*:nth-child(5){transition-delay:.62s}
+  .js .sec.in .stage>*:nth-child(n+6){transition-delay:.7s}
+  .js .sec.in .stage>*:first-child{transition-delay:.3s}
+}
+@keyframes pop{from{opacity:0;transform:translateY(60px)}}
+
+/* 공통 제목 */
+.h2{font-size:64px;line-height:1.12}
+.lead{font-size:20px;color:#444;line-height:1.7}
+
+
+.s-hero .faq-btn{font-size:17px;font-weight:800;letter-spacing:0}
+
+/* 메뉴 */
+.s-menu .items{position:absolute;left:160px;top:310px;width:1600px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-bottom:2px solid var(--ink)}
+.s-menu .items div{padding-bottom:26px;text-align:center}
+.s-menu .items img{width:100%;height:390px;object-fit:cover;border-radius:14px;margin-bottom:22px}
+.s-menu .items h3{font-size:30px}
+.s-menu .items .p{font-size:20px;font-weight:700;margin:4px 0 6px}
+.s-menu .items .d{font-size:16px;color:#666}
+.s-menu{background:var(--paper)}
+.s-menu .cupnote{font-size:18px;margin-top:14px;text-align:left!important;width:auto!important}
+.s-menu .head{position:absolute;left:160px;top:140px;width:1600px;display:flex;justify-content:space-between;align-items:end}
+.s-menu .head .lead{font-size:18px;text-align:right;width:520px}
+.s-menu .more{position:absolute;left:160px;top:908px;width:1600px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.s-menu .sauce{display:flex;gap:36px;font-size:18px}
+.s-menu .sauce b{width:72px}
+.s-menu .sauce .hot{color:var(--red);font-weight:700}
+.s-menu .kit{display:grid;grid-template-columns:132px 1fr auto;gap:24px;align-items:center}
+.s-menu .kit img{width:132px;height:88px;object-fit:contain}
+.s-menu .kit h3{font-size:22px}
+.s-menu .kit p{font-size:16px;color:#555}
+.s-menu .kit .p{font-size:24px;font-weight:800}
+
+/* 팝업공간 */
+.s-store{background:var(--paper)}
+.s-store .pics{position:absolute;left:160px;top:246px;width:784px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.s-store .pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--ink)}
+.s-store .pics div{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#E9E4D9;color:#6B665C;font-size:20px;font-weight:700}
+.s-store .txt{position:absolute;left:976px;top:262px;width:784px}
+.s-store .h2{margin-bottom:22px}
+.s-store table{width:100%;border-collapse:collapse;margin-top:40px;font-size:19px}
+.s-store th{text-align:left;width:120px;font-weight:700;vertical-align:top}
+.s-store th,.s-store td{padding:20px 0;border-bottom:1px solid var(--line)}
+.s-store tr:first-child th,.s-store tr:first-child td{border-top:2px solid var(--ink)}
+.note{font-size:15px;color:#777;margin-top:18px}
+
+/* 해외 스크린 */
+.s-screen{background:var(--ink);color:var(--paper)}
+.s-screen .h2{position:absolute;left:160px;top:200px}
+.s-screen .cities{position:absolute;left:160px;top:350px;width:784px}
+.s-screen .city{border-top:1px solid #3a3a3a;padding:27px 84px 31px 0;position:relative}
+.s-screen .more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid var(--paper);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
+.s-screen .more svg{width:22px}
+.s-screen .more:hover{background:var(--paper);color:var(--ink)}
+.s-screen .city:last-child{border-bottom:1px solid #3a3a3a}
+.s-screen .city b{display:block;font-family:var(--en);font-weight:900;font-size:118px;line-height:1;letter-spacing:-0.01em}
+.s-screen .city span{display:block;margin-top:12px;font-size:19px;color:#CFCAC0}
+.s-screen .screen{position:absolute;left:976px;top:350px;box-sizing:border-box;width:784px;height:441px;background:var(--red);border:14px solid #2A2A2A;border-radius:var(--r);box-shadow:0 0 0 1px #444,0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.s-screen .screen svg{position:absolute;left:50%;top:26px;width:600px;transform:translateX(-50%)}
+.s-screen .screen svg text{font-family:var(--en);font-weight:900;fill:var(--paper)}
+.s-screen .screen img{position:absolute;left:50%;bottom:-16px;width:300px;transform:translateX(-50%)}
+.s-screen .screen .ad{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;transition:opacity .4s}
+.s-screen .screen .ad.on{opacity:1}
+.s-screen .flow{position:absolute;left:976px;top:823px;width:784px;font-size:19px;line-height:1.7;color:#CFCAC0}
+.s-screen .note{position:absolute;left:976px;top:912px;width:784px;color:#8E897F}
+
+/* 홍보 */
+.s-promo{background:var(--paper);color:var(--ink)}
+.s-promo .h2{position:absolute;left:160px;top:200px}
+.s-promo .head-lead{position:absolute;left:976px;top:200px;width:784px;color:#444}
+.s-promo .car{position:absolute;left:160px;top:350px;width:784px;height:248px;overflow:hidden;border-radius:14px;background:#fff}
+.s-promo .car img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.s-promo .ads{position:absolute;left:160px;top:622px;width:784px;height:258px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:258px;gap:24px}
+.s-promo .ads img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.s-promo .list{position:absolute;left:976px;top:350px;width:784px;height:530px;list-style:none;border-top:2px solid var(--ink);display:flex;flex-direction:column}
+.s-promo .list li{flex:1;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative;padding-right:84px}
+.s-promo .more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
+.s-promo .more svg{width:22px}
+.s-promo .more:hover{background:var(--ink);color:var(--paper)}
+.s-promo .list h3{font-size:24px;margin-bottom:8px}
+.s-promo .list p{font-size:17px;color:#444;line-height:1.7}
+.s-promo .note{position:absolute;left:160px;top:912px;margin:0;width:1600px;color:#777}
+
+/* 창업 안내 */
+.s-start{background:var(--wine);color:var(--paper)}
+.s-start .h2{position:absolute;left:160px;top:196px;font-size:72px}
+.s-start .intro{position:absolute;left:976px;top:196px;width:784px;font-size:18px;line-height:1.7}
+.s-start .intro p+p{margin-top:6px}
+.s-start h3.sub{position:absolute;left:160px;font-size:26px}
+.s-start .sub.a{top:410px}.s-start .sub.b{top:696px}
+.s-start .path{position:absolute;left:160px;top:476px;width:1600px;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--paper)}
+.s-start .path div{position:relative;padding:28px 36px 0 0}
+.s-start .path div::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper)}
+.s-start .path h4,.s-start .flow h4{font-size:22px;font-weight:800;margin-bottom:8px}
+.s-start .path p,.s-start .flow p{font-size:17px;opacity:.88;line-height:1.6}
+.s-start .flow{position:absolute;left:160px;top:756px;width:1600px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.s-start .flow div{border:1px solid rgba(246,243,236,.45);border-radius:var(--r);padding:22px 24px;min-height:150px}
+.s-start .law{position:absolute;left:160px;top:936px;width:1600px;font-size:16px;color:rgba(246,243,236,.85)}
+
+
+/* 자주 묻는 질문 */
+
+/* 창업 문의와 푸터 */
+.s-ask{background:var(--paper)}
+.s-ask .side{position:absolute;left:160px;top:128px;width:512px;height:552px;border-radius:var(--r) 0 0 var(--r);background:var(--ink);color:var(--paper);padding:52px;display:flex;flex-direction:column;justify-content:space-between}
+.s-ask .side h2{font-size:44px;margin-bottom:18px}
+.s-ask .side p{font-size:18px;color:#CFCAC0}
+.s-ask .side .mailto{margin-top:14px;font-size:16px}
+.s-ask .side .mailto a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.s-ask .side img{width:230px;align-self:flex-end;filter:invert(1)}
+.s-ask form{position:absolute;left:672px;top:128px;width:1088px;height:552px;padding:44px 32px;border:1px solid var(--line);border-left:0;border-radius:0 var(--r) var(--r) 0;display:grid;grid-template-columns:512px 1fr;gap:22px 32px;align-content:start}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:10px 0;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--red)}
+textarea{resize:none;height:64px}
+.agree{grid-column:1/-1;font-size:14px;color:#555;line-height:1.7;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.agree label{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin-top:6px}
+.agree input{width:18px;height:18px;accent-color:var(--red)}
+.go{font:inherit;font-weight:800;font-size:17px;background:var(--ink);color:var(--paper);border:0;padding:16px 30px;border-radius:999px;cursor:pointer;display:inline-flex;gap:12px;align-items:center;flex:none}
+.go:hover{background:var(--red)}
+.done{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--red);min-height:22px}
+
+.policy{bottom:calc(var(--gy) + 320px*var(--s));height:calc(60px*var(--s));background:var(--wine)}
+.foot{bottom:0;height:calc(var(--gy) + 320px*var(--s));background:var(--ink)}
+.s-ask .pol{position:absolute;left:160px;top:700px;height:60px;display:flex;align-items:center;gap:36px;font-size:17px;font-weight:700;color:var(--paper)}
+.s-ask .info{position:absolute;left:160px;top:820px;width:760px;color:#A9A49A;font-size:15px;line-height:2}
+.s-ask .info .row1{display:flex;align-items:center;gap:28px;margin-bottom:26px}
+.s-ask .info .row1 img{width:210px;filter:invert(1)}
+.s-ask .info .sns{display:flex;gap:10px}
+.s-ask .info .sns a{width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.s-ask .info .sns svg{width:20px}
+.s-ask .info .sns .handle{width:auto;height:auto;border-radius:0;background:none;color:#A9A49A;font-size:15px;margin-left:4px}
+.s-ask .info .sns .handle:hover{color:var(--paper)}
+.s-ask .info .sns .handle+a{margin-left:16px}
+.s-ask .info b{color:var(--paper);font-weight:700}
+.s-ask .info .corp{display:flex;align-items:center;flex-wrap:wrap}
+.s-ask .info .corp b{margin-right:16px}
+.s-ask .info .klogan{height:22px;width:auto;margin-right:14px;filter:invert(1) brightness(1.9)}
+.s-ask .info .mail{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.s-ask .info span{margin-right:16px}
+.s-ask .map{position:absolute;left:976px;top:820px;width:560px;display:grid;grid-template-columns:repeat(5,auto);justify-content:start;column-gap:28px}
+.s-ask .qrs{position:absolute;left:1568px;top:820px;width:192px;display:flex;gap:16px}
+.s-ask .qrs a{display:block;width:88px;text-align:center;font-size:13px;font-weight:700;color:#A9A49A;line-height:1}
+.s-ask .qrs a:hover{color:var(--paper)}
+.s-ask .qrs img{display:block;width:88px;height:88px;border-radius:8px;margin-bottom:10px}
+.s-ask .map h4{font-size:17px;color:var(--paper);font-weight:700;margin-bottom:14px}
+.s-ask .map a{display:block;font-size:15px;color:#A9A49A;line-height:2;white-space:nowrap}
+.s-ask .map a:hover{color:var(--paper)}
+
+/* 폭 1100px 이하 또는 높이 620px 이하: 한 열 일반 스크롤 */
+@media (max-width:1100px), (max-height:620px){
+  html,body{height:auto}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{overflow-x:clip;overflow-y:auto;background:var(--paper)}
+  main{position:static;transform:none!important;transition:none}
+  .sec{height:auto;overflow:visible}
+  .stage{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;max-width:760px;margin:0 auto;padding:104px 24px 72px}
+  .stage>*:not(.sr){position:static!important;width:auto!important;height:auto!important}
+  .bleed{position:static}
+  .dots{display:none}
+  img{height:auto}
+  .stage *{min-width:0}
+  input,select,textarea{width:100%}
+
+  .gnb{height:64px;padding:0 20px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+  .gnb .logo{width:128px;position:relative;z-index:2}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:7px;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative;z-index:2}
+  .burger i{display:block;width:24px;height:2px;margin:0 auto;background:var(--ink);transition:.25s}
+  body.menu-open .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+  body.menu-open .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  .gnb nav{position:fixed;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;background:var(--paper);border-bottom:1px solid var(--line);font-size:18px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+  body.menu-open .gnb nav{transform:none;opacity:1;visibility:visible}
+  .gnb nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .gnb nav a.on{border-bottom-color:var(--line);color:var(--red)}
+  .gnb .m-only{display:block}
+  .gnb .ask{margin-top:16px;text-align:center;border:0!important;border-radius:999px;background:var(--ink);color:var(--paper);padding:14px!important}
+
+  .h2,.s-start .h2{font-size:clamp(28px,7.4vw,40px)}
+  .lead{font-size:16px}
+
+  .s-hero .stage{padding-top:120px;padding-bottom:72px}
+  .s-hero .mark{max-width:380px;margin:0 auto 36px}
+  .s-hero .copy{text-align:center}
+  .s-hero .copy .t1{font-size:clamp(26px,7vw,40px)}
+  .s-hero .copy .t2{font-size:16px;margin:12px 0 28px;flex-direction:column;gap:4px}
+  .s-hero .copy .t2 .bar{display:none}
+  .s-hero .copy .t2 .dt{font-size:15px}
+  .s-hero .btn{font-size:15px;padding:12px 18px;gap:8px}
+  .s-hero .btn svg{width:18px}
+  .s-hero .btns{gap:10px;flex-wrap:nowrap}
+
+
+  .s-menu .head{display:block}
+  .s-menu .head .lead{text-align:left;margin-top:10px;width:auto}
+  .s-menu .cupnote{font-size:15px}
+  .s-menu .more{grid-template-columns:1fr;gap:18px;margin-top:20px}
+  .s-menu .sauce{gap:20px;font-size:16px;flex-wrap:wrap}
+  .s-menu .kit{grid-template-columns:88px 1fr;gap:6px 16px}
+  .s-menu .kit img{width:88px;height:60px;grid-row:span 2}
+  .s-menu .kit h3{font-size:19px}
+  .s-menu .kit p{font-size:14px}
+  .s-menu .kit .p{font-size:18px;grid-column:2}
+
+
+
+  .s-screen .cities{margin:20px 0 28px}
+  .s-screen .city b{font-size:clamp(48px,14vw,96px)}
+  .s-screen .city span{font-size:15px}
+  .s-screen .city{padding-right:56px}
+  .s-screen .more{width:42px;height:42px}
+  .s-screen .more svg{width:18px}
+  .s-screen .screen{position:relative!important;left:auto;top:auto;height:auto!important;aspect-ratio:16/9;border-width:8px}
+  .s-screen .screen svg{width:76%;top:6%}
+  .s-screen .screen img{width:38%}
+  .s-screen .flow{margin-top:24px;font-size:16px}
+  .s-screen .note{font-size:13px;margin-top:12px}
+  .s-promo .head-lead{margin:14px 0 28px}
+  .s-promo .ads{display:grid!important;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:8px;margin-top:16px}
+  .s-promo .ads img{height:auto;aspect-ratio:1}
+  .s-promo .car{aspect-ratio:auto}
+  .s-promo .car img{height:auto}
+  .s-promo .list{display:block}
+  .s-promo .list{margin-top:32px}
+  .s-promo .list h3{font-size:19px}
+  .s-promo .list p{font-size:15px}
+  .s-promo .list li{padding:18px 60px 18px 0}
+  .s-promo .more{width:42px;height:42px}
+  .s-promo .more svg{width:18px}
+  .s-promo .note{font-size:13px}
+  .s-start .intro{margin:18px 0 40px;font-size:16px}
+  .s-start h3.sub{font-size:21px;margin:0 0 20px}
+  .s-start .path{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--paper);row-gap:22px;margin-bottom:48px}
+  .s-start .path div{padding:0 0 0 22px}
+  .s-start .path div::before{left:-9px;top:5px}
+  .s-start .path h4,.s-start .flow h4{font-size:18px}
+  .s-start .path p,.s-start .flow p{font-size:15px}
+  .s-start .flow{grid-template-columns:1fr 1fr;gap:12px}
+  .s-start .flow div{min-height:0;padding:16px}
+  .s-start .law{margin-top:20px;font-size:14px}
+
+
+  .s-ask .stage{padding-bottom:0}
+  .s-ask .side{gap:20px;padding:32px 24px;border-radius:var(--r) var(--r) 0 0}
+  .s-ask .side h2{font-size:28px}
+  .s-ask .side p{font-size:15px}
+  .s-ask .side img{width:150px}
+  .s-ask form{grid-template-columns:1fr!important;border-left:1px solid var(--line);border-radius:0 0 var(--r) var(--r);padding:24px;gap:18px}
+  .agree{flex-direction:column;align-items:stretch;font-size:13px}
+  .go{justify-content:center}
+  .policy,.foot{display:none}
+  .s-ask .pol{background:var(--wine);margin:48px -24px 0;padding:16px 24px;gap:24px;font-size:14px}
+  .s-ask .info{background:var(--ink);margin:0 -24px;padding:32px 24px 40px;font-size:13px;line-height:1.9}
+  .s-ask .info .row1{flex-wrap:wrap;gap:16px}
+  .s-ask .info .row1 img{width:150px}
+  .s-ask .info p span{display:block;margin-right:0}
+  .s-ask .info .corp span{flex-basis:100%}
+  .s-ask .map,.s-ask .qrs{display:none!important}
+}
+@media (max-width:480px){
+  .s-ask .agree input{width:22px;height:22px}
+  .s-ask .pol a{display:inline-flex;align-items:center;min-height:44px}
+  .s-ask .info .mail{display:inline-block;padding:10px 0}
+  .s-ask .info .sns{flex-wrap:wrap;row-gap:12px;align-items:center}
+  .s-ask .info .sns .handle{margin-right:6px}
+  .s-ask .info .sns .handle+a{margin-left:0}
+  .s-hero .sns-btn{width:46px;height:46px;padding:0;justify-content:center;flex:none}
+  .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (max-width:1100px) and (min-width:700px){
+  .s-start .flow{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:1100px) and (min-width:820px){
+  .stage{max-width:960px;padding-left:40px;padding-right:40px}
+  .s-ask .stage{max-width:960px}
+  .s-ask form{grid-template-columns:1fr 1fr!important}
+}
+/* 태블릿과 휴대폰: 메뉴, 팝업공간 */
+@media (max-width:1100px), (max-height:620px){
+  .s-menu .items{margin-top:24px;gap:16px}
+  .s-menu .items img{height:auto;aspect-ratio:4/3;margin-bottom:14px}
+  .s-menu .items h3{font-size:22px}
+  .s-menu .items .p{font-size:18px}
+  .s-menu .items .d{font-size:15px}
+  .s-store .txt{margin-top:28px}
+  .s-store table{font-size:16px;margin-top:22px}
+  .s-store th{width:72px}
+  .s-store th,.s-store td{padding:14px 0}
+}
+/* 휴대폰 최적화 */
+@media (max-width:699px){
+  .stage{padding:56px 20px}
+  .h2,.s-start .h2{font-size:clamp(27px,7.6vw,34px)}
+  .s-hero .stage{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 20px 48px}
+  .s-hero .mark{width:min(68vw,300px)!important;margin:0 auto 32px}
+  .s-hero .copy .t2{font-size:17px}
+  .s-hero .copy .t2 .dt{font-size:16px}
+  .s-hero .btn{min-height:48px;font-size:16px}
+  .s-hero .sns-btn{width:48px;height:48px;padding:0;justify-content:center;flex:none}
+  .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .s-hero .faq-btn{font-size:14px}
+  .s-hero .btns{flex-wrap:wrap;justify-content:center;gap:10px}
+  .s-hero .btns .btn:first-child{flex:0 0 100%;max-width:232px;margin:0 calc(50% - 116px);justify-content:center}
+  .gnb .logo{padding:10px 0}
+
+  .s-menu .items{grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
+  .s-menu .items div{display:grid;grid-template-columns:136px 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:16px;padding:14px 0;text-align:left;border-bottom:1px solid var(--line)}
+  .s-menu .items div:last-child{border-bottom:0}
+  .s-menu .items img{grid-column:1;grid-row:1/-1;aspect-ratio:1/.86;margin:0;border-radius:12px}
+  .s-menu .items h3{grid-column:2;grid-row:2;font-size:20px}
+  .s-menu .items .p{grid-column:2;grid-row:3;font-size:19px;font-weight:800;margin:2px 0 4px}
+  .s-menu .items .d{grid-column:2;grid-row:4;line-height:1.5}
+  .s-menu .kit{grid-template-columns:108px 1fr}
+  .s-menu .kit img{width:108px;height:auto;aspect-ratio:3/2;grid-row:span 2;align-self:center}
+  .s-menu .kit p{font-size:15px;line-height:1.5}
+
+  .s-store .pics{gap:8px}
+  .s-store .pics img{border-radius:12px}
+  .s-store .pics div{border-radius:12px;font-size:16px}
+  .note,.s-screen .note,.s-promo .note{font-size:14px}
+
+  .s-screen .city{padding:20px 0}
+  .s-promo .list h3{font-size:18px}
+  .s-promo .more{width:44px;height:44px}
+  .s-start .intro{margin-bottom:32px}
+  .s-start .path{margin-bottom:40px}
+  .s-start .flow{grid-template-columns:1fr}
+  .s-start .flow div{padding:16px 18px}
+
+
+  .s-ask .stage{padding-bottom:0}
+  .s-ask .side{flex-direction:row;align-items:center;gap:14px;padding:24px 20px}
+  .s-ask .side h2{font-size:25px;margin-bottom:8px}
+  .s-ask .side img{width:92px;flex:none;align-self:center}
+  .s-ask form{padding:22px 20px}
+  .agree label{min-height:44px;font-size:16px}
+  .agree{font-size:14px;line-height:1.6}
+  .go{width:100%;min-height:54px}
+  .done:empty{display:none}
+  .s-ask .pol{margin:40px -20px 0;padding:4px 20px;gap:4px 22px;flex-wrap:wrap}
+  .s-ask .pol a{display:inline-flex;align-items:center;min-height:44px}
+  .s-ask .info{margin:0 -20px;padding:28px 20px calc(32px + env(safe-area-inset-bottom));font-size:14px;line-height:1.8}
+  .s-ask .info .sns a:not(.handle){width:44px;height:44px}
+  .s-ask .info .sns .handle{min-height:44px}
+  .gnb nav{max-height:calc(100dvh - 64px);overflow-y:auto}
+}
+.tl{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.s-store .tl{display:inline-block;font-size:18px;margin-top:14px}
+@media (max-width:1100px),(max-height:620px){.tl{display:inline-block;padding:10px 0}.s-store .tl{font-size:16px;margin-top:8px}.s-menu .kit .tl{margin:-6px 0 -10px}}
+@media (max-width:1100px),(max-height:620px){.gnb .logo{padding:10px 0}.s-ask .pol{flex-wrap:wrap;gap:4px 22px}.s-ask .pol a,.s-ask .info a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}}
+/* 휴대폰 간격과 줄바꿈 정리 */
+@media (max-width:699px){
+  .stage{padding:40px 20px}
+  .s-menu .cupnote br,.head-lead br,.s-screen .flow br,.s-promo .list p br{display:none}
+  .lead,.s-menu .cupnote,.s-menu .head .lead{font-size:16px;line-height:1.6}
+  .s-menu .items{margin-top:18px}
+  .s-menu .more{margin-top:16px;gap:0}
+  .s-menu .sauce{padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .s-menu .kit{grid-template-columns:88px 1fr;padding-top:16px;align-items:start}
+  .s-menu .kit img{width:88px;align-self:start;margin-top:4px}
+  .s-menu .kit h3{margin-bottom:4px}
+  .s-menu .kit p{text-wrap:wrap}
+  .s-menu .kit .tl{display:table;margin:0}
+  .s-store .stage{display:flex;flex-direction:column}
+  .s-store .txt{margin-top:0}
+  .s-store .h2{margin-bottom:12px}
+  .s-store td{text-wrap:wrap}
+  .s-store .pics{order:2;margin-top:20px}
+  .s-store .pics img,.s-store .pics div{aspect-ratio:16/9}
+  .s-screen .cities{margin:14px 0 20px}
+  .s-screen .city{padding:14px 0}
+  .s-screen .city b{font-size:clamp(38px,12vw,72px)}
+  .s-screen .city span{margin-top:6px}
+  .s-screen .flow{margin-top:18px}
+  .s-promo .head-lead{margin:12px 0 20px}
+  .s-promo .list{margin-top:24px}
+  .s-promo .list li{padding:16px 0}
+  .s-promo .list li:has(.more){padding-top:6px}
+  .s-promo .list li:has(.more) h3{padding-right:60px;min-height:44px;margin-bottom:4px;display:flex;align-items:center}
+  .s-promo .more{top:6px;transform:none}
+  .s-promo .note{margin-top:14px}
+  .s-start .intro{margin:14px 0 28px}
+  .s-start h3.sub{margin-bottom:16px}
+  .s-start .path{row-gap:18px;margin-bottom:32px}
+  .s-start .path h4,.s-start .flow h4{margin-bottom:4px}
+  .s-start .flow{gap:10px}
+  .s-start .flow div{padding:14px 16px}
+  .s-ask .side{display:grid;grid-template-columns:1fr 76px;gap:10px 12px;padding:20px}
+  .s-ask .side>div{display:contents}
+  .s-ask .side h2{grid-column:1;grid-row:1;align-self:center;margin:0}
+  .s-ask .side img{grid-column:2;grid-row:1;width:76px}
+  .s-ask .side p{grid-column:1/-1;grid-row:2}
+  .s-ask form{gap:14px}
+  .agree label{font-size:15px;letter-spacing:-.02em}
+  .s-ask .pol{margin-top:32px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px}
+  .s-ask .info .sns .handle{display:none}
+}
+/* 첫 화면 배경 산수화. 부스 외벽 원본을 조각으로 나눠 글자 둘레에 배치. 진하기는 각 opacity 값 */
+.s-hero .stage{z-index:1}
+.s-hero .crest{position:absolute;left:680px;top:250px;width:560px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .crest .mark{position:relative;left:auto;top:auto;width:100%;margin:0;max-width:none;animation:none}
+.s-hero .copy{top:656px}
+.s-hero .scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.s-hero .scene>*{position:absolute}
+.s-hero .scene img{max-width:none}
+.s-hero .land{left:-3%;bottom:0;width:45%;opacity:.26}
+.s-hero .land img{display:block;width:100%;height:auto}
+.s-hero .land .tw{position:absolute;left:0;top:0}
+.s-hero .land.far{left:auto;right:-3%;transform:scaleX(-1);opacity:.13}
+.s-hero .tree{right:6%;bottom:0;width:20%}
+.s-hero .c1{left:13%;top:23%;width:12%;opacity:.26}
+.s-hero .c2{right:27%;top:15%;width:8%;opacity:.2;transform:scaleX(-1)}
+.s-hero .btn:not(.insta):not(.tiktok):not(.blog):not(:hover){background:var(--paper)}
+@media (max-width:1100px),(max-height:620px){
+  .s-hero .stage{position:relative;padding-bottom:calc(28vw + 30px)}
+  .s-hero .crest{position:relative!important;left:auto;top:auto;width:min(68vw,300px)!important;margin:0 auto 22px}
+  .s-hero .crest .mark{width:100%!important;margin:0}
+  .s-hero .land{left:-6%;width:70%}
+  .s-hero .tree{right:3%;width:18%}
+  .s-hero .c1{left:6%;top:90px;width:17%}
+  .s-hero .c2{right:7%;top:120px;width:13%}
+}
+@media (max-width:600px){
+  .s-hero .stage{padding:92px 20px 150px}
+  .s-hero .land{left:-8%;width:92%}
+  .s-hero .land.far{display:none}
+  .s-hero .tree{right:2%;width:27%}
+  .s-hero .c1{left:5%;top:88px;width:22%}
+  .s-hero .c2{right:5%;top:112px;width:16%}
+}
+/* 오른쪽 위 언어 선택 */
+.gnb nav{margin-left:auto}
+.lang{order:3;display:flex;align-items:center;gap:2px;margin-left:24px;margin-right:-8px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;opacity:.65}
+.lang a:hover,.lang a[aria-current]{opacity:1}
+.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:1100px),(max-height:620px){.lang{order:0;margin:0 8px 0 auto;position:relative;z-index:2}}
+/* 그림 아래쪽을 안개처럼 풀어 다음 화면과 이어지게 함 */
+.land{-webkit-mask-image:linear-gradient(#000 45%,transparent 98%);mask-image:linear-gradient(#000 45%,transparent 98%)}
+.tree{-webkit-mask-image:linear-gradient(#000 68%,transparent 98%);mask-image:linear-gradient(#000 68%,transparent 98%)}
+/* 언어를 바꿀 때 화면이 부드럽게 겹쳐 넘어감 */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* 영어 글자 길이에 맞춘 크기 조정. 배치는 한국어와 같음 */
+@media (min-width:1101px) and (min-height:621px){
+  .s-hero .copy .t2{justify-content:center;gap:18px}
+  .s-ask .map{column-gap:18px}
+  .s-ask .map h4{font-size:15px}
+  .s-ask .map a{font-size:13px;line-height:2.3}
+}
+@media (max-width:640px){.info *,.foot *,footer *{white-space:normal!important}}
+</style>
+</head>
+<body>
+
+<header class="gnb">
+  <a class="logo" href="#main" aria-label="BULKKAE home"><img src="assets/logo-h.svg" alt="BULKKAE"></a>
+  <div class="lang" role="group" aria-label="Language"><a href="index.html" lang="ko" hreflang="ko" aria-label="KR 한국어">KR</a><a href="en.html" lang="en" hreflang="en" aria-label="EN English" aria-current="true">EN</a><a href="ja.html" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a></div>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  <nav id="gnbnav">
+    <a href="brand-en.html">About</a>
+    <a href="#menu" data-cat="menu">Menu</a>
+    <a href="#store" data-cat="store">Pop-up</a>
+    <a href="#screen" data-cat="promo">Promotion</a>
+    <a href="#start" data-cat="start">Franchise</a>
+    <a class="ask" href="#ask"><span>Franchise inquiry</span></a>
+  </nav>
+</header>
+
+<ul class="dots" id="dots" aria-label="Go to section"></ul>
+
+<main>
+
+<section class="sec s-hero" id="main" data-label="Home" data-cat="main">
+  <div class="stage">
+    <h1 class="sr">BULKKAE, tteokbokki from the goblin in a gat</h1>
+    <div class="crest"><img class="mark" src="assets/logo-brush.svg" alt="BULKKAE brush lettering logo"></div>
+    <div class="copy">
+      <p class="t1">Tteokbokki from the goblin in a gat</p>
+      <p class="t2"><span class="dt">2027. 2. 1 ~ 2. 28</span><span class="bar" aria-hidden="true"></span><span class="ev">Pop-up at Lotte World Mall, Seoul</span></p>
+      <div class="btns">
+        <a class="btn" href="#ask">Franchise inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <a class="btn insta sns-btn" href="https://www.instagram.com/bulkkae_official/" aria-label="BULKKAE on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> <span>Instagram</span></a>
+        <a class="btn tiktok sns-btn" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg> <span>TikTok</span></a>
+        <a class="btn blog sns-btn" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer" aria-label="BULKKAE Naver blog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.6l5 7.3V4H19v16h-4.6l-5-7.3V20H5z"/></svg> <span>Blog</span></a>
+        <a class="btn sns-btn faq-btn" href="faq-en.html" aria-label="FAQ">FAQ</a>
+      </div>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <img class="c1" src="assets/hero-cloud.svg" alt=""><img class="c2" src="assets/hero-cloud.svg" alt="">
+    <div class="land far"><img src="assets/hero-hills.svg" alt=""></div>
+    <div class="land"><img src="assets/hero-hills.svg" alt=""><img class="tw" src="assets/hero-towers.svg" alt=""></div>
+    <img class="tree" src="assets/hero-tree.svg" alt="">
+  </div>
+</section>
+
+<section class="sec s-menu" id="menu" data-label="Menu" data-cat="menu">
+  <div class="stage">
+    <div class="head">
+      <div>
+        <h2 class="h2">Signature Tteokbokki</h2>
+        <p class="lead cupnote">Add the brim holder and the cup becomes a gat, the traditional Korean hat. <br>Black outside and white inside, so the red of the tteokbokki stands out.</p>
+      </div>
+      <p class="lead">Pick one of 3 rice cakes and one of 2 sauces.</p>
+    </div>
+    <div class="items">
+      <div><img src="assets/menu-cheeseball.webp" width="4" height="3" alt="Cheese Balls tteokbokki in a BULKKAE gat cup"><h3>Cheese Balls</h3><p class="p">₩11,900</p><p class="d">Round rice cakes filled with cheese.</p></div>
+      <div><img src="assets/menu-daewang.webp" width="4" height="3" alt="King Cheese tteokbokki in a BULKKAE gat cup with cheese flowing out"><h3>King Cheese</h3><p class="p">₩11,900</p><p class="d">Split the thick rice cake and the cheese stretches.</p></div>
+      <div><img src="assets/menu-garae.webp" width="4" height="3" alt="Garaetteok tteokbokki in a BULKKAE gat cup"><h3>Garaetteok</h3><p class="p">₩9,900</p><p class="d">Long, thick rice cakes served whole.</p></div>
+    </div>
+    <div class="more">
+      <div class="sauce"><b>Sauce</b><span>Regular</span><span class="hot">Extra Spicy</span></div>
+      <div class="kit">
+        <img src="assets/mealkit-cut.webp" alt="BULKKAE King Cheese meal kit packs, Regular and Extra Spicy" loading="lazy">
+        <div><h3>King Cheese frozen meal kit</h3><p>Serves 2 to 3, ramen noodles to be added. Sold at the pop-up and on Naver Smart Store (limited to 50,000). <a class="tl" href="mealkit-en.html">How to cook</a></p></div>
+        <span class="p">₩11,900</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec s-store" id="store" data-label="Pop-up" data-cat="store">
+  <div class="stage">
+    
+    <div class="pics">
+      <div>Pop-up space</div>
+      <div>Pop-up space</div>
+      <div>Pop-up space</div>
+      <div>Pop-up space</div>
+    </div>
+    <div class="txt">
+      <h2 class="h2">Lotte World Mall, Jamsil<br>Pop-up</h2>
+      <p class="lead">Cooked on the spot and served in a gat cup.</p>
+      <table>
+        <tr><th>Place</th><td>Lotte World Mall, Jamsil</td></tr>
+        <tr><th>Dates</th><td><span class="nowrap">February 1 to 28, 2027</span> <span class="nowrap">(one month)</span></td></tr>
+        <tr><th>Activities</th><td>Tasting, rice cake and sauce vote, goblin photo zone</td></tr>
+      </table>
+      <p class="note">Opening hours and activities will be confirmed with Lotte World Mall.</p>
+      <a class="tl" href="popup-en.html">See pop-up details</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec s-screen" id="screen" data-label="Global screens" data-cat="promo" data-dark>
+  <div class="stage">
+    <h2 class="h2">BULKKAE on the world's big screens</h2>
+    <div class="cities">
+      <div class="city"><b>NEW YORK</b><span>Large screen in Times Square, New York</span></div>
+      <div class="city"><b>OSAKA</b><span>Large screen in Dotonbori, Osaka</span></div>
+    </div>
+    <div class="screen" role="img" aria-label="Draft of the BULKKAE ad for large screens">
+      <svg viewBox="0 0 1240 560" aria-hidden="true"><path id="arc2" d="M 30 500 Q 620 40 1210 500" fill="none"/><text font-size="236"><textPath href="#arc2" startOffset="50%" text-anchor="middle" textLength="1150" lengthAdjust="spacingAndGlyphs">BULKKAE</textPath></text></svg>
+      <img src="assets/char-sit.svg" alt="">
+      <video class="ad" src="assets/screen-ad-web.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    </div>
+    <p class="flow">We plan to run BULKKAE ads on large screens in Times Square and Dotonbori. <br>We will film them on site and share the footage in Korea on social media and short videos.</p>
+    <p class="note">The screen image is a draft. Media and dates will be confirmed after discussion.</p>
+  </div>
+</section>
+
+<section class="sec s-promo" id="promo" data-label="Promotion plan" data-cat="promo">
+  <div class="stage">
+    <h2 class="h2">How we spread the word</h2>
+    <p class="lead head-lead">This is what we are preparing for the Jamsil pop-up. <br>A car, outdoor ads and videos with mukbang creator Heebab will introduce the brand and bring people to the pop-up.</p>
+    <div class="car"><img loading="lazy" src="assets/car-side-1217.jpg" alt="Side view draft of the BULKKAE art car, a Mercedes-AMG SL 63 wrapped with King Cheese tteokbokki, flames and the BULKKAE logo"></div>
+    <div class="ads">
+      <img loading="lazy" src="assets/ad-shelter.webp" alt="Draft of a BULKKAE bus shelter ad">
+      <img loading="lazy" src="assets/ad-bus.webp" alt="Draft of a bus ad with BULKKAE graphics">
+      <img loading="lazy" src="assets/ad-subway.webp" alt="Draft of a BULKKAE subway station ad">
+    </div>
+    <ul class="list">
+      <li><a class="more" href="promo-en.html#artcar" aria-label="See the art car images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>Brand art car</h3><p>We will wrap a Mercedes-AMG SL 63 in goblins, flames and our signature red. <br>It will drive through the city and lead people to pop-up news on our social media.</p></li>
+      <li><a class="more" href="promo-en.html#outdoor" aria-label="See the outdoor ad images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>Outdoor ads in Korea</h3><p>Ads at bus stops, on buses and in subway stations reach people on their daily commute.</p></li>
+      <li><h3>Working with Heebab</h3><p>We are working with mukbang creator Heebab for three months. <br>Two BULKKAE videos are planned for Heebab's official YouTube channel.</p></li>
+      <li><h3>Short videos and local communities</h3><p>We will make short mukbang and meal kit videos, and share the pop-up location and hours with communities around Jamsil and Songpa.</p></li>
+    </ul>
+    <p class="note">Car and outdoor ad images are design drafts. Media and dates will be confirmed after discussion.</p>
+  </div>
+</section>
+
+<section class="sec s-start" id="start" data-label="Franchise steps" data-cat="start" data-dark>
+  <div class="stage">
+    <h2 class="h2">BULKKAE franchise</h2>
+    <div class="intro">
+      <p>We will prepare our franchise after checking menu response, costs and cooking times at the Jamsil pop-up.</p>
+      <p>We do not recruit owners with a menu or operation we have not tested.</p>
+      <p>We are not recruiting franchisees yet.</p>
+      <p>Leave an inquiry and we will contact you first when recruitment opens.</p>
+    </div>
+    <h3 class="sub a">Steps before recruitment</h3>
+    <div class="path">
+      <div><h4>Pop-up survey</h4><p>We collect sales by menu and the rice cake and sauce votes at the pop-up.</p></div>
+      <div><h4>Cost and time test</h4><p>We measure cost and serving time for each mix of rice cake, sauce and topping.</p></div>
+      <div><h4>Options and training</h4><p>We add the final options to the POS and build cooking and service training.</p></div>
+      <div><h4>Pilot store</h4><p>We check that the menu and operation work in a real store.</p></div>
+      <div><h4>Disclosure filing</h4><p>We open recruitment after registering the disclosure document required by Korean law.</p></div>
+    </div>
+    <h3 class="sub b">Once recruitment opens</h3>
+    <div class="flow">
+      <div><h4>Notice</h4><p>We contact people who left an inquiry first, in order.</p></div>
+      <div><h4>Meeting</h4><p>We hear about your area and plans and explain how the store runs.</p></div>
+      <div><h4>Disclosure document</h4><p>You receive the costs and contract terms before signing.</p></div>
+      <div><h4>Review and contract</h4><p>We sign only after 14 days from the day you receive it.</p></div>
+    </div>
+    <p class="law">Under Korean franchise law, a franchisor may not take franchise fees or sign a contract until 14 days after providing the disclosure document.</p>
+  </div>
+</section>
+
+<section class="sec s-ask" id="ask" data-label="Franchise inquiry" data-cat="start" data-dark-below="380">
+  <div class="bleed policy"></div>
+  <div class="bleed foot"></div>
+  <div class="stage">
+    <div class="side">
+      <div>
+        <h2>Franchise inquiry</h2>
+        <p>Leave your preferred area and contact details. Your message reaches us by email, and we will reply in order when recruitment opens.</p>
+      </div>
+      <img src="assets/char-cheese.svg" alt="" aria-hidden="true">
+    </div>
+    <form id="lead" novalidate>
+      <label>Name<input name="name" autocomplete="name" maxlength="30" required placeholder="Enter your name"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9\-\s]{9,20}" required placeholder="010-0000-0000"></label>
+      <label>Preferred area<input name="area" maxlength="40" placeholder="e.g. Songpa-gu, Seoul"></label>
+      <label>Food business experience
+        <select name="exp"><option value="">Please select</option><option>None</option><option>Less than 3 years</option><option>3 years or more</option></select>
+      </label>
+      <label class="full">Message<textarea name="msg" maxlength="800" placeholder="Ask us anything"></textarea></label>
+      <div class="agree">
+        <div>
+          Collected: name, phone, preferred area, food business experience, message<br>
+          Purpose: franchise notice and consultation <br>
+          Kept for: 1 year from the inquiry date <br>
+          You may decline, but we cannot take your inquiry without consent.
+          <label><input type="checkbox" name="agree"> I agree to the collection and use of my personal information (required)</label>
+        </div>
+        <button class="go" type="submit">Send by email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="done" id="done" role="status"></p>
+    </form>
+
+    <div class="pol"><a href="popup-en.html">Pop-up info</a><a href="mealkit-en.html">Meal kit</a><a href="origin-en.html">Origin & allergens</a><a href="faq-en.html">FAQ</a><a href="terms.html">Terms (Korean)</a><a href="privacy.html">Privacy (Korean)</a></div>
+
+    <div class="info">
+      <div class="row1">
+        <img src="assets/logo-h.svg" alt="BULKKAE">
+        <div class="sns">
+          <a href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer" aria-label="BULKKAE on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a class="handle" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">@bulkkae_official</a>
+          <a href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer" aria-label="BULKKAE on TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+          <a class="handle" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer">@bulkkae</a>
+          <a href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer" aria-label="BULKKAE Naver blog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.6l5 7.3V4H19v16h-4.6l-5-7.3V20H5z"/></svg></a>
+          <a class="handle" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">Blog</a>
+        </div>
+      </div>
+      <p class="corp"><img class="klogan" src="assets/klogan.png" alt="Klogän"><b>K Logan</b> <span class="nowrap">CEO Lee Seong-il</span><span class="nowrap">Business No. 301-37-28983</span></p>
+      <p><span class="nowrap">5F, 265 Sinheung-ro, Uijeongbu-si, Gyeonggi-do, Korea</span><span class="nowrap">Email <a class="mail" href="mailto:klog12080@gmail.com">klog12080@gmail.com</a></span></p>
+      <p><span>© 2026 BULKKAE. All rights reserved.</span></p>
+    </div>
+
+    <div class="map">
+      <div><h4>Brand</h4><a href="brand-en.html">About</a></div>
+      <div><h4>Menu</h4><a href="#menu">Signature Tteokbokki</a><a href="mealkit-en.html">Frozen meal kit</a><a href="origin-en.html">Origin & allergens</a></div>
+      <div><h4>Pop-up</h4><a href="popup-en.html">Jamsil pop-up</a><a href="faq-en.html">Menu & pop-up FAQ</a></div>
+      <div><h4>Promotion</h4><a href="#screen">Global screens</a><a href="#promo">Promotion plan</a></div>
+      <div><h4>Franchise</h4><a href="#start">Franchise steps</a><a href="faq-en.html">FAQ</a><a href="#ask">Franchise inquiry</a></div>
+    </div>
+
+    <div class="qrs">
+      <a href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-instagram.svg" alt="QR code for BULKKAE on Instagram">Instagram</a>
+      <a href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><img src="assets/qr-tiktok.svg" alt="QR code for BULKKAE on TikTok">TikTok</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const secs=[...document.querySelectorAll('.sec')];
+const root=document.documentElement;
+const main=document.querySelector('main');
+const mq=matchMedia('(max-width:1100px), (max-height:620px)');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+// 무대 크기 맞춤
+const fit=()=>{
+  const w=innerWidth,h=innerHeight,s=Math.min(w/1920,h/1080);
+  root.style.setProperty('--s',s);
+  root.style.setProperty('--gx',((w-1920*s)/2)+'px');
+  root.style.setProperty('--gy',((h-1080*s)/2)+'px');
+};
+
+// 오른쪽 점 (고정 문구만 사용)
+const dots=document.getElementById('dots');
+secs.forEach(sec=>{
+  const li=document.createElement('li'),a=document.createElement('a'),sp=document.createElement('span'),i=document.createElement('i');
+  a.href='#'+sec.id;sp.textContent=sec.dataset.label;a.append(sp,i);li.append(a);dots.append(li);
+});
+const dotLinks=[...dots.querySelectorAll('a')];
+const navLinks=[...document.querySelectorAll('.gnb nav a[data-cat]')];
+
+let idx=0,lock=false;
+const mark=i=>{
+  const sec=secs[i],desk=!mq.matches;
+  dotLinks.forEach((a,k)=>a.classList.toggle('on',k===i));
+  navLinks.forEach(a=>a.classList.toggle('on',a.dataset.cat===sec.dataset.cat));
+  sec.classList.add('in');
+  tint();
+};
+// 상단 메뉴는 그 바로 아래 화면, 점은 각자 뒤의 화면을 보고 색을 정함
+const tint=()=>{
+  const desk=!mq.matches,h=innerHeight;
+  let y=idx*h;
+  if(desk){const t=getComputedStyle(main).transform;y=t&&t!=='none'?-new DOMMatrixReadOnly(t).m42:0}
+  const at=py=>secs[Math.max(0,Math.min(secs.length-1,Math.floor((y+py)/h)))].dataset;
+  const top=at(44);
+  document.body.classList.toggle('dark',desk&&'dark' in top);
+  document.body.classList.toggle('onpic',desk&&'pic' in top);
+  const sc=parseFloat(root.style.getPropertyValue('--s'))||1,gy=parseFloat(root.style.getPropertyValue('--gy'))||0;
+  dotLinks.forEach(a=>{
+    const r=a.getBoundingClientRect(),py=r.top+r.height/2;
+    const k=Math.max(0,Math.min(secs.length-1,Math.floor((y+py)/h))),d=secs[k].dataset;
+    const inSec=(y+py)-k*h;
+    const dark='dark' in d||(d.darkBelow&&inSec>h-gy-d.darkBelow*sc);
+    a.classList.toggle('lt',desk&&!!dark);
+  });
+};
+let raf=0;
+const follow=ms=>{cancelAnimationFrame(raf);const until=performance.now()+ms;const run=()=>{tint();if(performance.now()<until)raf=requestAnimationFrame(run)};run()};
+const place=instant=>{
+  main.classList.toggle('still',!!instant);
+  main.style.transform=mq.matches?'':`translate3d(0,${-idx*innerHeight}px,0)`;
+  if(instant){void main.offsetHeight;main.classList.remove('still')}
+};
+const jump=(i,instant)=>{
+  const next=Math.max(0,Math.min(secs.length-1,i));
+  idx=next;
+  if(history.replaceState)history.replaceState(null,'','#'+secs[idx].id);
+  if(mq.matches){secs[idx].scrollIntoView({behavior:instant?'auto':'smooth'});mark(idx);return}
+  place(instant);mark(idx);
+  if(!instant){lock=true;clearTimeout(jump.t);jump.t=setTimeout(()=>lock=false,850);follow(1050)}
+};
+
+// 모바일 메뉴
+const burger=document.querySelector('.burger');
+const closeMenu=()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')};
+burger.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',String(o))});
+
+// 시작: 주소의 #섹션으로, 없으면 메인
+fit();
+scrollTo(0,0);
+const start=secs.findIndex(x=>'#'+x.id===location.hash);
+jump(start<0?0:start,true);
+if(start<0&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+
+addEventListener('pageshow',e=>{if(!e.persisted)return;fit();const i=secs.findIndex(x=>'#'+x.id===location.hash);if(i>=0)idx=i;scrollTo(0,0);if(!mq.matches)place(true);mark(idx)});
+addEventListener('resize',()=>{fit();if(!mq.matches){scrollTo(0,0);place(true)}else{main.style.transform=''}mark(idx)});
+mq.addEventListener('change',()=>{scrollTo(0,0);if(!mq.matches)place(true);else main.style.transform='';closeMenu();mark(idx)});
+// 데스크톱에서 창이 밀려 스크롤되면 되돌림
+addEventListener('scroll',()=>{if(!mq.matches&&(scrollY||scrollX))scrollTo(0,0)},{passive:true});
+
+// 휠: 한 번의 손동작에 한 섹션. 트랙패드 관성은 무시
+let lastT=0,lastD=0;
+addEventListener('wheel',e=>{
+  if(mq.matches||e.ctrlKey)return;
+  if(e.target.closest('textarea')&&e.target.scrollHeight>e.target.clientHeight)return;
+  e.preventDefault();
+  const now=performance.now(),d=Math.abs(e.deltaY),gap=now-lastT;
+  const fresh=gap>180||d>lastD*1.6+2;
+  lastT=now;lastD=d;
+  if(lock||!fresh||d<2)return;
+  jump(idx+(e.deltaY>0?1:-1));
+},{passive:false});
+
+// 터치 화면 데스크톱
+let ty=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(mq.matches||ty===null)return;const dy=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(dy)>50&&!lock)jump(idx+(dy>0?1:-1))},{passive:true});
+
+// 키보드
+addEventListener('keydown',e=>{
+  if(mq.matches||e.target.closest('input,textarea,select,button'))return;
+  const k=e.key;
+  if(['ArrowDown','PageDown',' '].includes(k)){e.preventDefault();if(!lock)jump(idx+1)}
+  else if(['ArrowUp','PageUp'].includes(k)){e.preventDefault();if(!lock)jump(idx-1)}
+  else if(k==='Home'){e.preventDefault();jump(0)}
+  else if(k==='End'){e.preventDefault();jump(secs.length-1)}
+});
+// 입력칸으로 초점이 옮겨지면 그 섹션으로 이동
+document.addEventListener('focusin',e=>{
+  if(mq.matches)return;
+  const sec=e.target.closest('.sec');if(!sec)return;
+  const i=secs.indexOf(sec);if(i!==idx)jump(i);
+  requestAnimationFrame(()=>scrollTo(0,0));
+});
+
+// 메뉴, 점, 사이트맵 클릭
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  e.preventDefault();
+  const i=secs.findIndex(x=>'#'+x.id===a.getAttribute('href'));
+  closeMenu();if(i>=0)jump(i);
+});
+
+// 모바일에서 현재 섹션 표시
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&mq.matches){idx=secs.indexOf(en.target);mark(idx)}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x));
+
+// 창업 문의: 작성 내용을 담아 메일 앱을 열어 줌
+const f=document.getElementById('lead'),done=document.getElementById('done');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!f.name.value.trim()||!f.phone.value.trim()){done.textContent='Please enter your name and phone number.';return}
+  if(!/^[0-9\-\s]{9,20}$/.test(f.phone.value.trim())){done.textContent='Please use only numbers and hyphens for the phone number.';return}
+  if(!f.agree.checked){done.textContent='Please agree to the collection and use of your personal information.';return}
+  const v=k=>(f[k].value||'').trim()||'-';
+  const body=`Name: ${v('name')}\nPhone: ${v('phone')}\nPreferred area: ${v('area')}\nFood business experience: ${v('exp')}\n\nMessage:\n${v('msg')}`;
+  location.href='mailto:klog12080@gmail.com?subject='+encodeURIComponent('[BULKKAE franchise inquiry] '+v('name'))+'&body='+encodeURIComponent(body);
+  done.textContent='When your email app opens, press send.';
+});
+}
+</script>
+<script>
+// 해외 스크린 화면이 보일 때만 광고 영상 재생
+{
+const v=document.querySelector('.s-screen .ad');
+if(v&&'IntersectionObserver' in window){
+  v.addEventListener('playing',()=>v.classList.add('on'));
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}
+  }),{threshold:.4}).observe(v.parentNode);
+}
+}
+</script>
+</body>
+</html>
