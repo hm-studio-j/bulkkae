@@ -98,12 +98,12 @@ body.onpic .gnb .logo img{filter:invert(1)}
   /* 날짜 줄 폭 = 제목(갓~깨) 폭. 버튼 줄은 원래 크기 그대로 가운데 */
   .s-hero .copy{display:grid;justify-content:center;justify-items:stretch}
   .s-hero .copy .t2{width:0;min-width:100%;justify-content:space-between;gap:0;font-size:24px}
-  .s-hero .copy .btns{width:0;min-width:100%;flex-wrap:nowrap}
+  .s-hero .copy .cta{width:0;min-width:100%}
   .s-hero .copy .btns .btn{flex:none;white-space:nowrap}
 }
 .s-hero .btn{display:inline-flex;align-items:center;gap:14px;font-size:18px;font-weight:700;padding:15px 28px;border:2px solid var(--ink);border-radius:999px;transition:.2s}
 .s-hero .btn:hover{background:var(--ink);color:var(--paper)}
-.s-hero .btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.s-hero .btns{display:flex;justify-content:center;gap:16px}
 .s-hero .insta,.s-hero .tiktok,.s-hero .blog{background:var(--ink);color:var(--paper)}
 .s-hero .insta:hover,.s-hero .tiktok:hover,.s-hero .blog:hover{background:var(--red);border-color:var(--red)}
 .btn svg,.go svg{width:20px}
@@ -305,7 +305,11 @@ textarea{resize:none;height:64px}
   .s-hero .copy .t2 .dt{font-size:15px}
   .s-hero .btn{font-size:15px;padding:12px 18px;gap:8px}
   .s-hero .btn svg{width:18px}
-  .s-hero .btns{gap:10px;flex-wrap:nowrap}
+  .s-hero .btns{gap:10px}
+  .s-hero .btns .btn{white-space:nowrap;height:48px;min-height:0;padding-top:0;padding-bottom:0}
+  .s-hero .btns .sns-btn{width:48px;padding:0;justify-content:center;flex:none}
+  .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .s-hero .faq-btn{font-size:14px}
 
 
   .s-menu .head{display:block}
@@ -416,8 +420,14 @@ textarea{resize:none;height:64px}
   .s-hero .sns-btn{width:48px;height:48px;padding:0;justify-content:center;flex:none}
   .s-hero .sns-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .s-hero .faq-btn{font-size:14px}
-  .s-hero .btns{flex-wrap:wrap;justify-content:center;gap:10px}
-  .s-hero .btns .btn:first-child{flex:0 0 100%;max-width:232px;margin:0 calc(50% - 116px);justify-content:center}
+  .s-hero .btns{justify-content:center}
+  .s-hero .btns{gap:8px}
+  .s-hero .btns .btn{height:48px}
+  .s-hero .ask{padding-left:12px;padding-right:12px}
+  .s-hero .ask svg{display:none}
+  html:not(:lang(ko)) .s-hero .cta-in{width:248px}
+  html:not(:lang(ko)) .s-hero .btns{flex-wrap:wrap;justify-content:space-between}
+  html:not(:lang(ko)) .s-hero .ask{flex:0 0 100%;justify-content:center}
   .gnb .logo{padding:10px 0}
 
   .s-menu .items{grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
@@ -527,7 +537,13 @@ textarea{resize:none;height:64px}
 .s-hero .tree{right:6%;bottom:0;width:20%}
 .s-hero .c1{left:13%;top:23%;width:12%;opacity:.26}
 .s-hero .c2{right:27%;top:15%;width:8%;opacity:.2;transform:scaleX(-1)}
-.s-hero .btn:not(.insta):not(.tiktok):not(.blog):not(:hover){background:var(--paper)}
+.s-hero .btn:not(.insta):not(.tiktok):not(.blog):not(.buy):not(:hover){background:var(--paper)}
+@media (max-width:350px){.s-hero .cta-in{width:248px}.s-hero .cta .btns{flex-wrap:wrap;justify-content:space-between}.s-hero .btns .ask{flex:0 0 100%;justify-content:center}}
+/* 구매 버튼 양 끝 = 아랫줄(창업 문의~FAQ) 양 끝 */
+.s-hero .cta{display:flex;justify-content:center}
+.s-hero .cta-in{display:grid;gap:16px;flex:none}
+.s-hero .btn.buy{background:var(--red);border-color:var(--red);color:#fff;font-size:22px;font-weight:800;padding:17px 12px;justify-content:center;white-space:nowrap}
+.s-hero .btn.buy:hover{background:var(--ink);border-color:var(--ink)}
 @media (max-width:1100px),(max-height:620px){
   .s-hero .stage{position:relative;padding-bottom:calc(28vw + 30px)}
   .s-hero .crest{position:relative!important;left:auto;top:auto;width:min(68vw,300px)!important;margin:0 auto 22px}
@@ -542,6 +558,8 @@ textarea{resize:none;height:64px}
   .s-hero .land{left:-8%;width:92%}
   .s-hero .land.far{display:none}
   .s-hero .tree{right:2%;width:27%}
+  .s-hero .cta-in{gap:10px}
+  .s-hero .btn.buy{font-size:18px;padding:14px 12px}
   .s-hero .c1{left:5%;top:88px;width:22%}
   .s-hero .c2{right:5%;top:112px;width:16%}
 }
@@ -592,13 +610,17 @@ textarea{resize:none;height:64px}
     <div class="copy">
       <p class="t1">갓 쓴 도깨비의 떡볶이, 불깨</p>
       <p class="t2"><span class="dt">2027. 2. 1 ~ 2. 28</span><span class="bar" aria-hidden="true"></span><span class="ev">잠실 롯데월드몰 팝업 오픈</span></p>
-      <div class="btns">
-        <a class="btn" href="#ask">창업 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <div class="cta"><div class="cta-in">
+        <!-- 스토어가 열리면 href를 스마트스토어 마케팅 링크로 바꾸면 됨 -->
+        <a class="btn buy" href="mealkit.html">불깨 밀키트 구매 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <div class="btns">
+        <a class="btn ask" href="#ask">창업 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a class="btn insta sns-btn" href="https://www.instagram.com/bulkkae_official/" aria-label="불깨 인스타그램" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> <span>인스타그램</span></a>
         <a class="btn tiktok sns-btn" href="https://www.tiktok.com/@bulkkae" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg> <span>틱톡</span></a>
         <a class="btn blog sns-btn" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer" aria-label="불깨 네이버 블로그"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.6l5 7.3V4H19v16h-4.6l-5-7.3V20H5z"/></svg> <span>블로그</span></a>
         <a class="btn sns-btn faq-btn" href="faq.html" aria-label="자주 묻는 질문">FAQ</a>
-      </div>
+        </div>
+      </div></div>
     </div>
   </div>
   <div class="scene" aria-hidden="true">
