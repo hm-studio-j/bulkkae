@@ -1,1 +1,174 @@
-https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fhm-studio-j%2Fbulkkae%2Fnew%2Fmain%3Ffilename%3D.github%2Fworkflows%2Fdeploy.yml
+# 사이트 자동 배포
+# 한국어 HTML과 lang.js로 언어별 페이지(en.html, faq-en.html 등)를 만들어 사이트에만 올린다.
+# 만든 파일은 저장소에 남지 않는다. 처음 한 번 Settings > Pages > Source를 GitHub Actions로 바꿔야 한다.
+name: 사이트 배포
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 언어별 페이지 만들기
+        shell: python
+        run: |
+          import base64, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+
+          SRC = pathlib.Path('.')
+          OUT = pathlib.Path(os.environ.get('SITE_OUT', '_site'))
+          CHROME = os.environ.get('CHROME', 'google-chrome')
+
+          # 브라우저 안에서 도는 코드. lang.js의 번역 함수를 그대로 써서 페이지를 미리 번역한다.
+          BUILDER = r'''
+          const HL = {en: 'en', ja: 'ja', zh: 'zh-CN'}, KO = /[가-힣]/;
+          const missing = new Set(), out = {};
+          const file = (p, l) => p === 'index' ? l + '.html' : p + '-' + l + '.html';
+          const fixUrls = s => s
+            .replace(/\b([a-z]+)\.html\?lang=(en|ja|zh)\b/g, (m, p, l) => file(p, l))
+            .replace(/\/\?lang=(en|ja|zh)\b/g, (m, l) => '/' + l + '.html');
+          const HEAD = /<script>window\.T=s=>s;if\([^\n]*?<\\\/script>'\)<\/script>/;
+
+          function build(page, lang) {
+            const doc = new DOMParser().parseFromString(IN.pages[page], 'text/html');
+            const win = {done: new Set()};  // done: 번역문에 일부러 함께 적은 한글을 누락으로 세지 않기 위한 목록
+            new Function('window', 'document', 'location', 'var T=function(s){var v=window.T(s);if(v!==s)window.done.add(v.replace(/\\s+/g," ").trim());return v};\n' + IN.lang)(win, doc, {search: '?lang=' + lang});
+            win.applyLang(page);
+            const root = doc.documentElement;
+            if (!root.getAttribute('style')) root.removeAttribute('style');
+            const tr = (s, where) => {
+              const v = win.T(s);
+              if (v === s && KO.test(s)) missing.add(file(page, lang) + ' [' + where + '] ' + s.replace(/\s+/g, ' ').trim());
+              return v;
+            };
+
+            // 구조화 데이터 번역
+            const link = u => {
+              const m = /^(https:\/\/[^\/]+\/)(?:([a-z]+)\.html)?(#.*)?$/.exec(u);
+              return m && (!m[2] || IN.pages[m[2]]) ? m[1] + file(m[2] || 'index', lang) + (m[3] || '') : u;
+            };
+            const walk = (o, type) => {
+              if (Array.isArray(o)) return o.map(x => walk(x, type));
+              if (o && typeof o === 'object') {
+                const t = o['@type'], r = {};
+                for (const k in o) {
+                  const v = o[k];
+                  if (k === 'inLanguage') r[k] = HL[lang];
+                  else if (typeof v === 'string' && (k === 'item' || (/^(url|@id)$/.test(k) && /^(FAQPage|Event|Menu)$/.test(t)))) r[k] = link(v);
+                  else r[k] = walk(v, t);
+                }
+                return r;
+              }
+              return typeof o === 'string' && KO.test(o) ? tr(o, '구조화 데이터').replace(/\u200b/g, '') : o;
+            };
+
+            doc.querySelectorAll('script').forEach(s => {
+              if (s.type === 'application/ld+json') {
+                s.textContent = JSON.stringify(walk(JSON.parse(s.textContent))).replace(/</g, '\\u003c');
+              } else if (s.textContent.startsWith('window.T=s=>s;')) {
+                s.dataset.head = '1';
+              } else if (/^window\.applyLang&&/.test(s.textContent)) {
+                s.remove();
+              }
+            });
+
+            // 화면 스크립트가 쓰는 안내 문구만 골라 넣는다
+            const map = {};
+            doc.querySelectorAll('script:not([type])').forEach(s => {
+              if (s.dataset.head) return;
+              for (const m of s.textContent.matchAll(/(?<![\w.])T\(('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\)/g)) {
+                const key = new Function('return ' + m[1])();
+                map[key] = tr(key, '화면 문구');
+              }
+              s.textContent = s.textContent
+                .replaceAll("(\\/|index\\.html)$/", "\\/" + lang + "\\.html$/")
+                .replaceAll("'index.html", "'" + lang + '.html');
+            });
+            const head = doc.querySelector('script[data-head]');
+            if (!head) throw new Error(page + ': 언어 스크립트를 찾지 못함');
+            head.removeAttribute('data-head');
+            head.textContent = 'window.LANG=' + JSON.stringify(lang) + ';window.T=(M=>s=>M[s]||s)(' + JSON.stringify(map).replace(/</g, '\\u003c') + ')';
+
+            // 번역이 빠진 한국어 찾기
+            const w = doc.createTreeWalker(root, 4);
+            for (let n; n = w.nextNode();) {
+              if (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) || n.parentNode.closest('.lang')) continue;
+              if (KO.test(n.data) && !win.done.has(n.data.replace(/\s+/g, ' ').trim())) missing.add(file(page, lang) + ' [본문] ' + n.data.replace(/\s+/g, ' ').trim());
+            }
+            doc.querySelectorAll('*').forEach(e => {
+              if (e.closest('.lang')) return;
+              for (const a of e.attributes) if (KO.test(a.value) && !win.done.has(a.value.replace(/\s+/g, ' ').trim())) missing.add(file(page, lang) + ' [' + a.name + '] ' + a.value);
+            });
+            return '<!DOCTYPE html>\n' + fixUrls(root.outerHTML) + '\n';
+          }
+
+          let result;
+          try {
+            for (const p in IN.pages) {
+              for (const l in HL) out[file(p, l)] = build(p, l);
+              if (!HEAD.test(IN.pages[p])) throw new Error(p + ': 언어 스크립트를 찾지 못함');
+              out[p + '.html'] = fixUrls(IN.pages[p].replace(HEAD, '<script>window.T=s=>s<\/script>')
+                .replace(/<script>window\.applyLang&&[^<]*<\/script>\n?/, ''));
+            }
+            out['sitemap.xml'] = fixUrls(IN.sitemap);
+            result = {out, missing: [...missing]};
+          } catch (e) { result = {error: String(e && e.stack || e)}; }
+          const bytes = new TextEncoder().encode(JSON.stringify(result));
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+          document.body.textContent = 'RESULT:' + btoa(bin) + ':END';
+          '''
+
+          def read(p):
+              return p.read_text(encoding='utf-8-sig')
+
+          pages = {p.stem: read(p) for p in sorted(SRC.glob('*.html')) if 'applyLang(' in read(p)}
+          data = json.dumps({'pages': pages, 'lang': read(SRC / 'lang.js'), 'sitemap': read(SRC / 'sitemap.xml')}, ensure_ascii=False)
+          data = data.replace('<', '\\u003c')
+
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+              f = pathlib.Path(tmp) / 'build.html'
+              f.write_text('<!DOCTYPE html><meta charset="utf-8"><body><script>const IN=' + data + ';\n' + BUILDER + '</script></body>', encoding='utf-8')
+              dom = subprocess.run([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
+                                    '--user-data-dir=' + str(pathlib.Path(tmp) / 'profile'), '--dump-dom', f.as_uri()],
+                                   capture_output=True, timeout=180).stdout.decode('utf-8', 'replace')
+          m = re.search(r'RESULT:([A-Za-z0-9+/=]+):END', dom)
+          if not m:
+              sys.exit('언어별 페이지를 만들지 못했습니다. 브라우저 결과가 비어 있습니다.')
+          res = json.loads(base64.b64decode(m.group(1)))
+          if 'error' in res:
+              sys.exit('언어별 페이지를 만들지 못했습니다: ' + res['error'])
+
+          shutil.rmtree(OUT, ignore_errors=True)
+          shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns('.git', '.github', '_site', 'lang.js'))
+          for name, text in res['out'].items():
+              (OUT / name).write_text(text, encoding='utf-8', newline='\n')
+
+          lines = ['만든 언어별 페이지: %d개' % (len(pages) * 3), '번역이 빠진 문구: %d개' % len(res['missing'])]
+          lines += ['- ' + x for x in res['missing']]
+          sys.stdout.reconfigure(encoding='utf-8')
+          print('\n'.join(lines))
+          if os.environ.get('GITHUB_STEP_SUMMARY'):
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as s:
+                  s.write('\n'.join(html.escape(x) for x in lines) + '\n')
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deployment
+        uses: actions/deploy-pages@v5
