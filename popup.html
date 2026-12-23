@@ -22,8 +22,9 @@
 <meta name="twitter:image" content="https://bulkkae.com/assets/og-image.jpg?v=3">
 <link rel="canonical" href="https://bulkkae.com/popup.html">
 <link rel="alternate" hreflang="ko" href="https://bulkkae.com/popup.html">
-<link rel="alternate" hreflang="en" href="https://bulkkae.com/popup-en.html">
-<link rel="alternate" hreflang="ja" href="https://bulkkae.com/popup-ja.html">
+<link rel="alternate" hreflang="en" href="https://bulkkae.com/popup.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://bulkkae.com/popup.html?lang=ja">
+<link rel="alternate" hreflang="zh-CN" href="https://bulkkae.com/popup.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://bulkkae.com/popup.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
@@ -135,15 +136,18 @@ main{display:block;width:100%;padding:0}
   .w th,.w td{padding:12px 10px 12px 0}
   .g{padding-bottom:40px}
 }
-/* 언어 선택. 휴대폰에서는 홈으로 자리에 놓임(로고가 홈 링크) */
+/* 언어 선택. 휴대폰에서는 메인으로 자리에 놓임(로고가 메인 링크) */
 .lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
 .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;color:#6B665C}
 .lang a:hover,.lang a[aria-current]{color:var(--ink)}
 .lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-@media (max-width:640px){.gnb .right .back{display:none}.lang{order:-1;font-size:13px}.lang a{min-width:30px}.gnb .ask{white-space:nowrap}}
+@media (max-width:640px){.gnb .right .back{display:none}.gnb .right{gap:8px}.lang{order:-1;font-size:13px}.lang a{min-width:27px}.gnb .ask{white-space:nowrap;padding-left:11px;padding-right:11px;font-size:14px}}
+@media (max-width:374px){.gnb .logo img{width:104px}.lang{font-size:12px}.lang a{min-width:24px}.gnb .ask{font-size:13px;padding-left:9px;padding-right:9px}.gnb .right{gap:5px}}
+@media (max-width:340px){.gnb .logo img{width:84px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "불깨 잠실 롯데월드몰 팝업", "startDate": "2027-02-01", "endDate": "2027-02-28", "url": "https://bulkkae.com/popup.html", "image": "https://bulkkae.com/assets/og-image.jpg?v=3", "description": "2027년 2월 1일부터 2월 28일까지 잠실 롯데월드몰에서 여는 불깨 떡볶이 팝업 안내입니다. 메뉴와 가격, 체험, 오시는 길을 확인하세요.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "롯데월드몰", "address": {"@type": "PostalAddress", "streetAddress": "올림픽로 300", "addressLocality": "송파구", "addressRegion": "서울특별시", "addressCountry": "KR"}}, "organizer": {"@type": "Organization", "name": "케이 로건(Logan)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"잠실 롯데월드몰 팝업 안내","item":"https://bulkkae.com/popup.html"}]}]}</script>
+<script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
 </head>
 <body>
 
@@ -152,7 +156,7 @@ main{display:block;width:100%;padding:0}
   <div class="right">
     <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>홈으로</span></a>
     <a class="ask" href="index.html#ask">창업 문의</a>
-    <div class="lang" role="group" aria-label="언어"><a href="popup.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="popup-en.html" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="popup-ja.html" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a></div>
+    <div class="lang" role="group" aria-label="언어"><a href="popup.html" lang="ko" hreflang="ko" aria-label="KR 한국어" aria-current="true">KR</a><a href="popup.html?lang=en" lang="en" hreflang="en" aria-label="EN English">EN</a><a href="popup.html?lang=ja" lang="ja" hreflang="ja" aria-label="JP 日本語">JP</a><a href="popup.html?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="CN 简体中文">CN</a></div>
   </div>
 </header>
 
@@ -212,5 +216,6 @@ main{display:block;width:100%;padding:0}
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
+<script>window.applyLang&&applyLang('popup')</script>
 </body>
 </html>
