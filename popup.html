@@ -26,6 +26,7 @@
 <link rel="alternate" hreflang="ja" href="https://bulkkae.com/popup.html?lang=ja">
 <link rel="alternate" hreflang="zh-CN" href="https://bulkkae.com/popup.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://bulkkae.com/popup.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -142,6 +143,7 @@ main{display:block;width:100%;padding:0}
 .lang a:hover,.lang a[aria-current]{color:var(--ink)}
 .lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 @media (max-width:640px){.gnb .right .back{display:none}.gnb .right{gap:8px}.lang{order:-1;font-size:13px}.lang a{min-width:27px}.gnb .ask{white-space:nowrap;padding-left:11px;padding-right:11px;font-size:14px}}
+@media (min-width:385px) and (max-width:640px){.lang a{min-width:32px}}
 @media (max-width:374px){.gnb .logo img{width:104px}.lang{font-size:12px}.lang a{min-width:24px}.gnb .ask{font-size:13px;padding-left:9px;padding-right:9px}.gnb .right{gap:5px}}
 @media (max-width:340px){.gnb .logo img{width:84px}}
 </style>
@@ -217,5 +219,31 @@ main{display:block;width:100%;padding:0}
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
 <script>window.applyLang&&applyLang('popup')</script>
+<script>
+// 언어를 바꿔도 보던 위치 유지
+{
+const KEY='langpos',SKIP='.gnb,nav,.dots,.lang',go=document.querySelector('.lang');
+const list=()=>[...document.querySelectorAll('section,h1,h2,h3,h4,p,li,dt,dd,figure,img,form,label,input,footer')].filter(e=>!e.closest(SKIP));
+const paged=()=>document.querySelector('main .sec')&&!matchMedia('(max-width:1100px), (max-height:620px)').matches;
+go&&go.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  a.hash=paged()?location.hash:'';
+  if(paged()||scrollY<40)return;
+  const L=list();let k=-1,y=0;
+  L.forEach((x,i)=>{const r=x.getBoundingClientRect();if(r.width&&r.height&&(k<0||Math.abs(r.top-120)<Math.abs(y-120))){k=i;y=r.top}});
+  try{sessionStorage.setItem(KEY,JSON.stringify({k,y,n:L.length,t:Date.now()}))}catch(_){}
+});
+let p=null;try{p=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(_){}
+if(p&&Date.now()-p.t<30000&&!paged()){
+  const L=list(),x=L[p.k];
+  if(x&&L.length===p.n){
+    let last;
+    const set=()=>{scrollTo({top:scrollY+x.getBoundingClientRect().top-p.y,behavior:'instant'});last=scrollY};
+    set();
+    addEventListener('load',()=>{if(Math.abs(scrollY-last)<3)set()});
+  }
+}
+}
+</script>
 </body>
 </html>
