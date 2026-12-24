@@ -683,6 +683,22 @@ body{font-size:var(--t4)}
 h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 @media(max-width:900px){.min{height:220px;min-height:0;padding:0}.min .sizes{position:absolute;inset:0}}
 
+#order .seg{max-width:100%}#order .seg button{padding:0 13px;white-space:nowrap}
+/* 메뉴 사진과 선택 카드가 늘 같이 보이게 */
+@container pg (min-width:660px) and (max-width:900px){.row.pick{grid-template-columns:1fr 1fr}#order .seg{font-size:12.5px}#order .seg button{padding:0 9px}.pick>.card,#dish{height:360px!important;min-height:0;aspect-ratio:auto}}
+@container pg (max-width:659px){#dish{aspect-ratio:16/10}.pick>#order{min-height:270px}}
+/* 지도 */
+.mapc{background:#111;color:#fff;padding:0;display:flex;flex-direction:column}
+.mp{position:relative;height:440px;overflow:hidden}.mp svg:not(.gf){position:absolute;inset:0;width:100%;height:100%;display:block}
+.mp path{fill:none;stroke-linecap:round;stroke-linejoin:round}.mp .r1{stroke:#262423;stroke-width:7}.mp .r2{stroke:#3d3936;stroke-width:15}
+.mp .wt0{fill:#2b2927;fill-rule:evenodd}.mp .ml{fill:var(--red)}
+.mp text{font-size:25px;font-weight:600;fill:#fff;paint-order:stroke;stroke:#111;stroke-width:7;stroke-linejoin:round}.mp .s,.mp .lk{font-weight:500;font-size:21px;fill:#b5aea5}.mp .lk{stroke:none}.mp .mn{font-weight:700;font-size:30px}
+.mp .st circle{fill:#111;stroke:#fff;stroke-width:6}
+.mp .osm{position:absolute;right:14px;bottom:10px;font-size:10px;color:#8d867e;text-decoration:none}
+.ad{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:20px;border-top:1px solid #2b2927}
+.ad h3{font-size:var(--t3);font-weight:700;line-height:1.22;letter-spacing:-.02em;margin-bottom:6px}.ad p{color:#b5aea5;line-height:1.45}.ad .btns{color:#fff;flex:none}
+@container pg (max-width:900px){.mp{height:340px}.ad{flex-direction:column;align-items:flex-start}.mp text{font-size:32px}.mp .s,.mp .lk{font-size:27px}.mp .mn{font-size:34px}}@container pg (max-width:420px){#order .seg{font-size:12.5px}#order .seg button{padding:0 9px}}
+
 </style>
 </head>
 <body>
@@ -693,12 +709,12 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
     <label class="search"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.6" cy="5.6" r="4"/><path d="m8.6 8.6 3 3"/></svg><input id="q" placeholder="Search" aria-label="메뉴에서 찾기" autocomplete="off"><span>/</span></label>
     <nav class="nav" id="nav"></nav>
     <div class="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
-    <div class="foot-links"><a class="now" href="brand.html">브랜드 소개</a><a href="popup-showcase.html">잠실 팝업</a><a href="index.html">홈페이지</a></div>
+    <div class="foot-links"><a class="now" href="brand.html">About</a><a href="popup-showcase.html">Pop-up</a><a href="index.html">Home</a></div>
   </aside>
   <main class="stage" id="stage">
     <div class="bar hide" id="bar">
       <button class="icon-btn" id="prev" aria-label="이전 장"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
-      <div class="mid"><i></i><span>불깨</span><span>/</span><b></b><kbd>←</kbd><kbd>→</kbd></div>
+      <div class="mid"><i></i><span>BULKKAE</span><span>/</span><b></b><kbd>←</kbd><kbd>→</kbd></div>
       <button class="icon-btn" id="next" aria-label="다음 장"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></button>
     </div>
   </main>
@@ -845,7 +861,7 @@ function tex(kind,w=360,h=240,dots=true){
 
 /* ═════ 내용 ═════ */
 const BUY='https://klogan.cafe24.com/index.html#bkPrd';
-const MENU=[['치즈볼','11,900원','치즈가 든 동그란 떡입니다.','menu-cheeseball'],['대왕치즈','11,900원','굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담습니다.','menu-garae']];
+const MENU=[['치즈볼','11,900원','치즈볼, 치즈가 든 동그란 떡입니다.','menu-cheeseball','Cheese Balls'],['대왕치즈','11,900원','대왕치즈, 굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang','King Cheese'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담습니다.','menu-garae','Garaetteok']];
 const STEPS=[['떡 해동하기','조리하기 전에 떡을 자연 해동해 주세요.'],['물 끓이기','냄비에 물 350~400ml를 넣고 끓여 주세요.'],['소스 풀기','함께 든 분말 소스를 넣고 잘 풀어 주세요.'],['떡 넣기','떡을 넣고 안쪽 치즈까지 익도록 8~10분 정도 돌려 가며 익혀 주세요.'],['졸이기','소스가 잘 졸아들 때까지 끓이면 완성입니다.']];
 const sec=(id,t,ps,body='')=>`<section class="sec" id="${id}"><div class="sec-h"><h2>${t}</h2><div>${ps.map(p=>`<p>${p}</p>`).join('')}</div></div>${body}</section>`;
 const seg=(names,cls='',on=0)=>`<div class="seg ${cls}" role="group"><span class="pill"></span>${names.map((n,i)=>`<button aria-pressed="${i===on}">${n}</button>`).join('')}</div>`;
@@ -855,7 +871,7 @@ const cover=(lines,meta)=>{let i=0;const sp=w=>`<span class="w">${[...w].map(l=>
   const lg=lines[0]==='@logo';return `<header class="hero full" data-host>${cv('fire')}<div class="top">${lg?'<span></span>':art('wide')}<div class="meta">${meta.map(m=>`<span>${m}</span>`).join('')}</div></div><div class="imp">${art('sit')}</div>
   <h1 aria-label="${lines.join(' ').replace('@logo','불깨')}">${lines.map(l=>l==='@logo'?`<span class="w lg"><span class="l" style="--i:${i++}">${art('brush')}</span></span>`:l.split(' ').map(sp).join(' ')).join('<br>')}</h1></header>`};
 const consCard=(poses,names,chips)=>`<div class="card cons" data-poses="${poses}"><div class="chips">${chips.map((n,i)=>`<button class="chip" aria-pressed="${i<2}">${n}</button>`).join('')}</div>${names.length>1?seg(names,'abs'):''}<svg viewBox="-163 -69 326 138" role="img" aria-label="선으로 그려지는 ${NAME[poses.split(',')[0]]}"></svg></div>`;
-const pickSec=(t='떡볶이')=>sec('pick',t,['잠실 팝업에서 판매할 메뉴와 가격입니다.'],`<div class="row pick"><div class="card wipe" id="dish"></div><div class="card" id="order" data-host><div class="bg on">${cv('smoke')}</div><div class="bg">${cv('sauce')}</div><p class="lb">떡</p>${seg(MENU.map(m=>m[0]),'m')}<p class="lb">소스</p>${seg(['보통맛','강렬한맛'],'s')}<div class="big"><h3></h3><div class="ln"><span></span><b></b></div></div></div></div>`);
+const pickSec=(t='떡볶이')=>sec('pick',t,['잠실 팝업에서 판매할 메뉴와 가격입니다.'],`<div class="row pick"><div class="card wipe" id="dish"></div><div class="card" id="order" data-host><div class="bg on">${cv('smoke')}</div><div class="bg">${cv('sauce')}</div><p class="lb">Tteok</p>${seg(MENU.map(m=>m[4]),'m')}<p class="lb">Sauce</p>${seg(['Regular','Extra Spicy'],'s')}<div class="big"><h3></h3><div class="ln"><span></span><b></b></div></div></div></div>`);
 const cupSec=(t='갓 용기')=>sec('cup',t,['컵에 챙 모양 홀더를 끼우면 갓이 됩니다.'],`<div class="card photo"><img src="assets/og-image.jpg" alt="검정 갓 모양 불깨 용기에 담긴 치즈볼 떡볶이와 대왕치즈 떡볶이"></div>`);
 const ALLERGY='<div class="card txt"><h3>알레르기가 있으시면 주문하기 전에 직원에게 꼭 말씀해 주세요</h3><p>치즈볼과 대왕치즈, 밀키트에는 우유(치즈)가 들어 있습니다. 다른 성분은 확인하고 있습니다.</p><p style="margin-top:14px"><a class="btn line" href="origin.html">자세히 보기</a></p></div>';
 const GFX={
@@ -891,7 +907,7 @@ const CH=[
   {n:'Graphic',q:'그래픽 도깨비 배경 그림 스티커 기와 소나무 장독대 까치 모란 나비 구름 태극 보자기',k:'fire',id:'graphic',s:[['char','Dokkaebi'],['motif','Korean Motifs'],['scene','Scenery'],['sticker','Stickers']]},
   {n:'Color',q:'컬러 색 기본 보조 그라데이션',k:'smoke',id:'color',s:[['main','Primary'],['sub','Secondary'],['grad','Gradient']]},
   {n:'Typography',q:'타이포그래피 서체 글꼴 크기 자간 행간',k:'dusk',id:'type',s:[['face','Typeface'],['scale','Scale'],['spacing','Spacing']]},
-  {n:'Product',q:'제품 떡볶이 메뉴 갓 용기 밀키트',k:'sauce',id:'product',s:[['pick','Menu'],['cup','Gat Bowl'],['set','Meal Kit'],['cook','조리 방법'],['origin','보관 방법']]},
+  {n:'Product',q:'제품 떡볶이 메뉴 갓 용기 밀키트 조리 방법 보관 방법',k:'sauce',id:'product',s:[['pick','Menu'],['cup','Gat Bowl'],['set','Meal Kit'],['cook','Cooking'],['origin','Storage']]},
   {n:'Download',q:'내려받기 다운로드 로고 불꽃 도깨비',k:'ember',id:'download',s:[['d-brush','Logo'],['d-wide','Horizontal'],['d-flame','Symbol'],['d-char','Dokkaebi']]},
 ];
 const COLORS=[['Black','#111111'],['Red','#D81E14'],['White','#FFFFFF'],['Ivory','#F6F3EC'],['Silver','#D5D5D3'],['Wine','#6E1F22']];
@@ -904,9 +920,9 @@ const gf=(k,t)=>`<svg class="gf" viewBox="${GFX[k][0]}" role="img" aria-label="$
 const gfUrl=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${GFX[k][0]}">${gfFill(k,'#111','#D81E14')}</svg>`).replace(/'/g,'%27');
 
 const PAGES=[
-()=>cover(['@logo','Brand Guide'],['<a href="brand.html">브랜드 소개</a>'])
+()=>cover(['@logo','Brand Guide'],['<a href="brand.html">About</a>'])
   +sec('name','Name',[],`<div class="card sum"><span style="--i:0">불</span><i style="--i:1">+</i><span style="--i:2">도깨비</span><i style="--i:3">=</i><span style="--i:4">${art('brush')}</span></div>`)
-  +sec('stand','Personality',[],`<div class="row three do">${[['화끈하게','flame'],['장난스럽게','cheese'],['자유롭게','run']].map(([t,a])=>`<div class="card">${art(a,a==='flame'?'color:var(--red)':'')}<div class="txt"><h3>${t}</h3></div></div>`).join('')}</div>`),
+  +sec('stand','Personality',[],`<div class="row three do">${[['Fiery','flame'],['Playful','cheese'],['Free','run']].map(([t,a])=>`<div class="card">${art(a,a==='flame'?'color:var(--red)':'')}<div class="txt"><h3>${t}</h3></div></div>`).join('')}</div>`),
 ()=>{
   const lc=(id,n,st,cap,h,th)=>`<div class="card logo-card" id="${id}" data-n="${n}" style="height:${h}px" data-host>
     ${th.map((t,i)=>`<div class="bg ${i?'':'on'}" style="background:${{paper:'#fff',black:'#111',red:'var(--red)',fire:'#111'}[t[1]]}">${t[1]==='fire'?cv('fire'):''}</div>`).join('')}
@@ -922,12 +938,12 @@ const PAGES=[
   +sec('space','Clear Space',['로고 둘레를 갓 높이만큼 비워 주세요.'],`<div class="card" id="clear"><div class="clr"><u></u><u></u><u></u><u></u>${art('brush')}</div></div>`)
   +sec('minsize','Minimum Size',['로고는 72px, 심볼은 16px까지 줄일 수 있습니다.'],`<div class="row two"><div class="card min"><div class="sizes">${[[180,''],[120,''],[72,'72px']].map(([w,t])=>fig(art('brush',`width:${w}px`),t)).join('')}</div><span class="cap">Logo</span></div><div class="card min"><div class="sizes">${[[72,''],[36,''],[16,'16px']].map(([w,t])=>fig(art('flame',`height:${w}px;color:var(--red)`),t)).join('')}</div><span class="cap">Symbol</span></div></div>`)
   +sec('tiles','Logo Color',[],`<div class="tiles">${tile('White','#fff','#111')}${tile('Black','#111','#D81E14')}${tile('Red','#D81E14','#fff')}${tile('Ivory','#F6F3EC','#D81E14')}${tile('Silver','#D5D5D3','#111')}${tile('Wine','#6E1F22','#F6F3EC')}${tile('Fire',tex('fire',840,530),'#fff')}${tile('Ember',tex('ember',840,530),'#fff')}${tile('Sunset',tex('dusk',840,530),'#fff')}</div>`)
-  +sec('misuse','Misuse',[],`<div class="row four">${bad('transform:scaleX(1.35)','늘리기')}${bad('transform:rotate(-14deg)','기울이기')}${bad('color:#25915a','다른 색 쓰기')}${bad('clip-path:inset(24% 0 0 0)','갓 빼기')}</div>`)
+  +sec('misuse','Misuse',[],`<div class="row four">${bad('transform:scaleX(1.35)','Stretch')}${bad('transform:rotate(-14deg)','Tilt')}${bad('color:#25915a','Recolor')}${bad('clip-path:inset(24% 0 0 0)','Remove Gat')}</div>`)
   +sec('inuse','In Use',[],`<div class="row two"><div class="card use"><div class="tabs"><div><span>${art('flame','height:14px;color:var(--red)')}불깨 BULKKAE</span></div><p>bulkkae.com</p></div><span class="cap">Browser</span></div>
     <div class="card use on-dark" style="background:${tex('fire',840,540)};background-size:cover"><div class="apps">${Array.from({length:8},(_,i)=>i===5?`<i class="me">${art('flame','height:56%;color:#fff')}</i>`:'<i></i>').join('')}</div><span class="cap">App Icon</span></div></div>`)
   +sec('sns','Social',[],`<div class="row three">${[['Instagram','@bulkkae_official','profile','https://www.instagram.com/bulkkae_official/'],['TikTok','@bulkkae','profile','https://www.tiktok.com/@bulkkae'],['Blog','blog.naver.com/bulkkae','blog','https://blog.naver.com/bulkkae']].map(([n,h,p,u])=>`<a class="card so" href="${u}" target="_blank" rel="noopener noreferrer"><img src="assets/sns-${p}.png" width="320" height="320" alt=""><b>${n}</b><span>${h}</span></a>`).join('')}</div>`)
   +sec('try','Try It',['넣은 사진은 외부로 전송되지 않습니다.'],`<div class="row play"><div class="card wipe" id="pg"></div><div class="card panel"><h3>Background</h3><div class="sw" id="sw"></div>
-    <label class="drop"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.500 9V1.500M3.800 4l2.700-2.600L9.200 4M1.500 11.500h10"/></svg>사진 넣기<input type="file" accept="image/*" id="file"></label>
+    <label class="drop"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.500 9V1.500M3.800 4l2.700-2.600L9.200 4M1.500 11.500h10"/></svg>Add Photo<input type="file" accept="image/*" id="file"></label>
     <h3>Logo</h3>${seg(['Logo','Horizontal','Dokkaebi'])}<h3>Size</h3><div class="size"><input type="range" id="size" min="20" max="90" value="50" aria-label="로고 크기"><output>50%</output></div></div></div>`)},
 ()=>hero(2)
   +sec('char','Dokkaebi',[],consCard('sit,run,cheese,lie',['Sit','Run','Tteok','Rest'],['Line','Fill','Grid']))
@@ -941,12 +957,12 @@ const PAGES=[
 ()=>hero(4)
   +sec('face','Typeface',['한글은 페이퍼로지, 영문 이름은 몬세라트로 씁니다.'],`<div class="row two"><div class="card fc kr"><b>갓 쓴<br>도깨비</b><span>Paperlogy</span></div><div class="card fc mt"><b>BULK<br>KAE</b><span>Montserrat</span></div></div>`)
   +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'갓 쓴 도깨비','Title 92'],[44,700,'매운맛을 깨우는 도깨비','Heading 44'],[21,700,'굵은 떡을 가르면 치즈가 늘어납니다','Subhead 21'],[14,400,'조리하기 전에 떡을 자연 해동해 주세요.','Body 14'],[12,400,'이미지는 디자인 시안입니다.','Caption 12']].map(([s,w,t,n])=>`<div><p style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.03:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
-  +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>갓 쓴 도깨비의 떡볶이를 잠실 롯데월드몰에서 만나 보세요</p></div><div class="card panel"><h3>자간</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>행간</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
+  +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>갓 쓴 도깨비의 떡볶이를 잠실 롯데월드몰에서 만나 보세요</p></div><div class="card panel"><h3>Letter Spacing</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>Line Height</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
 ()=>hero(5)
   +pickSec('Menu')+cupSec('Gat Bowl')
-  +sec('set','Meal Kit',['2개 이상 구매 시 무료로 배송해 드립니다.'],`<div class="row kit"><div class="card" id="shelf"></div><div class="card bill">${seg(['1개','2개','3+1개'])}<dl><div><dt>맛</dt><dd class="taste"></dd></div><div><dt>구성</dt><dd>대왕치즈떡 1개, 분말 소스<br>+ 라면사리 (구매 건당 1개)</dd></div><div><dt>배송비</dt><dd class="ship"></dd></div></dl><div class="total"><s></s><strong aria-live="polite"></strong></div><a class="btn" href="${BUY}" target="_blank" rel="noopener noreferrer">불깨 밀키트 구매</a></div></div><p class="fine">파우치 이미지는 디자인 시안입니다. 맛은 구매 페이지에서 한 번 더 선택해 주세요.</p>`)
-  +sec('cook','조리 방법',['제품 포장에 적힌 조리법도 함께 확인해 주세요.'],`<div class="fold" id="steps">${STEPS.map(([t,d],i)=>`<button class="${i?'':'on'}" aria-expanded="${!i}"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></button>`).join('')}</div>`)
-  +sec('origin','보관 방법',[],`<div class="row two" style="margin-bottom:12px"><div class="card txt"><h3>영하 18℃ 이하로 보관해 주세요</h3><p>밀키트를 받으신 뒤 바로 냉동실에 넣어 주세요.</p></div><div class="card txt"><h3>해동은 한 번만 해 주세요</h3><p>한 번 해동한 제품은 다시 얼리지 말고 드셔 주세요.</p></div></div>${ALLERGY}`),
+  +sec('set','Meal Kit',['2개 이상 구매 시 무료로 배송해 드립니다.'],`<div class="row kit"><div class="card" id="shelf"></div><div class="card bill">${seg(['1개','2개','3+1개'])}<dl><div><dt>맛</dt><dd class="taste"></dd></div><div><dt>구성</dt><dd>대왕치즈떡 1개, 분말 소스<br>+ 라면사리 (구매 건당 1개)</dd></div><div><dt>배송비</dt><dd class="ship"></dd></div></dl><div class="total"><s></s><strong aria-live="polite"></strong></div><a class="btn" href="${BUY}" target="_blank" rel="noopener noreferrer">Buy Meal Kit</a></div></div><p class="fine">파우치 이미지는 디자인 시안입니다. 맛은 구매 페이지에서 한 번 더 선택해 주세요.</p>`)
+  +sec('cook','Cooking',['제품 포장에 적힌 조리법도 함께 확인해 주세요.'],`<div class="fold" id="steps">${STEPS.map(([t,d],i)=>`<button class="${i?'':'on'}" aria-expanded="${!i}"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></button>`).join('')}</div>`)
+  +sec('origin','Storage',[],`<div class="row two" style="margin-bottom:12px"><div class="card txt"><h3>영하 18℃ 이하로 보관해 주세요</h3><p>밀키트를 받으신 뒤 바로 냉동실에 넣어 주세요.</p></div><div class="card txt"><h3>해동은 한 번만 해 주세요</h3><p>한 번 해동한 제품은 다시 얼리지 말고 드셔 주세요.</p></div></div>${ALLERGY}`),
 ()=>hero(6)
   +dl('d-brush','Logo',[['brush','#FFFFFF','#111111'],['brush','#111111','#D81E14'],['brush','#D81E14','#FFFFFF']])
   +dl('d-wide','Horizontal',[['wide','#FFFFFF','#111111'],['wide','#111111','#F6F3EC'],['wide','#D81E14','#FFFFFF']])
@@ -990,7 +1006,7 @@ function initLogoCard(card){
 }
 /* 도깨비: 긴 윤곽선부터 그려지고, 다 그려지면 색이 채워짐 */
 const NOTES={
-  brush:[[32,-42,1,'갓'],[-80,2,-1,'붓글씨'],[56,46,1,'영문 이름']]};
+  brush:[[32,-42,1,'Gat'],[-80,2,-1,'Brush'],[56,46,1,'English']]};
 function initCons(card,seen){
   const POSES=card.dataset.poses.split(',');
   const svg=$('svg',card),chips=$$('.chip',card);let shown=false;
@@ -1049,7 +1065,7 @@ function initTry(root){
 function initMenu(p){
   const wipe=wiper($('#dish',p)),o=$('#order',p),h=$('h3',o),d=$('.ln span',o),c=$('.ln b',o),bg=$$('.bg',o);
   MENU.forEach(m=>{new Image().src=`assets/${m[3]}.webp`});
-  const show=(k,now)=>{const m=MENU[k];wipe(`<img src="assets/${m[3]}.webp" alt="갓 용기에 담긴 ${m[0]} 떡볶이">`,'',now);[[h,m[0]],[d,m[2]],[c,m[1]]].forEach(([n,t])=>{n.textContent=t;n.classList.remove('swap');void n.offsetWidth;n.classList.add('swap')})};
+  const show=(k,now)=>{const m=MENU[k];wipe(`<img src="assets/${m[3]}.webp" alt="갓 용기에 담긴 ${m[0]} 떡볶이">`,'',now);[[h,m[4]],[d,m[2]],[c,m[1]]].forEach(([n,t])=>{n.textContent=t;n.classList.remove('swap');void n.offsetWidth;n.classList.add('swap')})};
   initSeg($('.seg.m',o),k=>show(k));initSeg($('.seg.s',o),k=>bg.forEach((b,i)=>b.classList.toggle('on',i===k)));show(0,true);
 }
 /* 가격: 1개 11,900원(배송비 3,500원) / 2개 19,900원 / 3+1개 35,700원, 두 개부터 무료배송 */
@@ -1073,10 +1089,10 @@ function initFold(root,hover){
 }
 function initDday(c,seen){
   const day=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,n=new Date(Date.now()+9*36e5),t=day(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()),a=day(2027,2,1),b=day(2027,2,28),s=$('strong',c),p=$('p',c);
-  if(t>b){s.className='word';s.textContent='고맙습니다';p.textContent='잠실 팝업은 마무리했습니다';return}
-  if(t>=a){s.className='word';s.textContent='열려 있습니다';p.textContent='잠실 롯데월드몰에서 만나요';return}
-  p.textContent='팝업을 여는 날까지';s.textContent=a-t+'일';
-  if(!RM)seen(c,.5,()=>{const t0=performance.now();(function f(x){const k=clamp((x-t0)/1100),e=1-Math.pow(1-k,4);s.textContent=Math.round((a-t)*e)+'일';if(k<1)requestAnimationFrame(f)})(t0)});
+  if(t>b){s.className='word';s.textContent='Thank You';p.textContent='잠실 팝업은 마무리했습니다';return}
+  if(t>=a){s.className='word';s.textContent='Now Open';p.textContent='잠실 롯데월드몰에서 만나요';return}
+  const du=n=>n+(n===1?' day':' days');p.textContent='Opening in';s.textContent=du(a-t);
+  if(!RM)seen(c,.5,()=>{const t0=performance.now();(function f(x){const k=clamp((x-t0)/1100),e=1-Math.pow(1-k,4);s.textContent=du(Math.round((a-t)*e));if(k<1)requestAnimationFrame(f)})(t0)});
 }
 function initPage(p,i){
   const seen=(n,th,cb)=>{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();cb()}},{root:p,threshold:th});o.observe(n)};
