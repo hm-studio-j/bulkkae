@@ -1,0 +1,106 @@
+# 안 쓰는 파일 한 번 정리
+# 아래 목록에 적힌 파일만 저장소에서 지운다. 사이트가 아직 쓰는 파일은 목록에 있어도 남긴다.
+# 다 끝나면 이 파일(cleanup.yml)도 지워도 된다.
+name: 안 쓰는 파일 정리
+
+on:
+  push:
+    paths: ['.github/workflows/cleanup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  cleanup:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 목록에 있는 파일 지우기
+        shell: python
+        run: |
+          import pathlib, re, unicodedata
+          from urllib.parse import unquote
+
+          LIST = """
+          assets/booth.webp
+          assets/car-side.webp
+          assets/char-noodle.svg
+          assets/char-sleep.svg
+          assets/cloud.svg
+          assets/cup-empty.webp
+          assets/cup-ring.webp
+          assets/flame.svg
+          assets/food-daewang-v2.webp
+          assets/food-daewang.webp
+          assets/food-graphics.webp
+          assets/giwa.svg
+          assets/hero-daewang.webp
+          assets/hero-gat.webp
+          assets/hero-tae.svg
+          assets/klogan.png
+          assets/logo-mark.svg
+          assets/mealkit-v2.webp
+          assets/mealkit.webp
+          assets/menu-three-m.webp
+          assets/menu-three.webp
+          assets/menu-v2-m.jpg
+          assets/menu-v2.jpg
+          assets/promo/artcar-front.webp
+          assets/promo/artcar-rear.webp
+          assets/promo/artcar-side2.webp
+          assets/promo/booth-front.jpg
+          assets/promo/booth-rear.jpg
+          assets/promo/booth-v3-front.jpg
+          assets/promo/booth-v3-menu.jpg
+          assets/promo/booth-v3-rear.jpg
+          assets/promo/booth-v3-side.jpg
+          assets/screen-ad.mp4
+          assets/seoul-graphics.webp
+          brand-en.html
+          brand-ja.html
+          en.html
+          faq-en.html
+          faq-ja.html
+          ja.html
+          mealkit-en.html
+          mealkit-ja.html
+          og-image.jpg
+          origin-en.html
+          origin-ja.html
+          popup-en.html
+          popup-ja.html
+          promo-en.html
+          promo-ja.html
+          아마_최종_화질복원.mp4
+          """
+          nfc = lambda s: unicodedata.normalize('NFC', s)
+          files = {nfc(p.as_posix()): p for p in pathlib.Path('.').rglob('*') if p.is_file() and '.git' not in p.parts}
+          targets = [nfc(x.strip()) for x in LIST.splitlines() if x.strip()]
+          # 남는 파일들의 글에서 쓰는 주소를 모은다. 지울 파일끼리 서로 부르는 것은 세지 않는다.
+          text = '\n'.join(p.read_text(encoding='utf-8-sig', errors='replace') for n, p in files.items()
+                           if n not in targets and re.search(r'\.(html|js|css|xml)$', n))
+          text = nfc(unquote(text))
+          for n in targets:
+              if n not in files:
+                  print('이미 없음:', n)
+              elif n.startswith('assets/') and re.search(r'(?<![\w-])' + re.escape(n), text):
+                  print('아직 쓰는 중이라 남김:', n)
+              else:
+                  files[n].unlink()
+                  print('지움:', n)
+
+      - name: 저장하고 사이트 다시 배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "지울 파일이 없습니다."; exit 0; fi
+          git commit -m "안 쓰는 파일 정리"
+          git push
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
