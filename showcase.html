@@ -716,6 +716,28 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 .bar{width:344px;box-sizing:border-box}.bar .mid{flex:1;justify-content:center;min-width:0}.bar .icon-btn{flex:none}
 @media(max-width:900px){.bar{width:280px}}@media(max-width:420px){.bar{width:206px}}
 
+/* 선으로 그리는 도면: 선은 끝까지 남고 면은 옅게 */
+.cons .g{stroke-dasharray:1 2;stroke-dashoffset:1.02}.cons .lyr.on .g{animation:draw 1s cubic-bezier(.5,0,.2,1) var(--dl,0s) both}
+.cons .gd{fill:none;stroke:#D81E14;stroke-width:.24;stroke-opacity:.55;transition:opacity .35s}.cons.noline .gd{opacity:0}
+.cons .fill path{fill-opacity:.09;transition:fill-opacity .5s}.cons .solid .fill path{fill-opacity:1}
+@media(max-width:900px){.cons .gd{stroke-width:.38;stroke-opacity:.6}.cons .ax{stroke-width:.36}.cons .lyr{stroke-width:.3}}
+
+/* 화면용·시트지용 색상값 */
+.swc.big b{margin-bottom:12px}.swc .cv{display:grid;grid-template-columns:64px 1fr;line-height:1.4;margin-top:3px}.swc .cv i,.swc .cv em{font-style:normal}.swc .cv i{opacity:.72}
+@media(max-width:900px){.sws.two{grid-template-columns:1fr 1fr}.swc.big{height:210px}}
+@container pg (max-width:480px){.swc.big{padding:16px}.swc .cv{display:block;margin-top:6px}.swc .cv i,.swc .cv em{display:block}}
+
+/* 글자 카드: 가로·세로 가운데, 글자 크기는 카드 폭을 따라가되 카드 높이를 넘지 않게 */
+.fc,.fc.kr,.fc.mt{position:relative;display:grid;place-items:center;text-align:center}
+.fc.kr b{font-size:min(13cqw,118px)}.fc.mt b{font-size:min(12cqw,118px)}
+.fc span{position:absolute;left:20px;right:20px;bottom:18px;margin:0}
+.sp{justify-content:center;text-align:center}.sp p{white-space:nowrap;font-size:min(var(--t2),4.2cqw)}
+@media(max-width:900px){.fc.kr b{font-size:min(20cqw,88px)}.fc.mt b{font-size:min(20cqw,92px)}.bad .art{max-width:56%}}
+@container pg (max-width:900px){.sp p{font-size:min(var(--t2),6.6cqw)}}
+@media(min-width:901px) and (max-width:1180px){.fold h3{font-size:15px}.fold .on h3{font-size:var(--t3)}}
+.fc.kr b{font-size:min(13cqw,108px)}
+@media(max-width:900px){.fc.kr b{font-size:min(20cqw,84px)}.bad>.art{width:auto!important;height:58px!important;max-width:none}}
+
 </style>
 </head>
 <body>
@@ -887,7 +909,7 @@ const hero=(i,h='h1')=>`<header class="hero" data-host>${cv(CH[i].k)}<${h}>${CH[
 const cover=(lines,meta)=>{let i=0;const sp=w=>`<span class="w">${[...w].map(l=>`<span class="l" style="--i:${i++}">${l}</span>`).join('')}</span>`;
   const lg=lines[0]==='@logo';return `<header class="hero full" data-host>${cv('fire')}<div class="top">${lg?'<span></span>':art('wide')}<div class="meta">${meta.map(m=>`<span>${m}</span>`).join('')}</div></div><div class="imp">${art('sit')}</div>
   <h1 aria-label="${lines.join(' ').replace('@logo','불깨')}">${lines.map(l=>l==='@logo'?`<span class="w lg"><span class="l" style="--i:${i++}">${art('brush')}</span></span>`:l.split(' ').map(sp).join(' ')).join('<br>')}</h1></header>`};
-const consCard=(poses,names,chips)=>`<div class="card cons" data-poses="${poses}"><div class="chips">${chips.map((n,i)=>`<button class="chip" aria-pressed="${i<2}">${n}</button>`).join('')}</div>${names.length>1?seg(names,'abs'):''}<svg viewBox="-163 -69 326 138" role="img" aria-label="선으로 그려지는 ${NAME[poses.split(',')[0]]}"></svg></div>`;
+const consCard=(poses,names,chips)=>`<div class="card cons" data-poses="${poses}"><div class="chips">${chips.map((n,i)=>`<button class="chip" aria-pressed="${!i}">${n}</button>`).join('')}</div>${names.length>1?seg(names,'abs'):''}<svg viewBox="-163 -69 326 138" role="img" aria-label="선으로 그려지는 ${NAME[poses.split(',')[0]]}"></svg></div>`;
 const pickSec=(t='떡볶이')=>sec('pick',t,['잠실 팝업에서 판매할 메뉴와 가격입니다.'],`<div class="row pick"><div class="card wipe" id="dish"></div><div class="card" id="order" data-host><div class="bg on">${cv('smoke')}</div><div class="bg">${cv('sauce')}</div><p class="lb">Tteok</p>${seg(MENU.map(m=>m[4]),'m')}<p class="lb">Sauce</p>${seg(['Regular','Extra Spicy'],'s')}<div class="big"><h3></h3><div class="ln"><span></span><b></b></div></div></div></div>`);
 const cupSec=(t='갓 용기')=>sec('cup',t,['컵에 챙 모양 홀더를 끼우면 갓이 됩니다.'],`<div class="card photo"><img src="assets/og-image.jpg" alt="검정 갓 모양 불깨 용기에 담긴 치즈볼 떡볶이와 대왕치즈 떡볶이"></div>`);
 const ALLERGY='<div class="card txt"><h3>알레르기가 있으시면 주문하기 전에 직원에게 꼭 말씀해 주세요</h3><p>치즈볼과 대왕치즈, 밀키트에는 우유(치즈)가 들어 있습니다. 다른 성분은 확인하고 있습니다.</p><p style="margin-top:14px"><a class="btn line" href="origin.html">자세히 보기</a></p></div>';
@@ -927,9 +949,9 @@ const CH=[
   {n:'Product',q:'제품 떡볶이 메뉴 갓 용기 밀키트 조리 방법 보관 방법',k:'sauce',id:'product',s:[['pick','Menu'],['cup','Gat Bowl'],['set','Meal Kit'],['cook','Cooking'],['origin','Storage']]},
   {n:'Download',q:'내려받기 다운로드 로고 불꽃 도깨비',k:'ember',id:'download',s:[['d-brush','Logo'],['d-wide','Horizontal'],['d-flame','Symbol'],['d-char','Dokkaebi']]},
 ];
-const COLORS=[['Black','#111111'],['Red','#D81E14'],['White','#FFFFFF'],['Ivory','#F6F3EC'],['Silver','#D5D5D3'],['Wine','#6E1F22']];
+const COLORS=[['Black','#111111','Matte Black<br>C60 M60 Y40 K100'],['Red','#D81E14','Red<br>C0 M60 Y60 K0'],['White','#FFFFFF'],['Ivory','#F6F3EC'],['Silver','#D5D5D3'],['Wine','#6E1F22']];
 const light=h=>['#FFFFFF','#F6F3EC','#D5D5D3','#fff'].includes(h);
-const sw=([n,h],big)=>`<button class="swc ${big?'big':''}" data-copy="${h}" style="background:${h};color:${light(h)?'#111':'#fff'}"><b>${n}</b><span>${h}</span></button>`;
+const sw=([n,h,v],big)=>`<button class="swc ${big?'big':''}" data-copy="${h}" style="background:${h};color:${light(h)?'#111':'#fff'}"><b>${n}</b>${v?`<span class="cv"><i>Screen</i>${h}</span><span class="cv"><i>Vinyl</i><em>${v}</em></span>`:`<span>${h}</span>`}</button>`;
 const dl=(id,t,items)=>sec(id,t,[],`<div class="row dls">${items.map(([n,bg,c])=>`<div class="card dlc" style="background:${bg};color:${c}">${art(n)}<button class="btn" data-dl="${n}" data-c="${c}" style="color:${light(bg)?'#111':'#fff'}" aria-label="${NAME[n]} SVG 내려받기">SVG</button></div>`).join('')}</div>`);
 
 const gfFill=(k,a,b)=>GFX[k][1].split('"K"').join('"'+a+'"').split('"R"').join('"'+b+'"');
@@ -968,13 +990,13 @@ const PAGES=[
   +sec('scene','Scenery',[],`<div class="card scn" data-host><img class="s1" src="assets/hero-cloud.svg" alt=""><img class="s2" src="assets/hero-cloud.svg" alt=""><img class="s3" src="assets/hero-hills.svg" alt="겹쳐 그린 산"><img class="s3" src="assets/hero-towers.svg" alt=""><img class="s4" src="${gfUrl('pine2')}" alt="소나무"></div>`)
   +sec('sticker','Stickers',['이미지는 디자인 시안입니다.'],`<div class="stks">${[['mark','도깨비 얼굴'],['hat','갓 용기에 담긴 떡'],['tree','소나무'],['mask','갓 쓴 도깨비'],['tile','기와지붕'],['peak','산과 가래떡'],['tae','태극'],['jar','장독'],['bojagi','보자기'],['moon','달과 구름'],['balls','치즈볼'],['tteok','가래떡'],['tower','롯데월드타워'],['namsan','남산타워'],['chop','젓가락으로 집은 떡']].map(([k,t])=>`<div class="card">${gf(k,t)}</div>`).join('')}</div>`),
 ()=>hero(3)
-  +sec('main','Primary',['색을 누르면 색상값이 복사됩니다.'],`<div class="sws two">${COLORS.slice(0,2).map(c=>sw(c,1)).join('')}</div>`)
+  +sec('main','Primary',['Screen은 화면용, Vinyl은 시트지용 색상값입니다. 색을 누르면 HEX 값이 복사됩니다.'],`<div class="sws two">${COLORS.slice(0,2).map(c=>sw(c,1)).join('')}</div>`)
   +sec('sub','Secondary',[],`<div class="sws four">${COLORS.slice(2).map(c=>sw(c)).join('')}</div>`)
   +sec('grad','Gradient',[],`<div class="row two">${[['Fire','fire'],['Ember','ember'],['Sunset','dusk'],['Sauce','sauce']].map(([n,k])=>`<div class="card gr" data-host>${cv(k)}<span class="cap">${n}</span></div>`).join('')}</div>`),
 ()=>hero(4)
   +sec('face','Typeface',['한글은 페이퍼로지, 영문 이름은 몬세라트로 씁니다.'],`<div class="row two"><div class="card fc kr"><b>갓 쓴<br>도깨비</b><span>Paperlogy</span></div><div class="card fc mt"><b>BULK<br>KAE</b><span>Montserrat</span></div></div>`)
   +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'갓 쓴 도깨비','Title 92'],[44,700,'매운맛을 깨우는 도깨비','Heading 44'],[21,700,'굵은 떡을 가르면 치즈가 늘어납니다','Subhead 21'],[14,400,'조리하기 전에 떡을 자연 해동해 주세요.','Body 14'],[12,400,'이미지는 디자인 시안입니다.','Caption 12']].map(([s,w,t,n])=>`<div><p style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.03:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
-  +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>갓 쓴 도깨비의 떡볶이를 잠실 롯데월드몰에서 만나 보세요</p></div><div class="card panel"><h3>Letter Spacing</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>Line Height</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
+  +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>갓 쓴 도깨비의 떡볶이를<br>잠실 롯데월드몰에서<br>만나 보세요</p></div><div class="card panel"><h3>Letter Spacing</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>Line Height</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
 ()=>hero(5)
   +pickSec('Menu')+cupSec('Gat Bowl')
   +sec('set','Meal Kit',['2개 이상 구매 시 무료로 배송해 드립니다.'],`<div class="row kit"><div class="card" id="shelf"></div><div class="card bill">${seg(['1개','2개','3+1개'])}<dl><div><dt>맛</dt><dd class="taste"></dd></div><div><dt>구성</dt><dd>대왕치즈떡 1개, 분말 소스<br>+ 라면사리 (구매 건당 1개)</dd></div><div><dt>배송비</dt><dd class="ship"></dd></div></dl><div class="total"><s></s><strong aria-live="polite"></strong></div><a class="btn" href="${BUY}" target="_blank" rel="noopener noreferrer">Buy Meal Kit</a></div></div><p class="fine">파우치 이미지는 디자인 시안입니다. 맛은 구매 페이지에서 한 번 더 선택해 주세요.</p>`)
@@ -1027,30 +1049,35 @@ const NOTES={
 function initCons(card,seen){
   const POSES=card.dataset.poses.split(',');
   const svg=$('svg',card),chips=$$('.chip',card);let shown=false;
-  let grid='';for(let x=-80;x<=80;x+=5)grid+=`M${x} -60V60`;for(let y=-60;y<=60;y+=5)grid+=`M-80 ${y}H80`;
-  svg.innerHTML=`<g class="lyr"><path d="${grid}" stroke="var(--ink)" stroke-opacity=".15" stroke-width=".22" fill="none"/></g><rect class="zone" x="-89" y="-66" width="178" height="132" fill="#D81E14" fill-opacity=".09" stroke="#D81E14" stroke-width=".4" stroke-dasharray="2 1.6"/><g class="geo"></g>`;
+  let grid='';const gl=(d,k)=>grid+=`<path class="g" pathLength="1" style="--dl:${(Math.abs(k)*.011).toFixed(2)}s" d="${d}"/>`;for(let x=-80;x<=80;x+=5)gl(`M${x} -60V60`,x);for(let y=-60;y<=60;y+=5)gl(`M-80 ${y}H80`,y);
+  svg.innerHTML=`<g class="lyr" stroke="var(--ink)" stroke-opacity=".15" stroke-width=".22" fill="none">${grid}</g><rect class="zone" x="-89" y="-66" width="178" height="132" fill="#D81E14" fill-opacity=".09" stroke="#D81E14" stroke-width=".4" stroke-dasharray="2 1.6"/><g class="geo"></g>`;
   const geo=$('.geo',svg);
   const build=n=>{
     const {vb:[x,y,w,h],p}=ART[n],s=Math.min((n==='brush'?96:114)/h,158/w),subs=[];
     p.forEach(([,d])=>d.split(/(?=M)/).forEach(q=>{if(q.length>30)subs.push(q)}));
-    subs.sort((a,b)=>b.length-a.length);
-    const lines=subs.slice(0,70).map((d,i)=>`<path class="el d" pathLength="1" style="--t:${i<4?1.5:.9}s;--dl:${(.15+Math.min(i,40)*.018).toFixed(2)}s" d="${d}"/>`).join('');
+    geo.innerHTML='<path/>';const pr=geo.firstChild,ar=new Map(subs.map(q=>{pr.setAttribute('d',q);const b=pr.getBBox();return[q,b.width*b.height]}));subs.sort((a,b)=>ar.get(b)-ar.get(a));
+    const lines=subs.slice(0,130).map((d,i)=>`<path class="el d" pathLength="1" style="--t:${i<6?1.9:1.1}s;--dl:${(.7+Math.min(i,50)*.02).toFixed(2)}s" d="${d}"/>`).join('');
     const LX=n==='brush'?95:88;
-    geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M-81 0H81"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 -62V62"/>
-      <g transform="scale(${s}) translate(${-(x+w/2)} ${-(y+h/2)})" style="--sw:${.42/s}"><g class="ln">${lines}</g><g class="fill late" style="--dl:1.35s">${p.map(([r,d])=>`<path fill-rule="${r}" d="${d}"/>`).join('')}</g></g>
-      ${(NOTES[n]||[]).map(([a,b,dir,t],i)=>`<g class="late nt" style="--dl:${1.5+i*.12}s"><path class="ax" style="stroke-opacity:.8" d="M${a} ${b}H${dir*(LX-2)}"/><text x="${dir*LX}" y="${b+1}" text-anchor="${dir>0?'start':'end'}">${t}</text></g>`).join('')}`;
+    geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M-81 0H81"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 -62V62"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.12s" d="M-60 -60 60 60"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.18s" d="M60 -60-60 60"/><g class="gd"></g>
+      <g transform="scale(${s}) translate(${-(x+w/2)} ${-(y+h/2)})" style="--sw:${.42/s}"><g class="ln">${lines}</g><g class="fill late" style="--dl:2.1s">${p.map(([r,d])=>`<path fill-rule="${r}" d="${d}"/>`).join('')}</g></g>
+      ${(NOTES[n]||[]).map(([a,b,dir,t],i)=>`<g class="late nt" style="--dl:${2.2+i*.12}s"><path class="ax" style="stroke-opacity:.8" d="M${a} ${b}H${dir*(LX-2)}"/><text x="${dir*LX}" y="${b+1}" text-anchor="${dir>0?'start':'end'}">${t}</text></g>`).join('')}`;
+    /* 실제 획의 끝에 맞춘 안내선과 원 */
+    const T=(px,py)=>[(px-x-w/2)*s,(py-y-h/2)*s],bx=$$('.ln path',geo).slice(0,24).map(e=>e.getBBox()).map(b=>{const[l,t]=T(b.x,b.y),[r,m]=T(b.x+b.width,b.y+b.height);return{l,t,r,m,a:(r-l)*(m-t)}}).sort((p,q)=>q.a-p.a).slice(0,7);
+    const pick=v=>v.reduce((o,z)=>(o.length<8&&Math.abs(z)>3&&o.every(k=>Math.abs(k-z)>4.5)&&o.push(z),o),[]),ds=[...pick(bx.flatMap(b=>[b.t,b.m])).map(z=>`M-81 ${z.toFixed(2)}H81`),...pick(bx.flatMap(b=>[b.l,b.r])).map(z=>`M${z.toFixed(2)} -62V62`)];
+    const cs=bx.map(b=>[(b.l+b.r)/2,(b.t+b.m)/2,Math.max(b.r-b.l,b.m-b.t)/2]).filter(c=>c[2]>7&&c[2]<60).slice(0,4);
+    $('.gd',geo).innerHTML=ds.map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(.2+i*.055).toFixed(2)}s" d="${d}"/>`).join('')+cs.map((c,i)=>`<circle class="d" pathLength="1" style="--t:1.2s;--dl:${(.55+i*.12).toFixed(2)}s" cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${c[2].toFixed(2)}"/>`).join('');
   };
   const play=()=>{card.classList.remove('play');void card.getBoundingClientRect();card.classList.add('play')};
   build(POSES[0]);let auto=[];
-  /* 스크롤로 도착하면: 선 → 채우기 → 모눈 → 여백. 버튼을 직접 누르면 자동 진행은 멈춤 */
-  seen(card,.5,()=>{shown=true;play();auto=[2,3].filter(i=>chips[i]).map((i,k)=>setTimeout(()=>{if(card.isConnected&&!on(i))flip(i)},RM?0:2100+k*750))});
+  /* 스크롤로 도착하면: 축 → 안내선 → 윤곽 → 모눈 → 여백. 버튼을 직접 누르면 자동 진행은 멈춤 */
+  seen(card,.5,()=>{shown=true;play();auto=[2,3].filter(i=>chips[i]).map((i,k)=>setTimeout(()=>{if(card.isConnected&&!on(i))flip(i)},RM?0:2900+k*1000))});
   if(POSES.length>1)initSeg($('.seg',card),k=>{build(POSES[k]);if(shown)play()});
   const on=i=>chips[i].getAttribute('aria-pressed')==='true';
   chips.forEach((c,i)=>c.onclick=()=>{auto.forEach(clearTimeout);flip(i)});
   function flip(i){chips[i].setAttribute('aria-pressed',!on(i));
     if(i===2)$('.lyr',svg).classList.toggle('on',on(2));
     else if(i===3)$('.zone',svg).classList.toggle('on',on(3));
-    else{geo.classList.toggle('nofill',!on(1));card.classList.toggle('noline',!on(0));if(!i&&on(0))play()}}
+    else{geo.classList.toggle('solid',on(1));card.classList.toggle('noline',!on(0));if(!i&&on(0))play()}}
 }
 /* 커서 쪽으로 기울어짐 */
 function initTilt(host,n){
@@ -1126,7 +1153,7 @@ function initPage(p,i){
   has('video',v=>{if(!RM)new IntersectionObserver(e=>e[e.length-1].isIntersecting?v.play().catch(()=>{}):v.pause(),{root:p,threshold:.3}).observe(v);else v.controls=true});
   $$('[data-go]',p).forEach(b=>b.onclick=()=>go(+b.dataset.go));
   $$('[data-copy]',p).forEach(b=>b.onclick=async()=>say(await copyText(b.dataset.copy)?`${b.dataset.copy} 복사했습니다`:'브라우저에서 복사를 막았습니다'));
-  $$('[data-dl]',p).forEach(b=>b.onclick=()=>{const u=URL.createObjectURL(new Blob([svgOf(b.dataset.dl,b.dataset.c)],{type:'image/svg+xml'})),a=el(`<a href="${u}" download="bulkkae-${b.dataset.dl}-${b.dataset.c.slice(1).toLowerCase()}.svg"></a>`);a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);say('SVG를 내려받습니다')});
+  $$('[data-dl]',p).forEach(b=>b.onclick=()=>{const u=URL.createObjectURL(new Blob([svgOf(b.dataset.dl,b.dataset.c)],{type:'image/svg+xml'})),a=el(`<a href="${u}" download="bulkkae-${b.dataset.dl}-${b.dataset.c.slice(1).toLowerCase()}.svg"></a>`);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('SVG를 내려받습니다')});
   $$('.rw button',p).forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
   has('.mix',m=>{const b=[...m.children],P=b.map(x=>+x.style.getPropertyValue('--p'));b.forEach((x,j)=>x.onclick=()=>{const was=x.dataset.z;b.forEach((y,q)=>{delete y.dataset.z;y.classList.toggle('on',was?!q:y===x);y.style.setProperty('--p',was?P[q]:y===x?70:15)});if(!was)x.dataset.z=1})});
   has('.wt',w=>{const r=$('input',w);r.oninput=()=>{$('p',w).style.fontWeight=r.value;$('output',w).textContent=r.value}});
