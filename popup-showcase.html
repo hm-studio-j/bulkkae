@@ -668,8 +668,8 @@ body{font-size:var(--t4)}
 .scn{height:auto!important;aspect-ratio:992/460}.photo{height:auto!important;aspect-ratio:2}
 .scn .s3{height:97%;width:auto;left:0;right:0}
 @media(max-width:900px){.scn{aspect-ratio:1.72}.scn .s3{height:auto;width:108%;left:-4%;right:auto}}
-/* 소나무는 카드 바닥에서 자라남 */
-.gx.g-pine{padding-bottom:0;align-items:end}.gx.g-pine .gf{max-width:330px}
+
+
 #dish img{object-position:50% 62%}
 @container pg (min-width:1200px){.pick>.card{height:540px}}
 @container pg (max-width:900px){
@@ -698,6 +698,19 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 .ad{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:20px;border-top:1px solid #2b2927}
 .ad h3{font-size:var(--t3);font-weight:700;line-height:1.22;letter-spacing:-.02em;margin-bottom:6px}.ad p{color:#b5aea5;line-height:1.45}.ad .btns{color:#fff;flex:none}
 @container pg (max-width:900px){.mp{height:340px}.ad{flex-direction:column;align-items:flex-start}.mp text{font-size:32px}.mp .s,.mp .lk{font-size:27px}.mp .mn{font-size:34px}}@container pg (max-width:420px){#order .seg{font-size:12.5px}#order .seg button{padding:0 9px}}
+
+/* 가로·세로 가운데 맞춤 */
+.foot-links{justify-content:center;gap:3px 18px;padding:4px 14px 14px}
+@media(max-width:900px){.logo-card{height:220px!important}#primary{height:280px!important}#primary>.art{width:46%!important}#lf>.art{height:98px!important}
+  .fold:not(.pics){height:400px}.fold:not(.pics) .on{flex-grow:2.3}}
+@container pg (max-width:480px){#ask .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ask .btn{justify-content:center;text-align:center}
+  .cons{padding:0}.cons .chips{left:0;right:0;justify-content:center}.cons .seg{top:auto;bottom:16px;left:50%;right:auto;translate:-50% 0}}
+@media(max-width:420px){.bar .mid>span{display:none}}
+.row .gx{padding:46px 34px}
+@container pg (max-width:900px){.row .gx{padding:42px 20px}}
+@media(max-width:900px){.gx{height:190px}.row .gx{padding:42px 16px}.tile{height:150px}.tile>.art{margin-top:0}#mo{padding-top:0}
+  .cons{padding:0}.cons svg{position:absolute;left:50%;top:50%;translate:-50% -50%}}
+#shelf{padding:44px 20px}
 
 </style>
 </head>
@@ -861,7 +874,7 @@ function tex(kind,w=360,h=240,dots=true){
 
 /* ═════ 내용 ═════ */
 const BUY='https://klogan.cafe24.com/index.html#bkPrd';
-const MENU=[['치즈볼','11,900원','치즈볼, 치즈가 든 동그란 떡입니다.','menu-cheeseball','Cheese Balls'],['대왕치즈','11,900원','대왕치즈, 굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang','King Cheese'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담습니다.','menu-garae','Garaetteok']];
+const MENU=[['치즈볼','9,900원','치즈볼, 치즈가 든 동그란 떡입니다.','menu-cheeseball','Cheese Balls'],['대왕치즈','11,900원','대왕치즈, 굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang','King Cheese'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담습니다.','menu-garae','Garaetteok']];
 const STEPS=[['떡 해동하기','조리하기 전에 떡을 자연 해동해 주세요.'],['물 끓이기','냄비에 물 350~400ml를 넣고 끓여 주세요.'],['소스 풀기','함께 든 분말 소스를 넣고 잘 풀어 주세요.'],['떡 넣기','떡을 넣고 안쪽 치즈까지 익도록 8~10분 정도 돌려 가며 익혀 주세요.'],['졸이기','소스가 잘 졸아들 때까지 끓이면 완성입니다.']];
 const sec=(id,t,ps,body='')=>`<section class="sec" id="${id}"><div class="sec-h"><h2>${t}</h2><div>${ps.map(p=>`<p>${p}</p>`).join('')}</div></div>${body}</section>`;
 const seg=(names,cls='',on=0)=>`<div class="seg ${cls}" role="group"><span class="pill"></span>${names.map((n,i)=>`<button aria-pressed="${i===on}">${n}</button>`).join('')}</div>`;
@@ -881,9 +894,9 @@ const CH=[
   {n:'Experience',q:'체험 시식 투표 포토존 문의 인스타그램 틱톡 블로그',k:'dusk',id:'do',s:[['play','Activities'],['ask','Contact']]},
 ];
 const PAGES=[
-()=>cover(['Jamsil','Pop-up'],['Lotte World Mall','2027. 2. 1 ~ 2. 28'])
+()=>cover(['Jamsil','Pop-up'],['Lotte World Mall B1F','2027. 2. 1 ~ 2. 28'])
   +sec('when','Date',['2027년 2월 1일부터 2월 28일까지 엽니다. 운영 시간은 정해지는 대로 알려 드리겠습니다.'],`<div class="row when"><div class="card" id="dday" data-host>${cv('fire')}<p></p><strong></strong></div><div class="card cal" role="img" aria-label="2027년 2월 1일 월요일부터 28일 일요일까지 매일"><b>February 2027</b><div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<i>${d}</i>`).join('')}${Array.from({length:28},(_,i)=>`<span style="--i:${i}">${i+1}</span>`).join('')}</div></div></div>`)
-  +sec('where','Map',['층은 정해지는 대로 알려 드리겠습니다.'],`<div class="card mapc"><div class="mp">${MAP}<a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div><div class="ad"><div><h3>300 Olympic-ro, Songpa-gu, Seoul</h3><p>서울 송파구 올림픽로 300 롯데월드몰<br>지하철 2호선, 8호선 잠실역에서 연결됩니다.</p></div><p class="btns"><a class="btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">Naver Map</a><button class="btn line" data-copy="서울 송파구 올림픽로 300 롯데월드몰">Copy Address</button></p></div></div>`),
+  +sec('where','Map',['롯데월드몰 지하 1층에서 만나실 수 있습니다.'],`<div class="card mapc"><div class="mp">${MAP}<a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div><div class="ad"><div><h3>Lotte World Mall B1F</h3><p>서울 송파구 올림픽로 300 롯데월드몰 지하 1층<br>지하철 2호선, 8호선 잠실역에서 연결됩니다.</p></div><p class="btns"><a class="btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">Naver Map</a><button class="btn line" data-copy="서울 송파구 올림픽로 300 롯데월드몰 지하 1층">Copy Address</button></p></div></div>`),
 ()=>hero(1)+pickSec('Tteokbokki')+cupSec('Gat Bowl')+sec('origin','원산지·알레르기',['원재료를 확정하는 중입니다. 확정한 내용은 팝업을 열기 전에 올리겠습니다.'],ALLERGY),
 ()=>hero(2)
   +sec('play','Activities',['롯데월드몰과 협의하고 있어 바뀔 수 있습니다.'],`<div class="row three do">${[['Tasting','떡볶이를 맛보실 수 있게 준비하고 있습니다.','cheese'],['Tteok & Sauce Vote','가장 맛있었던 떡과 소스를 뽑아 주세요.','flame'],['Dokkaebi Photo Zone','갓 쓴 도깨비와 사진을 찍으실 수 있습니다.','sit']].map(([t,d,a])=>`<div class="card">${art(a,a==='flame'?'color:var(--red)':'')}<div class="txt"><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>`)
