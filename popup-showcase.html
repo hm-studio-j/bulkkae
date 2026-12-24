@@ -712,6 +712,10 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
   .cons{padding:0}.cons svg{position:absolute;left:50%;top:50%;translate:-50% -50%}}
 #shelf{padding:44px 20px}
 
+/* 이동 막대는 장 이름이 바뀌어도 같은 폭 */
+.bar{width:344px;box-sizing:border-box}.bar .mid{flex:1;justify-content:center;min-width:0}.bar .icon-btn{flex:none}
+@media(max-width:900px){.bar{width:280px}}@media(max-width:420px){.bar{width:206px}}
+
 </style>
 </head>
 <body>
