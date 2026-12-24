@@ -141,6 +141,16 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
 @media (min-width:385px) and (max-width:640px){.lang a{min-width:32px}}
 @media (max-width:374px){.gnb .logo img{width:104px}.lang{font-size:12px}.lang a{min-width:24px}.gnb .ask{font-size:13px;padding-left:9px;padding-right:9px}.gnb .right{gap:5px}}
 @media (max-width:340px){.gnb .logo img{width:84px}}
+/* 휴대폰 글 정리(모든 페이지 공통): 행간은 좁게, 마지막 줄에 한 단어만 남지 않게 */
+@media (max-width:900px){
+  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.5!important;text-wrap:balance!important}
+  h1,h2,h3,h4{text-wrap:balance!important}
+  .s-hero .copy p{line-height:1.25!important}
+  .agree div,.s-start .path div:first-child p{text-wrap:pretty!important}
+  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer span{white-space:nowrap!important}
+  :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "불깨 잠실 롯데월드몰 팝업", "startDate": "2027-02-01", "endDate": "2027-02-28", "url": "https://bulkkae.com/popup.html", "image": "https://bulkkae.com/assets/og-image.jpg?v=3", "description": "2027년 2월 1일부터 2월 28일까지 잠실 롯데월드몰에서 여는 불깨 떡볶이 팝업 안내입니다. 메뉴와 가격, 체험, 오시는 길을 확인하세요.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "롯데월드몰", "address": {"@type": "PostalAddress", "streetAddress": "올림픽로 300 롯데월드몰 지하 1층", "addressLocality": "송파구", "addressRegion": "서울특별시", "addressCountry": "KR"}}, "organizer": {"@type": "Organization", "name": "케이 로건(Logan)"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"잠실 롯데월드몰 팝업 안내","item":"https://bulkkae.com/popup.html"}]}]}</script>
@@ -164,7 +174,7 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
     <p class="day">2027년 2월 1일 ~ 2월 28일</p>
     <p class="lead">떡볶이를 현장에서 바로 조리해 갓 모양 용기에 담아 드립니다.</p>
     <dl>
-      <div><dt>주소</dt><dd>서울 송파구 올림픽로 300 롯데월드몰 지하 1층</dd></div>
+      <div><dt>주소</dt><dd>서울 송파구 올림픽로 300 롯데월드몰 지하 1층</dd></div>
       <div><dt>지하철</dt><dd>2호선, 8호선 잠실역에서 연결됩니다.</dd></div>
     </dl>
     <p class="note">운영 시간은 정해지는 대로 올리겠습니다.</p>

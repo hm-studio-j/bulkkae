@@ -565,6 +565,16 @@ textarea{resize:none;height:64px}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media (max-width:374px){.lang{gap:0}.lang a{min-width:29px}}
 @media (max-width:1100px),(max-height:620px){.agree label{min-height:44px}}
+/* 휴대폰 글 정리(모든 페이지 공통): 행간은 좁게, 마지막 줄에 한 단어만 남지 않게 */
+@media (max-width:900px){
+  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.5!important;text-wrap:balance!important}
+  h1,h2,h3,h4{text-wrap:balance!important}
+  .s-hero .copy p{line-height:1.25!important}
+  .agree div,.s-start .path div:first-child p{text-wrap:pretty!important}
+  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer span{white-space:nowrap!important}
+  :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkkae.com/#org","name":"불깨","alternateName":"BULKKAE","url":"https://bulkkae.com/","logo":"https://bulkkae.com/assets/logo-mark.webp","image":"https://bulkkae.com/assets/og-image.jpg?v=3","description":"불과 도깨비를 합친 이름의 떡볶이 브랜드","parentOrganization":{"@type":"Organization","name":"케이 로건(Logan)","address":{"@type":"PostalAddress","streetAddress":"신흥로 265, 5층","addressLocality":"의정부시","addressRegion":"경기도","addressCountry":"KR"}},"sameAs":["https://www.instagram.com/bulkkae_official/","https://www.tiktok.com/@bulkkae","https://blog.naver.com/bulkkae"]},{"@type":"WebSite","@id":"https://bulkkae.com/#website","url":"https://bulkkae.com/","name":"불깨","alternateName":"BULKKAE","inLanguage":"ko-KR","publisher":{"@id":"https://bulkkae.com/#org"}},{"@type":"Menu","@id":"https://bulkkae.com/#menu-data","name":"불깨 메뉴","url":"https://bulkkae.com/#menu","inLanguage":"ko-KR","hasMenuSection":{"@type":"MenuSection","name":"시그니처 떡볶이","hasMenuItem":[{"@type":"MenuItem","name":"치즈볼","description":"치즈가 든 동그란 떡입니다.","image":"https://bulkkae.com/assets/menu-cheeseball.webp","offers":{"@type":"Offer","price":"9900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"대왕치즈","description":"굵은 떡을 가르면 치즈가 늘어납니다.","image":"https://bulkkae.com/assets/menu-daewang.webp","offers":{"@type":"Offer","price":"11900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"가래떡","description":"길고 굵은 가래떡을 통째로 담습니다.","image":"https://bulkkae.com/assets/menu-garae.webp","offers":{"@type":"Offer","price":"8900","priceCurrency":"KRW"}}]}}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -637,7 +647,7 @@ textarea{resize:none;height:64px}
       <div class="sauce"><b>소스</b><span>보통맛</span><span class="hot">강렬한맛</span></div>
       <div class="kit">
         <img src="assets/mealkit-cut.webp" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장" loading="lazy">
-        <div><h3>대왕치즈 냉동 밀키트</h3><p>2~3인분, 구매 건당 라면사리 1개 증정. 불깨 온라인몰에서 판매하고 있으며, 잠실 팝업과 네이버 스마트스토어(5만 개 한정)에서도 판매할 예정입니다. <a class="tl" href="mealkit.html">조리법 보기</a></p></div>
+        <div><h3>대왕치즈 냉동 밀키트</h3><p>2~3인분, 구매 건당 라면사리 1개 증정. 불깨 온라인몰에서 판매하고 있으며, 잠실 팝업과 네이버 스마트스토어(5만 개 한정)에서도 판매할 예정입니다. <a class="tl" href="mealkit.html">조리법 보기</a></p></div>
         <span class="p">11,900원</span>
       </div>
     </div>
@@ -710,7 +720,7 @@ textarea{resize:none;height:64px}
       <p>불깨는 잠실 팝업에서 메뉴 반응과 원가, 조리 시간을 확인한 뒤 가맹사업을 준비합니다.</p>
       <p>검증하지 않은 메뉴와 운영 방식으로 점주님을 모집하지 않습니다.</p>
       <p>지금은 가맹점을 모집하지 않습니다.</p>
-      <p>창업 문의를 남겨 주시면 모집을 시작할 때 예비 점주님께 먼저 연락드리겠습니다.</p>
+      <p>창업 문의를 남겨 주시면 모집을 시작할 때 예비 점주님께 먼저 연락드리겠습니다.</p>
     </div>
     <h3 class="sub a">가맹 모집까지의 준비 과정</h3>
     <div class="path">
@@ -755,7 +765,7 @@ textarea{resize:none;height:64px}
           수집 항목: 성함, 연락처, 희망 창업 지역, 외식업 운영 경험, 문의하실 내용<br>
           이용 목적: 가맹 모집 안내와 창업 상담 <br>
           보유 기간: 문의일로부터 1년 <br>
-          동의를 거부할 수 있으며, 거부하면 문의 접수가 어렵습니다.
+          동의를 거부할 수 있으며, 거부하면 문의 접수가 어렵습니다.
           <label><input type="checkbox" name="agree"> 개인정보 수집과 이용에 동의합니다 (필수)</label>
         </div>
         <button class="go" type="submit">메일로 문의 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
