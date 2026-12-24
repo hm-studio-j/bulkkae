@@ -103,7 +103,7 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
 .do ul{grid-column:2/-1;display:grid;grid-template-columns:subgrid;list-style:none}
 .do li{font-size:15px}
 .do b{display:block;font-size:16px;margin-bottom:2px}
-.more{grid-column:1/-1;display:flex;gap:24px;margin-top:24px;font-size:15px;font-weight:700}
+.more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px;margin-top:24px;font-size:15px;font-weight:700}
 .more a{text-decoration:underline;text-underline-offset:5px}
 @media (max-width:900px){
   main{gap:0 12px;padding-top:24px;padding-bottom:32px}
@@ -130,7 +130,7 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
   .menu img{margin-bottom:8px}
   .do{margin-top:24px;padding-top:20px}
   .do ul{grid-template-columns:1fr;gap:10px}
-  .more{margin-top:12px}
+  .more{margin-top:12px;column-gap:14px}
 }
 /* 언어 선택. 휴대폰에서는 메인으로 자리에 놓임(로고가 메인 링크) */
 .lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
@@ -191,7 +191,7 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
   </ul>
 </section>
 
-<p class="more"><a href="faq.html">자주 묻는 질문</a><a href="origin.html">원산지·알레르기</a></p>
+<p class="more"><a href="popup-showcase.html">팝업 둘러보기</a><a href="faq.html">자주 묻는 질문</a><a href="origin.html">원산지·알레르기</a></p>
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
