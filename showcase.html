@@ -738,6 +738,9 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 .fc.kr b{font-size:min(13cqw,108px)}
 @media(max-width:900px){.fc.kr b{font-size:min(20cqw,84px)}.bad>.art{width:auto!important;height:58px!important;max-width:none}}
 
+/* 안내선은 검은 면 위에서도 보이게 */
+.cons .gd{stroke:#E8382C;stroke-opacity:.85}.cons .solid .el{stroke-opacity:0}
+
 </style>
 </head>
 <body>
@@ -1049,28 +1052,33 @@ const NOTES={
 function initCons(card,seen){
   const POSES=card.dataset.poses.split(',');
   const svg=$('svg',card),chips=$$('.chip',card);let shown=false;
-  let grid='';const gl=(d,k)=>grid+=`<path class="g" pathLength="1" style="--dl:${(Math.abs(k)*.011).toFixed(2)}s" d="${d}"/>`;for(let x=-80;x<=80;x+=5)gl(`M${x} -60V60`,x);for(let y=-60;y<=60;y+=5)gl(`M-80 ${y}H80`,y);
-  svg.innerHTML=`<g class="lyr" stroke="var(--ink)" stroke-opacity=".15" stroke-width=".22" fill="none">${grid}</g><rect class="zone" x="-89" y="-66" width="178" height="132" fill="#D81E14" fill-opacity=".09" stroke="#D81E14" stroke-width=".4" stroke-dasharray="2 1.6"/><g class="geo"></g>`;
+  svg.innerHTML=`<g class="lyr" stroke="var(--ink)" stroke-opacity=".2" stroke-width=".22" fill="none"></g><g class="geo"></g><rect class="zone" fill="#D81E14" fill-opacity=".09" stroke="#D81E14" stroke-width=".4" stroke-dasharray="2 1.6"/>`;
   const geo=$('.geo',svg);
   const build=n=>{
     const {vb:[x,y,w,h],p}=ART[n],s=Math.min((n==='brush'?96:114)/h,158/w),subs=[];
     p.forEach(([,d])=>d.split(/(?=M)/).forEach(q=>{if(q.length>30)subs.push(q)}));
     geo.innerHTML='<path/>';const pr=geo.firstChild,ar=new Map(subs.map(q=>{pr.setAttribute('d',q);const b=pr.getBBox();return[q,b.width*b.height]}));subs.sort((a,b)=>ar.get(b)-ar.get(a));
+    /* 모눈 한 칸(u)은 그림 크기에서 구함: 그림의 위·아래·왼쪽·오른쪽 끝이 모두 칸 선에 놓이는 칸 수를 고름 */
+    pr.setAttribute('d',subs.join(''));const bb=pr.getBBox(),R=bb.width/bb.height;let ny=16,be=9;for(let k=14;k<=24;k+=2){const e=Math.abs(R*k-2*Math.round(R*k/2));if(e<be-.02){be=e;ny=k}}
+    const nx=2*Math.round(R*ny/2),u=bb.height*s/ny,gx=Math.floor((n==='brush'?93:82)/u),gy=Math.floor(67/u),GW=gx*u,GH=gy*u,f=z=>z.toFixed(3);
+    let grid='';const gl=(d,k)=>grid+=`<path class="g" pathLength="1" style="--dl:${(Math.abs(k)*.035).toFixed(2)}s" d="${d}"/>`;
+    for(let k=-gx;k<=gx;k++)gl(`M${f(k*u)} ${f(-GH)}V${f(GH)}`,k);for(let k=-gy;k<=gy;k++)gl(`M${f(-GW)} ${f(k*u)}H${f(GW)}`,k);$('.lyr',svg).innerHTML=grid;
+    const zm=n==='brush'?Math.max(1,Math.round((107-bb.y)*s/u)):2,Z=$('.zone',svg);[['x',-(nx/2+zm)*u],['y',-(ny/2+zm)*u],['width',(nx+2*zm)*u],['height',(ny+2*zm)*u]].forEach(([k,v])=>Z.setAttribute(k,f(v)));
     const lines=subs.slice(0,130).map((d,i)=>`<path class="el d" pathLength="1" style="--t:${i<6?1.9:1.1}s;--dl:${(.7+Math.min(i,50)*.02).toFixed(2)}s" d="${d}"/>`).join('');
     const LX=n==='brush'?95:88;
-    geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M-81 0H81"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 -62V62"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.12s" d="M-60 -60 60 60"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.18s" d="M60 -60-60 60"/><g class="gd"></g>
-      <g transform="scale(${s}) translate(${-(x+w/2)} ${-(y+h/2)})" style="--sw:${.42/s}"><g class="ln">${lines}</g><g class="fill late" style="--dl:2.1s">${p.map(([r,d])=>`<path fill-rule="${r}" d="${d}"/>`).join('')}</g></g>
+    geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M${-GW} 0H${GW}"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 ${-GH}V${GH}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.12s" d="M${-GH} ${-GH} ${GH} ${GH}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.18s" d="M${GH} ${-GH} ${-GH} ${GH}"/>
+      <g transform="scale(${s}) translate(${-(bb.x+bb.width/2)} ${-(bb.y+bb.height/2)})" style="--sw:${.42/s}"><g class="ln">${lines}</g><g class="fill late" style="--dl:2.1s">${p.map(([r,d])=>`<path fill-rule="${r}" d="${d}"/>`).join('')}</g></g><g class="gd"></g>
       ${(NOTES[n]||[]).map(([a,b,dir,t],i)=>`<g class="late nt" style="--dl:${2.2+i*.12}s"><path class="ax" style="stroke-opacity:.8" d="M${a} ${b}H${dir*(LX-2)}"/><text x="${dir*LX}" y="${b+1}" text-anchor="${dir>0?'start':'end'}">${t}</text></g>`).join('')}`;
-    /* 실제 획의 끝에 맞춘 안내선과 원 */
-    const T=(px,py)=>[(px-x-w/2)*s,(py-y-h/2)*s],bx=$$('.ln path',geo).slice(0,24).map(e=>e.getBBox()).map(b=>{const[l,t]=T(b.x,b.y),[r,m]=T(b.x+b.width,b.y+b.height);return{l,t,r,m,a:(r-l)*(m-t)}}).sort((p,q)=>q.a-p.a).slice(0,7);
-    const pick=v=>v.reduce((o,z)=>(o.length<8&&Math.abs(z)>3&&o.every(k=>Math.abs(k-z)>4.5)&&o.push(z),o),[]),ds=[...pick(bx.flatMap(b=>[b.t,b.m])).map(z=>`M-81 ${z.toFixed(2)}H81`),...pick(bx.flatMap(b=>[b.l,b.r])).map(z=>`M${z.toFixed(2)} -62V62`)];
-    const cs=bx.map(b=>[(b.l+b.r)/2,(b.t+b.m)/2,Math.max(b.r-b.l,b.m-b.t)/2]).filter(c=>c[2]>7&&c[2]<60).slice(0,4);
+    /* 획의 끝이 칸 선과 만나는 자리에만 안내선을 긋고, 원의 중심과 반지름도 반 칸 단위로 맞춤 */
+    const T=(px,py)=>[(px-bb.x-bb.width/2)*s,(py-bb.y-bb.height/2)*s],bx=$$('.ln path',geo).slice(0,24).map(e=>e.getBBox()).map(b=>{const[l,t]=T(b.x,b.y),[r,m]=T(b.x+b.width,b.y+b.height);return{l,t,r,m,a:(r-l)*(m-t)}}).sort((p,q)=>q.a-p.a);
+    const pick=(v,e)=>v.map(z=>z/u).filter(z=>Math.abs(z-Math.round(z))<.17).map(Math.round).reduce((o,z)=>(o.length<8&&z&&Math.abs(z)<e&&o.every(k=>Math.abs(k-z)>1)&&o.push(z),o),[e,-e]),ds=[...pick(bx.flatMap(b=>[b.t,b.m]),ny/2).map(z=>`M${f(-GW)} ${f(z*u)}H${f(GW)}`),...pick(bx.flatMap(b=>[b.l,b.r]),nx/2).map(z=>`M${f(z*u)} ${f(-GH)}V${f(GH)}`)];
+    const hf=z=>Math.round(z/u*2)/2*u,cs=bx.filter(b=>{const q=(b.r-b.l)/(b.m-b.t);return q>.72&&q<1.4}).map(b=>[hf((b.l+b.r)/2),hf((b.t+b.m)/2),hf(Math.max(b.r-b.l,b.m-b.t)/2)]).filter(c=>c[2]>=u&&c[2]<=GH).reduce((o,c)=>(o.length<4&&o.every(k=>Math.hypot(k[0]-c[0],k[1]-c[1])+Math.abs(k[2]-c[2])>u*1.5)&&o.push(c),o),[]);
     $('.gd',geo).innerHTML=ds.map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(.2+i*.055).toFixed(2)}s" d="${d}"/>`).join('')+cs.map((c,i)=>`<circle class="d" pathLength="1" style="--t:1.2s;--dl:${(.55+i*.12).toFixed(2)}s" cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${c[2].toFixed(2)}"/>`).join('');
   };
   const play=()=>{card.classList.remove('play');void card.getBoundingClientRect();card.classList.add('play')};
   build(POSES[0]);let auto=[];
   /* 스크롤로 도착하면: 축 → 안내선 → 윤곽 → 모눈 → 여백. 버튼을 직접 누르면 자동 진행은 멈춤 */
-  seen(card,.5,()=>{shown=true;play();auto=[2,3].filter(i=>chips[i]).map((i,k)=>setTimeout(()=>{if(card.isConnected&&!on(i))flip(i)},RM?0:2900+k*1000))});
+  seen(card,.5,()=>{shown=true;play();auto=[1,2,3].filter(i=>chips[i]).map((i,k)=>setTimeout(()=>{if(card.isConnected&&!on(i))flip(i)},RM?0:2200+k*900))});
   if(POSES.length>1)initSeg($('.seg',card),k=>{build(POSES[k]);if(shown)play()});
   const on=i=>chips[i].getAttribute('aria-pressed')==='true';
   chips.forEach((c,i)=>c.onclick=()=>{auto.forEach(clearTimeout);flip(i)});
