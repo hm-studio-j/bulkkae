@@ -673,7 +673,7 @@ body{font-size:var(--t4)}
 #dish img{object-position:50% 62%}
 @container pg (min-width:1200px){.pick>.card{height:540px}}
 @container pg (max-width:900px){
-  .min .sizes{gap:14px}.min:first-child figure:nth-child(1) .art{width:132px!important}.min:first-child figure:nth-child(2) .art{width:96px!important}
+  .min .sizes{gap:14px}.min:first-child figure:nth-child(1) .art{width:116px!important}.min:first-child figure:nth-child(2) .art{width:92px!important}.min .sizes figure,.min .sizes .art{flex:none}
 }
 @media(max-width:900px){
   .fold h3,.fold .on h3,.fold p,.fold .on p{left:50px}
@@ -740,6 +740,9 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 
 /* 안내선은 검은 면 위에서도 보이게 */
 .cons .gd{stroke:#E8382C;stroke-opacity:.85}.cons .solid .el{stroke-opacity:0}
+
+/* 메뉴를 바꿔도 카드 높이가 그대로 */
+@container pg (max-width:900px){#order .ln{min-height:44px}.bill{min-height:350px!important}}
 
 </style>
 </head>
@@ -863,7 +866,7 @@ function silk(canvas,kind){
   host.addEventListener('pointerleave',()=>s.tp=0);
   new IntersectionObserver(es=>s.vis=es[es.length-1].isIntersecting).observe(canvas);
   s.size=()=>{const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;s.d=d;s.w=w;s.h=h;canvas.width=w*d;canvas.height=h*d;paint(s,s.t0)};
-  new ResizeObserver(s.size).observe(canvas);live.add(s);
+  new ResizeObserver(s.size).observe(canvas);live.add(s);canvas.addEventListener('webglcontextlost',()=>{live.delete(s);if(!canvas.isConnected)return;const d=document.createElement('div');d.className='silk';d.style.cssText='position:absolute;inset:0;z-index:'+getComputedStyle(canvas).zIndex;d.style.background=tex(kind,900,500);d.style.backgroundSize='cover';canvas.replaceWith(d)});
 }
 function paint(s,t){
   if(!s.w)return;const g=s.g,W=s.w,H=s.h,f=DOTS[s.kind],nx=Math.ceil(W/CELL),ny=Math.ceil(H/CELL);
