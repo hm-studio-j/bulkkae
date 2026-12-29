@@ -1061,22 +1061,21 @@ function initCons(card,seen){
     const {vb:[x,y,w,h],p}=ART[n],s=Math.min((n==='brush'?96:114)/h,158/w),subs=[];
     p.forEach(([,d])=>d.split(/(?=M)/).forEach(q=>{if(q.length>30)subs.push(q)}));
     geo.innerHTML='<path/>';const pr=geo.firstChild,ar=new Map(subs.map(q=>{pr.setAttribute('d',q);const b=pr.getBBox();return[q,b.width*b.height]}));subs.sort((a,b)=>ar.get(b)-ar.get(a));
-    /* 모눈 한 칸(u)은 그림 크기에서 구함: 그림의 위·아래·왼쪽·오른쪽 끝이 모두 칸 선에 놓이는 칸 수를 고름 */
+    /* 모눈: 그림의 위·아래·왼쪽·오른쪽 끝이 정확히 칸 선에 놓이도록 가로칸과 세로칸을 따로 나눔 */
     pr.setAttribute('d',subs.join(''));const bb=pr.getBBox(),R=bb.width/bb.height;let ny=16,be=9;for(let k=14;k<=24;k+=2){const e=Math.abs(R*k-2*Math.round(R*k/2));if(e<be-.02){be=e;ny=k}}
-    const nx=2*Math.round(R*ny/2),u=bb.height*s/ny,gx=Math.floor((n==='brush'?93:82)/u),gy=Math.floor(67/u),GW=gx*u,GH=gy*u,f=z=>z.toFixed(3);
+    const nx=2*Math.round(R*ny/2),ux=bb.width*s/nx,uy=bb.height*s/ny,gx=Math.floor((n==='brush'?93:82)/ux),gy=Math.floor(67/uy),GW=gx*ux,GH=gy*uy,f=z=>z.toFixed(3);
     let grid='';const gl=(d,k)=>grid+=`<path class="g" pathLength="1" style="--dl:${(Math.abs(k)*.035).toFixed(2)}s" d="${d}"/>`;
-    for(let k=-gx;k<=gx;k++)gl(`M${f(k*u)} ${f(-GH)}V${f(GH)}`,k);for(let k=-gy;k<=gy;k++)gl(`M${f(-GW)} ${f(k*u)}H${f(GW)}`,k);$('.lyr',svg).innerHTML=grid;
-    const zm=n==='brush'?Math.max(1,Math.round((107-bb.y)*s/u)):2,Z=$('.zone',svg);[['x',-(nx/2+zm)*u],['y',-(ny/2+zm)*u],['width',(nx+2*zm)*u],['height',(ny+2*zm)*u]].forEach(([k,v])=>Z.setAttribute(k,f(v)));
-    const lines=subs.slice(0,130).map((d,i)=>`<path class="el d" pathLength="1" style="--t:${i<6?1.9:1.1}s;--dl:${(.7+Math.min(i,50)*.02).toFixed(2)}s" d="${d}"/>`).join('');
+    for(let k=-gx;k<=gx;k++)gl(`M${f(k*ux)} ${f(-GH)}V${f(GH)}`,k);for(let k=-gy;k<=gy;k++)gl(`M${f(-GW)} ${f(k*uy)}H${f(GW)}`,k);$('.lyr',svg).innerHTML=grid;
+    const zm=n==='brush'?Math.max(1,Math.round((107-bb.y)*s/uy)):2,Z=$('.zone',svg);[['x',-(nx/2+zm)*ux],['y',-(ny/2+zm)*uy],['width',(nx+2*zm)*ux],['height',(ny+2*zm)*uy]].forEach(([k,v])=>Z.setAttribute(k,f(v)));
+    const E=.5/s,edge=q=>{pr.setAttribute('d',q);const b=pr.getBBox();return b.x-bb.x<E||b.y-bb.y<E||bb.x+bb.width-b.x-b.width<E||bb.y+bb.height-b.y-b.height<E},lines=subs.filter((q,i)=>i<130||edge(q)).map((d,i)=>`<path class="el d" pathLength="1" style="--t:${i<6?1.9:1.1}s;--dl:${(.7+Math.min(i,50)*.02).toFixed(2)}s" d="${d}"/>`).join('');
     const LX=n==='brush'?95:88;
     geo.innerHTML=`<path class="ax d" pathLength="1" style="--t:.8s" d="M${-GW} 0H${GW}"/><path class="ax d" pathLength="1" style="--t:.8s;--dl:.05s" d="M0 ${-GH}V${GH}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.12s" d="M${-GH} ${-GH} ${GH} ${GH}"/><path class="ax dg d" pathLength="1" style="--t:.9s;--dl:.18s" d="M${GH} ${-GH} ${-GH} ${GH}"/>
       <g transform="scale(${s}) translate(${-(bb.x+bb.width/2)} ${-(bb.y+bb.height/2)})" style="--sw:${.42/s}"><g class="ln">${lines}</g><g class="fill late" style="--dl:2.1s">${p.map(([r,d])=>`<path fill-rule="${r}" d="${d}"/>`).join('')}</g></g><g class="gd"></g>
       ${(NOTES[n]||[]).map(([a,b,dir,t],i)=>`<g class="late nt" style="--dl:${2.2+i*.12}s"><path class="ax" style="stroke-opacity:.8" d="M${a} ${b}H${dir*(LX-2)}"/><text x="${dir*LX}" y="${b+1}" text-anchor="${dir>0?'start':'end'}">${t}</text></g>`).join('')}`;
-    /* 획의 끝이 칸 선과 만나는 자리에만 안내선을 긋고, 원의 중심과 반지름도 반 칸 단위로 맞춤 */
-    const T=(px,py)=>[(px-bb.x-bb.width/2)*s,(py-bb.y-bb.height/2)*s],bx=$$('.ln path',geo).slice(0,24).map(e=>e.getBBox()).map(b=>{const[l,t]=T(b.x,b.y),[r,m]=T(b.x+b.width,b.y+b.height);return{l,t,r,m,a:(r-l)*(m-t)}}).sort((p,q)=>q.a-p.a);
-    const pick=(v,e)=>v.map(z=>z/u).filter(z=>Math.abs(z-Math.round(z))<.17).map(Math.round).reduce((o,z)=>(o.length<8&&z&&Math.abs(z)<e&&o.every(k=>Math.abs(k-z)>1)&&o.push(z),o),[e,-e]),ds=[...pick(bx.flatMap(b=>[b.t,b.m]),ny/2).map(z=>`M${f(-GW)} ${f(z*u)}H${f(GW)}`),...pick(bx.flatMap(b=>[b.l,b.r]),nx/2).map(z=>`M${f(z*u)} ${f(-GH)}V${f(GH)}`)];
-    const hf=z=>Math.round(z/u*2)/2*u,cs=bx.filter(b=>{const q=(b.r-b.l)/(b.m-b.t);return q>.72&&q<1.4}).map(b=>[hf((b.l+b.r)/2),hf((b.t+b.m)/2),hf(Math.max(b.r-b.l,b.m-b.t)/2)]).filter(c=>c[2]>=u&&c[2]<=GH).reduce((o,c)=>(o.length<4&&o.every(k=>Math.hypot(k[0]-c[0],k[1]-c[1])+Math.abs(k[2]-c[2])>u*1.5)&&o.push(c),o),[]);
-    $('.gd',geo).innerHTML=ds.map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(.2+i*.055).toFixed(2)}s" d="${d}"/>`).join('')+cs.map((c,i)=>`<circle class="d" pathLength="1" style="--t:1.2s;--dl:${(.55+i*.12).toFixed(2)}s" cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${c[2].toFixed(2)}"/>`).join('');
+    /* 안내선: 그림 전체와 큰 획의 실제 끝 좌표를 반올림 없이 그대로 씀. 붓 그림에는 원으로 된 부분이 없어 원은 그리지 않음 */
+    const hw=bb.width*s/2,hh=bb.height*s/2,bx=$$('.ln path',geo).slice(0,24).map(e=>e.getBBox()).map(b=>{const l=(b.x-bb.x)*s-hw,t=(b.y-bb.y)*s-hh;return{l,t,r:l+b.width*s,m:t+b.height*s}}).filter(b=>(b.r-b.l)*(b.m-b.t)>hw*hh*.2);
+    const pick=(v,e)=>v.reduce((o,z)=>(o.length<6&&o.every(k=>Math.abs(k-z)>5)&&o.push(z),o),[-e,e]),ds=[...pick(bx.flatMap(b=>[b.t,b.m]),hh).map(z=>`M${f(-GW)} ${f(z)}H${f(GW)}`),...pick(bx.flatMap(b=>[b.l,b.r]),hw).map(z=>`M${f(z)} ${f(-GH)}V${f(GH)}`)];
+    $('.gd',geo).innerHTML=ds.map((d,i)=>`<path class="d" pathLength="1" style="--t:.9s;--dl:${(.2+i*.055).toFixed(2)}s" d="${d}"/>`).join('');
   };
   const play=()=>{card.classList.remove('play');void card.getBoundingClientRect();card.classList.add('play')};
   build(POSES[0]);let auto=[];
