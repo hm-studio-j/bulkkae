@@ -7,6 +7,7 @@
 <title>불깨 브랜드 가이드</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
 @font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2')}
 @font-face{font-family:Paperlogy;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2) format('woff2')}
@@ -738,6 +739,13 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 .fc.kr b{font-size:min(13cqw,108px)}
 @media(max-width:900px){.fc.kr b{font-size:min(20cqw,84px)}.bad>.art{width:auto!important;height:58px!important;max-width:none}}
 
+/* 서체: 큰 글자(제목)는 페이퍼로지, 작은 글자(본문)는 프리텐다드 */
+:root{--ft:Paperlogy,"Malgun Gothic",system-ui,sans-serif;--fb:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif}
+body,.fc.mt b,.fc.mt span,.sc p.pt,.panel h3{font-family:var(--fb)}
+h1,h2,h3,.sum,.tilt .w,.sp p,.sc p,.fc.kr,.swc>b,.so>b,.fold b,.total strong,#order .ln b,.pouch.gift>span,#dday strong,#dday p{font-family:var(--ft)}
+.fc.mt b{font-size:min(13cqw,108px);font-weight:800;line-height:.98;letter-spacing:-.03em}
+@media(max-width:900px){.fc.mt b{font-size:min(20cqw,84px)}}
+
 /* 안내선은 검은 면 위에서도 보이게 */
 .cons .gd{stroke:#E8382C;stroke-opacity:.85}.cons .solid .el{stroke-opacity:0}
 
@@ -953,7 +961,7 @@ const CH=[
   {n:'Color',q:'컬러 색 기본 보조 그라데이션',k:'smoke',id:'color',s:[['main','Primary'],['sub','Secondary'],['grad','Gradient']]},
   {n:'Typography',q:'타이포그래피 서체 글꼴 크기 자간 행간',k:'dusk',id:'type',s:[['face','Typeface'],['scale','Scale'],['spacing','Spacing']]},
   {n:'Product',q:'제품 떡볶이 메뉴 갓 용기 밀키트 조리 방법 보관 방법',k:'sauce',id:'product',s:[['pick','Menu'],['cup','Gat Bowl'],['set','Meal Kit'],['cook','Cooking'],['origin','Storage']]},
-  {n:'Download',q:'내려받기 다운로드 로고 불꽃 도깨비',k:'ember',id:'download',s:[['d-brush','Logo'],['d-wide','Horizontal'],['d-flame','Symbol'],['d-char','Dokkaebi']]},
+//  {n:'Download',q:'내려받기 다운로드 로고 불꽃 도깨비',k:'ember',id:'download',s:[['d-brush','Logo'],['d-wide','Horizontal'],['d-flame','Symbol'],['d-char','Dokkaebi']]},
 ];
 const COLORS=[['Black','#111111','Matte Black<br>C60 M60 Y40 K100'],['Red','#D81E14','Red<br>C0 M60 Y60 K0'],['White','#FFFFFF'],['Ivory','#F6F3EC'],['Silver','#D5D5D3'],['Wine','#6E1F22']];
 const light=h=>['#FFFFFF','#F6F3EC','#D5D5D3','#fff'].includes(h);
@@ -1000,19 +1008,19 @@ const PAGES=[
   +sec('sub','Secondary',[],`<div class="sws four">${COLORS.slice(2).map(c=>sw(c)).join('')}</div>`)
   +sec('grad','Gradient',[],`<div class="row two">${[['Fire','fire'],['Ember','ember'],['Sunset','dusk'],['Sauce','sauce']].map(([n,k])=>`<div class="card gr" data-host>${cv(k)}<span class="cap">${n}</span></div>`).join('')}</div>`),
 ()=>hero(4)
-  +sec('face','Typeface',['한글은 페이퍼로지, 영문 이름은 몬세라트로 씁니다.'],`<div class="row two"><div class="card fc kr"><b>갓 쓴<br>도깨비</b><span>Paperlogy</span></div><div class="card fc mt"><b>BULK<br>KAE</b><span>Montserrat</span></div></div>`)
-  +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'갓 쓴 도깨비','Title 92'],[44,700,'매운맛을 깨우는 도깨비','Heading 44'],[21,700,'굵은 떡을 가르면 치즈가 늘어납니다','Subhead 21'],[14,400,'조리하기 전에 떡을 자연 해동해 주세요.','Body 14'],[12,400,'이미지는 디자인 시안입니다.','Caption 12']].map(([s,w,t,n])=>`<div><p style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.03:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
+  +sec('face','Typeface',['제목은 페이퍼로지, 본문은 프리텐다드로 씁니다.'],`<div class="row two"><div class="card fc kr"><b>갓 쓴<br>도깨비</b><span>Paperlogy</span></div><div class="card fc mt"><b>갓 쓴<br>도깨비</b><span>Pretendard</span></div></div>`)
+  +sec('scale','Scale',[],`<div class="card sc">${[[92,700,'갓 쓴 도깨비','Title 92'],[44,700,'매운맛을 깨우는 도깨비','Heading 44'],[21,700,'굵은 떡을 가르면 치즈가 늘어납니다','Subhead 21'],[14,400,'조리하기 전에 떡을 자연 해동해 주세요.','Body 14'],[12,400,'이미지는 디자인 시안입니다.','Caption 12']].map(([s,w,t,n])=>`<div><p class="${w<700?'pt':''}" style="font-size:min(${s}px,${s>40?s/9:99}cqw);font-weight:${w};letter-spacing:${s>40?-.03:s>20?-.02:0}em">${t}</p><span>${n}</span></div>`).join('')}</div>`)
   +sec('spacing','Spacing',['글자가 클수록 자간과 행간을 좁힙니다.'],`<div class="row play"><div class="card sp"><p>갓 쓴 도깨비의 떡볶이를<br>잠실 롯데월드몰에서<br>만나 보세요</p></div><div class="card panel"><h3>Letter Spacing</h3><div class="size"><input type="range" class="ls" min="-10" max="10" value="-2" step=".5" aria-label="자간"><output></output></div><h3>Line Height</h3><div class="size"><input type="range" class="lh" min="90" max="200" value="112" aria-label="행간"><output></output></div><button class="btn line rs">Reset</button></div></div>`),
 ()=>hero(5)
   +pickSec('Menu')+cupSec('Gat Bowl')
   +sec('set','Meal Kit',['2개 이상 구매 시 무료로 배송해 드립니다.'],`<div class="row kit"><div class="card" id="shelf"></div><div class="card bill">${seg(['1개','2개','3+1개'])}<dl><div><dt>맛</dt><dd class="taste"></dd></div><div><dt>구성</dt><dd>대왕치즈떡 1개, 분말 소스<br>+ 라면사리 (구매 건당 1개)</dd></div><div><dt>배송비</dt><dd class="ship"></dd></div></dl><div class="total"><s></s><strong aria-live="polite"></strong></div><a class="btn" href="${BUY}" target="_blank" rel="noopener noreferrer">Buy Meal Kit</a></div></div><p class="fine">파우치 이미지는 디자인 시안입니다. 맛은 구매 페이지에서 한 번 더 선택해 주세요.</p>`)
   +sec('cook','Cooking',['제품 포장에 적힌 조리법도 함께 확인해 주세요.'],`<div class="fold" id="steps">${STEPS.map(([t,d],i)=>`<button class="${i?'':'on'}" aria-expanded="${!i}"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></button>`).join('')}</div>`)
   +sec('origin','Storage',[],`<div class="row two" style="margin-bottom:12px"><div class="card txt"><h3>영하 18℃ 이하로 보관해 주세요</h3><p>밀키트를 받으신 뒤 바로 냉동실에 넣어 주세요.</p></div><div class="card txt"><h3>해동은 한 번만 해 주세요</h3><p>한 번 해동한 제품은 다시 얼리지 말고 드셔 주세요.</p></div></div>${ALLERGY}`),
-()=>hero(6)
-  +dl('d-brush','Logo',[['brush','#FFFFFF','#111111'],['brush','#111111','#D81E14'],['brush','#D81E14','#FFFFFF']])
-  +dl('d-wide','Horizontal',[['wide','#FFFFFF','#111111'],['wide','#111111','#F6F3EC'],['wide','#D81E14','#FFFFFF']])
-  +dl('d-flame','Symbol',[['flame','#FFFFFF','#D81E14'],['flame','#111111','#F6F3EC'],['flame','#D81E14','#FFFFFF']])
-  +dl('d-char','Dokkaebi',[['sit','#FFFFFF','#111111'],['run','#D81E14','#111111'],['cheese','#F6F3EC','#D81E14']]),
+//()=>hero(6)
+//  +dl('d-brush','Logo',[['brush','#FFFFFF','#111111'],['brush','#111111','#D81E14'],['brush','#D81E14','#FFFFFF']])
+//  +dl('d-wide','Horizontal',[['wide','#FFFFFF','#111111'],['wide','#111111','#F6F3EC'],['wide','#D81E14','#FFFFFF']])
+//  +dl('d-flame','Symbol',[['flame','#FFFFFF','#D81E14'],['flame','#111111','#F6F3EC'],['flame','#D81E14','#FFFFFF']])
+//  +dl('d-char','Dokkaebi',[['sit','#FFFFFF','#111111'],['run','#D81E14','#111111'],['cheese','#F6F3EC','#D81E14']]),
 ];
 
 const nextHTML=i=>i<CH.length-1?`<button class="next" aria-label="다음 장: ${CH[i+1].n}">${hero(i+1,'h2')}</button>`:'<div style="height:90px"></div>';
