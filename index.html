@@ -158,6 +158,7 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-store th{text-align:left;width:120px;font-weight:700;vertical-align:top}
 .s-store th,.s-store td{padding:20px 0;border-bottom:1px solid var(--line)}
 .s-store tr:first-child th,.s-store tr:first-child td{border-top:2px solid var(--ink)}
+.s-store .mapl{margin-left:12px;font-size:.9em;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 .note{font-size:15px;color:#777;margin-top:18px}
 
 /* 해외 스크린 */
@@ -518,37 +519,49 @@ textarea{resize:none;height:64px}
 .s-news p{font-size:19px;color:#444;margin-top:10px}
 /* 브랜드 홍보관 요약: 홍보 영상, 리뷰 영상, 뉴스, 블로그 */
 .s-media{background:var(--paper)}
-.s-media .top{position:absolute;left:160px;top:132px;width:1600px;display:flex;align-items:flex-end;justify-content:space-between}
+.s-media .top{position:absolute;left:160px;top:140px;width:1600px;display:flex;align-items:flex-end;justify-content:space-between}
 .s-media .ln{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:600;color:#6B665C;white-space:nowrap}
 .s-media .ln:hover{color:var(--ink)}
 .s-media .ln svg{width:18px}
-.s-media .bx{position:absolute;width:784px}
-.s-media .fv{left:160px;top:240px}
-.s-media .rl{left:976px;top:240px}
-.s-media .nw{left:160px;top:780px}
-.s-media .bl{left:976px;top:780px}
-.s-media .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:36px;margin-top:16px}
-.s-media .nw .hd,.s-media .bl .hd{margin:0 0 14px}
+.s-media .bx{position:absolute}
+.s-media .fv{left:160px;top:256px;width:1197px}
+.s-media .nw{left:1381px;top:256px;width:379px}
+.s-media .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:36px;margin-bottom:12px}
 .s-media h3{font-size:24px}
-.s-media .film{position:relative;display:block;width:100%;height:441px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#E9E4D9;color:var(--ink);cursor:pointer}
+.s-media .film{position:relative;display:block;width:100%;height:673px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#E72D0F;color:var(--ink);cursor:pointer}
 .s-media .film img,.s-media video.film{width:100%;object-fit:cover}
-.s-media .film img{height:100%}
-.s-media .film i{position:absolute;left:24px;bottom:24px;width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
-.s-media .film i svg{width:28px;margin-left:4px}
-.s-media .film:hover i{background:var(--red);color:#fff}
+.s-media .film img{position:relative;top:-5%;height:100%}
+.s-media .film i{position:absolute;left:8%;bottom:7%;width:84px;height:84px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.s-media .film i svg{width:30px;margin-left:5px}
+.s-media .film:hover i{background:var(--ink);color:var(--paper)}
 .s-media .film:focus-visible,.s-media a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.s-media .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.s-media .reel{position:relative;height:441px;border-radius:14px;overflow:hidden;background:#E9E4D9;color:#8E897F;display:flex;align-items:center;justify-content:center}
-.s-media .reel svg{width:40px}
-.s-media .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.s-media .reel span{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;font-size:17px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-.s-media ul{list-style:none;border-top:2px solid var(--ink)}
-.s-media li{border-bottom:1px solid var(--line)}
-.s-media li a,.s-media .bl p{display:flex;align-items:center;gap:20px;height:58px;font-size:18px}
-.s-media li a:hover b{text-decoration:underline;text-underline-offset:4px}
-.s-media li b{font-weight:600}
-.s-media li span{flex:none;width:84px;font-size:16px;font-weight:700;color:var(--red)}
-.s-media .bl p{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);color:#6B665C}
+.s-media ul{list-style:none;display:grid;grid-template-rows:repeat(3,1fr);gap:20px;height:673px}
+.s-media li a{position:relative;display:grid;grid-template-columns:1fr 44%;align-items:center;height:100%;border-radius:18px;overflow:hidden;background:#fff}
+.s-media li img{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.s-media li a:hover img{transform:scale(1.04)}
+.s-media li .kit{object-fit:contain;padding:10px}
+.s-media li div{position:relative;padding:0 4px 0 22px}
+.s-media li span{display:block;font-size:15px;font-weight:700;color:var(--red)}
+.s-media li b{display:block;margin-top:4px;font-size:18px;font-weight:700;line-height:1.4}
+.s-media li.big a{display:flex;align-items:flex-end;background:#111;color:#fff}
+.s-media li.big img{left:0;width:100%}
+.s-media li.big div{width:100%;padding:64px 22px 18px;background:linear-gradient(transparent,rgba(12,12,12,.9) 48%,#0c0c0c)}
+.s-media li.big img{height:78%;object-position:50% 20%}
+.s-media li b{text-wrap:balance}
+.s-media li.big span{color:#fff}
+/* 리뷰 영상과 블로그 */
+.s-media.rv .top{top:196px}
+.s-media .reels{position:absolute;left:160px;top:320px;width:1600px;display:grid;grid-template-columns:repeat(4,315px) 1fr;gap:24px}
+.s-media .reel{position:relative;display:block;height:560px;border-radius:18px;overflow:hidden;background:var(--ink)}
+.s-media .reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.s-media a.reel:hover img{transform:scale(1.03)}
+.s-media .reel span{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 22px;color:#fff;font-size:18px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.s-media .home{display:flex;flex-direction:column;height:560px;border-radius:18px;overflow:hidden;background:#E0281C;color:#fff;padding:28px 24px 26px}
+.s-media .home h3{font-size:24px}
+.s-media .home img{width:196px;margin:auto 0}
+.s-media .home b{font-size:18px;font-weight:700;line-height:1.45}
+.s-media .home svg{width:28px;margin:14px 0 0 -6px;transition:transform .25s}
+.s-media .home:hover svg{transform:translateX(6px)}
 @media (max-width:1100px),(max-height:620px){
   .s-news .nm{grid-template-columns:1fr;gap:18px}
   .s-news .tx{padding:0;order:-1}
@@ -558,19 +571,30 @@ textarea{resize:none;height:64px}
   .s-media .top{align-items:center;gap:12px}
   .s-media .ln{font-size:15px;min-height:44px}
   .s-media .ln svg{width:16px}
-  .s-media .bx{margin-top:28px}
+  .s-media .bx{margin-top:32px}
   .s-media .fv{margin-top:12px}
-  .s-media .hd,.s-media .nw .hd,.s-media .bl .hd{height:auto;min-height:44px;margin:4px 0}
+  .s-media .hd{height:auto;min-height:44px;margin:0 0 4px}
+  .s-media .fv .hd{display:none}
   .s-media h3{font-size:20px}
   .s-media .film{height:auto;aspect-ratio:16/9}
-  .s-media .film i{left:14px;bottom:14px;width:52px;height:52px}
-  .s-media .film i svg{width:20px;margin-left:3px}
-  .s-media .reels{gap:8px}
-  .s-media .reel{height:auto;aspect-ratio:9/16}
-  .s-media .reel svg{width:28px}
-  .s-media .reel span{padding:28px 8px 8px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
-  .s-media li a,.s-media .bl p{height:auto;min-height:56px;padding:10px 0;gap:12px;font-size:16px;line-height:1.45}
-  .s-media li span{width:60px;font-size:14px}
+  .s-media .film img{top:-8%}
+  .s-media .film i{width:44px;height:44px;bottom:5%}
+  .s-media .film i svg{width:17px;margin-left:3px}
+  /* 모바일은 작은 사진 목록과 리뷰 2칸 그대로 */
+  .s-media ul{height:auto;grid-template-rows:none;gap:12px}
+  .s-media li a,.s-media li.big a{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;height:auto;border-radius:0;overflow:visible;background:none;color:var(--ink)}
+  .s-media li img,.s-media li.big img,.s-media .home img{position:static;width:112px;height:88px;object-fit:cover;border-radius:10px;margin:0}
+  .s-media li .kit{object-fit:contain;padding:8px;background:#fff}
+  .s-media li div,.s-media li.big div{padding:0;background:none}
+  .s-media li span,.s-media li.big span{font-size:14px;color:var(--red)}
+  .s-media li b,.s-media .home b{margin-top:2px;font-size:16px;font-weight:600;line-height:1.4}
+  .s-media .reels{width:auto;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .s-media .reel{height:auto;aspect-ratio:9/16;border-radius:14px}
+  .s-media .reel:nth-child(n+3){display:none}
+  .s-media .reel span{padding:60px 14px 12px;font-size:15px}
+  .s-media .home{grid-column:1/-1;display:grid;grid-template-columns:112px 1fr;gap:12px 14px;align-items:center;height:auto;margin-top:20px;padding:0;border-radius:0;overflow:visible;background:none;color:var(--ink)}
+  .s-media .home h3{grid-column:1/-1;font-size:20px}
+  .s-media .home svg{display:none}
 }
 .s-hero .scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
 .s-hero .scene>*{position:absolute}
@@ -748,7 +772,7 @@ textarea{resize:none;height:64px}
       <h2 class="h2">잠실 롯데월드몰<br>팝업 공간</h2>
       <p class="lead">현장에서 바로 조리한 떡볶이를 갓 용기에 담아 드립니다.</p>
       <table>
-        <tr><th>장소</th><td>잠실 롯데월드몰</td></tr>
+        <tr><th>장소</th><td>잠실 롯데월드몰 <a class="mapl" href="popup.html#map">지도 보기</a></td></tr>
         <tr><th>기간</th><td><span class="nowrap">2027년 2월 1일 ~ 2월 28일</span> <span class="nowrap">(한 달간)</span></td></tr>
         <tr><th>운영 시간</th><td>10:30 ~ 22:00</td></tr>
         <tr><th>체험</th><td>시식과 떡·소스 투표, 도깨비 포토존</td></tr>
@@ -799,32 +823,33 @@ textarea{resize:none;height:64px}
   <div class="stage">
     <div class="top"><h2 class="h2">브랜드 홍보관</h2><a class="ln" href="media.html">전체 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="bx fv">
-      <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/screen-ad.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
       <div class="hd"><h3>홍보 영상</h3></div>
+      <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
     </div>
-    <!-- 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 인플루언서의 인스타로 바로 이동:
-         <a class="reel" href="인스타 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
-    <div class="bx rl">
-      <div class="reels">
-        <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-        <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-        <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-      </div>
-      <div class="hd"><h3>리뷰 영상</h3><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-    </div>
-    <!-- 뉴스와 기사: li 한 줄을 복사해 링크, 구분, 제목을 바꿈. 최신 3개만 두고 나머지는 media.html에 둠 -->
+    <!-- 뉴스와 기사: li 한 줄을 복사해 링크, 사진, 구분, 제목을 바꿈. 최신 3개만 두고 나머지는 media.html에 둠 -->
     <div class="bx nw">
       <div class="hd"><h3>뉴스</h3></div>
       <ul>
-        <li><a href="popup.html"><span>팝업</span><b>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 열립니다</b></a></li>
-        <li><a href="mealkit.html"><span>밀키트</span><b>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</b></a></li>
-        <li><a href="promo.html#artcar"><span>홍보</span><b>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</b></a></li>
+        <li class="big"><a href="popup.html"><img src="assets/brand-cup.webp" alt="" loading="lazy"><div><span>팝업</span><b>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 열립니다</b></div></a></li>
+        <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" alt="" loading="lazy"><div><span>밀키트</span><b>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</b></div></a></li>
+        <li><a href="promo.html#artcar"><img src="assets/promo/artcar-front-1217.jpg" alt="" loading="lazy"><div><span>홍보</span><b>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</b></div></a></li>
       </ul>
     </div>
-    <!-- 블로그 글이 올라오면 아래 p를 뉴스와 같은 ul로 바꿈: <ul><li><a href="글 주소" target="_blank" rel="noopener noreferrer"><b>글 제목</b></a></li></ul> -->
-    <div class="bx bl">
-      <div class="hd"><h3>블로그</h3><a class="ln" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">불깨 네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      <p>블로그 글을 준비하고 있습니다</p>
+  </div>
+</section>
+
+<section class="sec s-media rv" id="review" data-label="리뷰 영상" data-cat="promo">
+  <div class="stage">
+    <div class="top"><h2 class="h2">리뷰 영상</h2><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <!-- 지금은 메뉴 사진으로 채운 자리. 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 게시물로 바로 이동:
+         <a class="reel" href="게시물 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
+    <div class="reels">
+      <div class="reel"><img src="assets/menu-daewang.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/menu-cheeseball.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/menu-garae.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/og-image.jpg" alt="" loading="lazy" style="object-position:31% 50%"><span>영상 준비 중</span></div>
+      <!-- 블로그 글이 올라오면 링크를 글 주소로, b를 글 제목으로 바꿈 -->
+      <a class="home" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer"><h3>블로그</h3><img src="assets/sns-blog.png" alt="" loading="lazy"><b>블로그 글을 준비하고 있습니다</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>

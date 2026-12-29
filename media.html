@@ -55,44 +55,59 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .lang a:hover,.lang a[aria-current]{color:var(--ink)}
 .lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
-h1{font-size:40px;font-weight:800}
-.group{margin-top:64px}
-h1+.group{margin-top:28px}
-.group>header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-bottom:14px}
-.group h2{font-size:26px;font-weight:800}
-.ln{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:600;color:var(--sub);white-space:nowrap}
+h1{font-size:64px;font-weight:800;line-height:1.1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.group{margin-top:96px}
+.group>header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.group h2{font-size:36px;font-weight:800}
+.ln{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:16px;font-weight:600;color:var(--sub);white-space:nowrap}
 .ln:hover{color:var(--ink)}
 .ln svg{width:16px}
-.wait{margin-top:14px;font-size:16px;color:var(--sub)}
 
-/* 누르면 그 자리에서 재생 */
-.film{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--rd);overflow:hidden;background:var(--soft)}
-.film img,video.film{width:100%;height:100%;object-fit:cover}
-video.film{height:auto}
-.film i{position:absolute;left:28px;bottom:28px;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
-.film i svg{width:30px;margin-left:5px}
-.film:hover i{background:var(--red);color:#fff}
+/* 홍보 영상: 누르면 그 자리에서 재생. 바탕색은 첫 화면 이미지와 같은 빨강 */
+#film{margin-top:36px}
+.film{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--rd);overflow:hidden;background:#E72D0F}
+.film img{width:100%;height:100%;object-fit:cover;position:relative;top:-5%}
+video.film{height:auto;object-fit:cover}
+.film i{position:absolute;left:8%;bottom:7%;width:88px;height:88px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.film i svg{width:32px;margin-left:5px}
+.film:hover i{background:var(--ink);color:var(--paper)}
 
+/* 뉴스: 첫 소식은 크게, 나머지는 오른쪽에 */
+.news{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:1fr 1fr;gap:20px;list-style:none}
+.news li:first-child{grid-row:1/3}
+.news a{position:relative;display:block;height:100%;border-radius:var(--rd);overflow:hidden;background:#fff}
+.news img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.news a:hover img{transform:scale(1.03)}
+.news li:first-child a{aspect-ratio:6/5;height:auto}
+.news li:first-child .tx{position:absolute;left:0;right:0;bottom:0;padding:120px 36px 32px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.news li:first-child h3{font-size:28px}
+.news li:first-child span{color:#fff}
+.news li+li a{display:grid;grid-template-columns:1fr 46%;align-items:center}
+.news li+li img{order:1;position:absolute;right:0;top:0;width:46%}
+.news li+li .tx{padding:24px 8px 24px 28px}
+.news .kit{object-fit:contain;padding:16px}
+.news span{display:block;font-size:15px;font-weight:700;color:var(--red)}
+.news h3{margin-top:6px;font-size:20px;font-weight:700;line-height:1.4}
+
+/* 리뷰 영상 */
 .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.reel{position:relative;aspect-ratio:9/16;border-radius:var(--rd);overflow:hidden;background:var(--soft);color:#8E897F;display:flex;align-items:center;justify-content:center}
-.reel svg{width:36px}
-.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel span{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:#fff;font-size:15px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.reel{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--rd);overflow:hidden;background:var(--ink)}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.reel:hover img{transform:scale(1.03)}
+.reel span{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 18px;color:#fff;font-size:16px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
-.news a{display:block}
-.news img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rd);background:#fff}
-.news .kit{object-fit:contain;padding:20px}
-.news span{display:block;margin-top:14px;font-size:14px;font-weight:700;color:var(--red)}
-.news h3{margin-top:4px;font-size:18px;font-weight:700;line-height:1.45}
-.news a:hover h3{text-decoration:underline;text-underline-offset:4px}
-
+/* 블로그 */
 .blog{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-.blog a{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.blog img{width:112px;height:112px;object-fit:cover;border-radius:10px}
-.blog h3{font-size:18px;font-weight:700}
-.blog time{display:block;margin-top:6px;font-size:14px;color:var(--sub)}
-.blog+.wait,#blog .wait{margin:0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blog a{display:grid;grid-template-columns:128px 1fr;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.blog img{width:128px;height:128px;object-fit:cover;border-radius:10px}
+.blog h3{font-size:20px;font-weight:700}
+.blog time{display:block;margin-top:6px;font-size:15px;color:var(--sub)}
+.home{display:flex;align-items:center;min-height:200px;border-radius:var(--rd);overflow:hidden;background:#E0281C;color:#fff}
+.home img{width:200px;height:200px;margin-left:24px}
+.home p{flex:1;padding:24px;font-size:24px;font-weight:700;line-height:1.4}
+.home svg{width:32px;margin-right:48px;transition:transform .25s}
+.home:hover svg{transform:translateX(6px)}
 
 footer{border-top:1px solid var(--line);padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;font-size:13px;color:#6F6A60}
 footer .corp{display:flex;flex-wrap:wrap;gap:2px 14px}
@@ -107,32 +122,46 @@ footer span{white-space:nowrap}
   .gnb .back svg{display:none}
   .gnb .right{gap:12px}
   .gnb .ask{padding:0 14px}
-  h1{font-size:28px}
-  h1+.group{margin-top:12px}
-  .group{margin-top:36px}
-  .group>header{margin-bottom:6px}
-  .group h2{font-size:21px}
-  .film i{left:14px;bottom:14px;width:52px;height:52px}
+  h1{font-size:34px}
+  #film{margin-top:16px}
+  .group{margin-top:52px}
+  .group>header{align-items:center;margin-bottom:10px}
+  .group h2{font-size:24px}
+  .ln{font-size:15px}
+  .film i{width:52px;height:52px;bottom:6%}
   .film i svg{width:20px;margin-left:3px}
   .reels,.news{gap:12px}
-  .news h3,.blog h3{font-size:16px}
+  .news li:first-child .tx{padding:110px 20px 18px;background:linear-gradient(transparent,rgba(17,17,17,.82) 55%,#111 80%)}
+  .news li:first-child h3{font-size:22px}
+  .news li+li .tx{padding:16px 4px 16px 18px}
+  .news h3,.blog h3{font-size:17px}
+  .home{min-height:160px}
+  .home img{width:160px;height:160px;margin-left:8px}
+  .home p{font-size:19px;padding:16px}
+  .home svg{margin-right:24px}
   p,li{text-wrap:balance}
   footer{flex-direction:column;align-items:flex-start;padding-top:20px;padding-bottom:28px}
 }
-/* 휴대폰: 리뷰는 옆으로 넘겨 보고, 뉴스는 사진과 제목을 나란히 */
+/* 휴대폰: 리뷰는 옆으로 넘겨 봄 */
 @media (max-width:640px){
+  .film i{width:44px;height:44px;bottom:5%}
+  .film i svg{width:17px}
+  .film img{top:-8%}
   .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}
   .reels::-webkit-scrollbar{display:none}
-  .reel{flex:0 0 42%;scroll-snap-align:start}
-  .news{grid-template-columns:1fr;gap:0}
-  .news a{display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto auto;gap:0 14px;padding:12px 0;border-top:1px solid var(--line)}
-  .news img{grid-row:1/3;aspect-ratio:4/3;border-radius:10px}
-  .news .kit{padding:6px}
-  .news span{margin:0;align-self:end;font-size:13px}
-  .news h3{margin-top:2px;align-self:start}
+  .reel{flex:0 0 56%;scroll-snap-align:start}
+  .news{grid-template-columns:1fr;grid-template-rows:none}
+  .news li:first-child{grid-row:auto}
+  .news li:first-child img{object-position:50% 0;height:88%}
+  .news li:first-child a{background:#111}
+  .news li+li a{min-height:132px}
   .blog{grid-template-columns:1fr}
-  .blog a{grid-template-columns:84px 1fr;gap:14px;padding:12px 0}
-  .blog img{width:84px;height:84px}
+  .blog a{grid-template-columns:88px 1fr;gap:14px;padding:12px 0}
+  .blog img{width:88px;height:88px}
+  .home{min-height:120px}
+  .home img{width:120px;height:120px;margin:0}
+  .home p{font-size:17px;padding:12px 8px 12px 4px}
+  .home svg{width:24px;margin-right:16px}
   .gnb .right .back{display:none}
   .gnb .right{gap:8px}
   .lang{order:-1;font-size:13px}
@@ -161,39 +190,38 @@ footer span{white-space:nowrap}
 <main>
 <h1>브랜드 홍보관</h1>
 
-<section class="group" id="film">
-  <header><h2>홍보 영상</h2></header>
-  <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/screen-ad.webp" alt=""><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
-</section>
-
-<section class="group" id="review">
-  <header><h2>리뷰 영상</h2><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
-  <!-- 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 인플루언서의 인스타로 바로 이동:
-       <a class="reel" href="인스타 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
-  <div class="reels">
-    <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-    <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-    <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-    <div class="reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
-  </div>
-  <p class="wait">리뷰 영상을 준비하고 있습니다</p>
+<section id="film">
+  <h2 class="sr">홍보 영상</h2>
+  <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt=""><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
 </section>
 
 <section class="group" id="press">
   <header><h2>뉴스</h2><a class="ln" href="promo.html">아트카와 옥외광고 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
-  <!-- 기사가 나오면 li 한 줄을 복사해 링크(기사 주소), 사진, 구분, 제목을 바꿈. 외부 기사는 a에 target="_blank" rel="noopener noreferrer"를 붙임 -->
+  <!-- 첫 줄이 크게 나옴. 기사가 나오면 li 한 줄을 복사해 링크(기사 주소), 사진, 구분, 제목을 바꿈. 외부 기사는 a에 target="_blank" rel="noopener noreferrer"를 붙임 -->
   <ul class="news">
-    <li><a href="popup.html"><img src="assets/brand-cup.webp" width="768" height="504" alt="" loading="lazy"><span>팝업</span><h3>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 열립니다</h3></a></li>
-    <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" width="800" height="522" alt="" loading="lazy"><span>밀키트</span><h3>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</h3></a></li>
-    <li><a href="promo.html#artcar"><img src="assets/promo/artcar-front-1217.jpg" width="800" height="600" alt="" loading="lazy"><span>홍보</span><h3>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</h3></a></li>
+    <li><a href="popup.html"><img src="assets/brand-cup.webp" width="768" height="504" alt=""><div class="tx"><span>팝업</span><h3>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 열립니다</h3></div></a></li>
+    <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" width="800" height="522" alt="" loading="lazy"><div class="tx"><span>밀키트</span><h3>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</h3></div></a></li>
+    <li><a href="promo.html#artcar"><img src="assets/promo/artcar-front-1217.jpg" width="800" height="600" alt="" loading="lazy"><div class="tx"><span>홍보</span><h3>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</h3></div></a></li>
   </ul>
+</section>
+
+<section class="group" id="review">
+  <header><h2>리뷰 영상</h2><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
+  <!-- 지금은 메뉴 사진으로 채운 자리. 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 게시물로 바로 이동:
+       <a class="reel" href="게시물 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
+  <div class="reels">
+    <div class="reel"><img src="assets/menu-daewang.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/menu-cheeseball.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/menu-garae.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/og-image.jpg" alt="" style="object-position:31% 50%" loading="lazy"><span>영상 준비 중</span></div>
+  </div>
 </section>
 
 <section class="group" id="blog">
   <header><h2>블로그</h2><a class="ln" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">불깨 네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
-  <!-- 블로그 글이 올라오면 아래 p를 지우고 이 목록을 넣음. 누르면 그 글로 바로 이동:
+  <!-- 블로그 글이 올라오면 아래 a.home을 지우고 이 목록을 넣음. 누르면 그 글로 바로 이동:
        <ul class="blog"><li><a href="글 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><div><h3>글 제목</h3><time>2027.01.05</time></div></a></li></ul> -->
-  <p class="wait">블로그 글을 준비하고 있습니다</p>
+  <a class="home" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer"><img src="assets/sns-blog.png" alt="" loading="lazy"><p>블로그 글을 준비하고 있습니다</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </section>
 </main>
 
