@@ -914,7 +914,7 @@ function tex(kind,w=360,h=240,dots=true){
 
 /* ═════ 내용 ═════ */
 const BUY='https://klogan.cafe24.com/index.html#bkPrd';
-const MENU=[['치즈볼','9,900원','치즈볼, 치즈가 든 동그란 떡입니다.','menu-cheeseball','Cheese Balls'],['대왕치즈','11,900원','대왕치즈, 굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang','King Cheese'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담습니다.','menu-garae','Garaetteok']];
+const MENU=[['치즈볼','9,900원','치즈볼, 치즈가 든 동그란 떡입니다.','menu-cheeseball','Cheese Balls'],['대왕치즈','11,900원','대왕치즈, 굵은 떡을 가르면 치즈가 늘어납니다.','menu-daewang','King Cheese'],['가래떡','8,900원','길고 굵은 가래떡을 통째로 담아 드립니다.','menu-garae','Garaetteok']];
 const STEPS=[['떡 해동하기','조리하기 전에 떡을 자연 해동해 주세요.'],['물 끓이기','냄비에 물 350~400ml를 넣고 끓여 주세요.'],['소스 풀기','함께 든 분말 소스를 넣고 잘 풀어 주세요.'],['떡 넣기','떡을 넣고 안쪽 치즈까지 익도록 8~10분 정도 돌려 가며 익혀 주세요.'],['졸이기','소스가 잘 졸아들 때까지 끓이면 완성입니다.']];
 const sec=(id,t,ps,body='')=>`<section class="sec" id="${id}"><div class="sec-h"><h2>${t}</h2><div>${ps.map(p=>`<p>${p}</p>`).join('')}</div></div>${body}</section>`;
 const seg=(names,cls='',on=0)=>`<div class="seg ${cls}" role="group"><span class="pill"></span>${names.map((n,i)=>`<button aria-pressed="${i===on}">${n}</button>`).join('')}</div>`;
