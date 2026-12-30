@@ -217,7 +217,9 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 #outdoor header p{color:#CFCAC0}
 #outdoor .note{color:#A9A49A}
 #outdoor .slot img{width:100%;height:100%;object-fit:cover;padding:0}
-#package{background:#fff}
+#package,#booth{background:#fff}
+#booth .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#booth .slot{aspect-ratio:2000/1060}
 #goods{background:var(--red);color:#fff}
 #goods header p,#goods .note{color:#fff}
 @media (min-width:901px){
@@ -260,7 +262,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 <div class="top">
 <section class="head">
   <h1>홍보 영상</h1>
-  <p>대형 스크린에 띄울 불깨 광고 영상입니다. <br>아래에서 아트카와 옥외광고, 패키지, 스티커 시안도 보실 수 있습니다.</p>
+  <p>대형 스크린에 띄울 불깨 광고 영상입니다. <br>아래에서 팝업 부스와 아트카, 옥외광고, 패키지, 스티커 시안도 보실 수 있습니다.</p>
 </section>
 
 <figure class="film">
@@ -269,6 +271,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 </div>
 
 <nav class="tabs" aria-label="홍보 항목">
+  <a href="#booth">팝업 부스</a>
   <a href="#artcar">브랜드 아트카</a>
   <a href="#outdoor">국내 옥외광고</a>
   <a href="#package">패키지</a>
@@ -280,6 +283,20 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 
 
 
+
+<section class="group" id="booth">
+  <header>
+    <h2>팝업 부스</h2>
+    <p>2027년 2월 1일부터 28일까지 잠실 롯데월드몰에서 만나실 수 있습니다.</p>
+  </header>
+  <div class="grid">
+    <figure class="slot photo"><img src="assets/popup-booth-1.webp" width="2000" height="1052" alt="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안" loading="lazy"></figure>
+    <figure class="slot photo"><img src="assets/popup-booth-2.webp" width="2000" height="1060" alt="떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안" loading="lazy"></figure>
+    <figure class="slot photo"><img src="assets/popup-booth-3.webp" width="2000" height="1070" alt="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안" loading="lazy"></figure>
+    <figure class="slot photo"><img src="assets/popup-booth-4.webp" width="2000" height="1085" alt="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안" loading="lazy"></figure>
+  </div>
+  <p class="note">팝업 공간 이미지는 디자인 시안입니다.</p>
+</section>
 
 <section class="group" id="artcar">
   <header>

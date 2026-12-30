@@ -79,8 +79,9 @@ video.film{height:auto;object-fit:cover}
 .news a{position:relative;display:block;height:100%;border-radius:var(--rd);overflow:hidden;background:#fff}
 .news img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .news a:hover img{transform:scale(1.03)}
-.news li:first-child a{aspect-ratio:6/5;height:auto}
-.news li:first-child .tx{position:absolute;left:0;right:0;bottom:0;padding:120px 36px 32px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.news li:first-child a{aspect-ratio:6/5;height:auto;background:#111}
+.news li:first-child img{height:auto}
+.news li:first-child .tx{position:absolute;left:0;right:0;bottom:0;padding:0 36px 32px;color:#fff}
 .news li:first-child h3{font-size:28px}
 .news li:first-child span{color:#fff}
 .news li+li a{display:grid;grid-template-columns:1fr 46%;align-items:center}
@@ -131,7 +132,7 @@ footer span{white-space:nowrap}
   .film i{width:52px;height:52px;bottom:6%}
   .film i svg{width:20px;margin-left:3px}
   .reels,.news{gap:12px}
-  .news li:first-child .tx{padding:110px 20px 18px;background:linear-gradient(transparent,rgba(17,17,17,.82) 55%,#111 80%)}
+  .news li:first-child .tx{padding:0 20px 18px}
   .news li:first-child h3{font-size:22px}
   .news li+li .tx{padding:16px 4px 16px 18px}
   .news h3,.blog h3{font-size:17px}
@@ -152,8 +153,8 @@ footer span{white-space:nowrap}
   .reel{flex:0 0 56%;scroll-snap-align:start}
   .news{grid-template-columns:1fr;grid-template-rows:none}
   .news li:first-child{grid-row:auto}
-  .news li:first-child img{object-position:50% 0;height:88%}
-  .news li:first-child a{background:#111}
+  .news li:first-child a{aspect-ratio:auto}
+  .news li:first-child .tx{position:static;padding:16px 20px 20px}
   .news li+li a{min-height:132px}
   .blog{grid-template-columns:1fr}
   .blog a{grid-template-columns:88px 1fr;gap:14px;padding:12px 0}
@@ -203,14 +204,14 @@ div.reel span{background:none;text-align:center}
 
 <section id="film">
   <h2 class="sr">홍보 영상</h2>
-  <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt=""><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+  <button class="film" type="button" data-film="assets/screen-ad-1080.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt=""><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
 </section>
 
 <section class="group" id="press">
   <header><h2>뉴스</h2><a class="ln" href="promo.html">아트카와 옥외광고 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
   <!-- 첫 줄이 크게 나옴. 기사가 나오면 li 한 줄을 복사해 링크(기사 주소), 사진, 구분, 제목을 바꿈. 외부 기사는 a에 target="_blank" rel="noopener noreferrer"를 붙임 -->
   <ul class="news">
-    <li><a href="popup.html"><img src="assets/brand-cup.webp" width="768" height="504" alt=""><div class="tx"><span>팝업</span><h3>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 오픈합니다</h3></div></a></li>
+    <li><a href="popup.html"><img src="assets/popup-booth-1.webp" width="2000" height="1052" alt=""><div class="tx"><span>팝업</span><h3>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 오픈합니다</h3></div></a></li>
     <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" width="800" height="522" alt="" loading="lazy"><div class="tx"><span>밀키트</span><h3>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</h3></div></a></li>
     <li><a href="promo.html#artcar"><img src="assets/promo/artcar-front-1217.jpg" width="800" height="600" alt="" loading="lazy"><div class="tx"><span>홍보</span><h3>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</h3></div></a></li>
   </ul>

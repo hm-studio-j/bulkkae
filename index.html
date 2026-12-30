@@ -145,7 +145,7 @@ body.onpic .gnb .logo img{filter:invert(1)}
 /* 팝업 공간 */
 .s-store{background:var(--paper)}
 .s-store .pics{position:absolute;left:160px;top:270px;width:944px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.s-store .pics img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;background:var(--ink)}
+.s-store .pics img{width:100%;height:auto;aspect-ratio:2000/1060;object-fit:cover;border-radius:14px;background:var(--ink)}
 .s-store .pics div{aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#E9E4D9;color:#6B665C;font-size:20px;font-weight:700}
 .s-store .txt{position:absolute;left:1152px;top:262px;width:608px}
 .s-store .h2{margin-bottom:22px}
@@ -452,7 +452,7 @@ textarea{resize:none;height:64px}
   .s-store .h2{margin-bottom:12px}
   .s-store td{text-wrap:wrap}
   .s-store .pics{order:2;margin-top:20px}
-  .s-store .pics img,.s-store .pics div{aspect-ratio:2/1}
+  .s-store .pics img,.s-store .pics div{aspect-ratio:2000/1060}
   .s-screen .cities{margin:14px 0 20px}
   .s-screen .city{padding:14px 0}
   .s-screen .city b{font-size:clamp(38px,12vw,72px)}
@@ -527,8 +527,8 @@ textarea{resize:none;height:64px}
 .s-media li b{display:block;margin-top:4px;font-size:18px;font-weight:700;line-height:1.4}
 .s-media li.big a{display:flex;align-items:flex-end;background:#111;color:#fff}
 .s-media li.big img{left:0;width:100%}
-.s-media li.big div{width:100%;padding:64px 22px 18px;background:linear-gradient(transparent,rgba(12,12,12,.9) 48%,#0c0c0c)}
-.s-media li.big img{height:78%;object-position:50% 20%}
+.s-media li.big div{width:100%;padding:0 22px 16px}
+.s-media li.big img{left:-12%;top:-117px;width:112%;max-width:none;height:auto;aspect-ratio:2000/1060;object-position:100% 100%}
 .s-media li b{text-wrap:balance}
 .s-media li.big span{color:#fff}
 /* 리뷰 영상과 블로그 */
@@ -773,12 +773,12 @@ textarea{resize:none;height:64px}
 
 <section class="sec s-store" id="store" data-label="팝업 공간" data-cat="store">
   <div class="stage">
-    <!-- 팝업 공간 이미지 4칸. 실제 사진이 나오면 파일만 바꾸면 됨. 가로 2, 세로 1 비율 -->
+    <!-- 팝업 공간 이미지 4칸. 실제 사진이 나오면 파일만 바꾸면 됨. 가로 2000, 세로 1060 비율 -->
     <div class="pics">
-      <img src="assets/popup-booth-1.webp" alt="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안" width="1340" height="670" loading="lazy" style="object-position:bottom">
-      <img src="assets/popup-booth-2.webp" alt="떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안" width="1340" height="670" loading="lazy" style="object-position:bottom">
-      <img src="assets/popup-booth-3.webp" alt="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안" width="1340" height="670" loading="lazy" style="object-position:bottom">
-      <img src="assets/popup-booth-4.webp" alt="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안" width="1340" height="670" loading="lazy" style="object-position:bottom">
+      <img src="assets/popup-booth-1.webp" width="2000" height="1052" alt="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안" loading="lazy">
+      <img src="assets/popup-booth-2.webp" width="2000" height="1060" alt="떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안" loading="lazy">
+      <img src="assets/popup-booth-3.webp" width="2000" height="1070" alt="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안" loading="lazy">
+      <img src="assets/popup-booth-4.webp" width="2000" height="1085" alt="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안" loading="lazy">
     </div>
     <div class="txt">
       <h2 class="h2">잠실 롯데월드몰<br>팝업 공간</h2>
@@ -801,7 +801,7 @@ textarea{resize:none;height:64px}
       <h2 class="h2">대왕치즈 냉동 밀키트</h2>
       <p class="lead">집에서 끓여 드시는 2~3인분 냉동 제품입니다.</p>
       <p class="price">11,900원</p>
-      <p class="two">온라인에서 2개 구매 시 19,900원 (같은 맛, 다른 맛 모두 적용)</p>
+      <p class="two">온라인에서 2개 구매 시 19,900원</p>
       <table>
         <tr><th>맛</th><td>보통맛, 강렬한맛</td></tr>
         <tr><th>구성</th><td>대왕치즈떡, 분말 소스 + 라면사리 1개 (구매 건당 증정)</td></tr>
@@ -819,13 +819,13 @@ textarea{resize:none;height:64px}
     <div class="top"><h2 class="h2">브랜드 홍보관</h2><a class="ln" href="media.html">전체 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="bx fv">
       <div class="hd"><h3>홍보 영상</h3></div>
-      <button class="film" type="button" data-film="assets/screen-ad-web.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+      <button class="film" type="button" data-film="assets/screen-ad-1080.mp4" aria-label="불깨 홍보 영상 재생"><img src="assets/film-poster.webp" width="1440" height="810" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
     </div>
     <!-- 뉴스와 기사: li 한 줄을 복사해 링크, 사진, 구분, 제목을 바꿈. 최신 3개만 두고 나머지는 media.html에 둠 -->
     <div class="bx nw">
       <div class="hd"><h3>뉴스</h3></div>
       <ul>
-        <li class="big"><a href="popup.html"><img src="assets/brand-cup.webp" alt="" loading="lazy"><div><span>팝업</span><b>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 오픈합니다</b></div></a></li>
+        <li class="big"><a href="popup.html"><img src="assets/popup-booth-1.webp" alt="" loading="lazy"><div><span>팝업</span><b>2월 1일, 잠실 롯데월드몰에 불깨 팝업이 오픈합니다</b></div></a></li>
         <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" alt="" loading="lazy"><div><span>밀키트</span><b>대왕치즈 냉동 밀키트를 온라인몰에서 만나보세요</b></div></a></li>
         <li><a href="promo.html#artcar"><img src="assets/promo/artcar-front-1217.jpg" alt="" loading="lazy"><div><span>홍보</span><b>도깨비를 입힌 브랜드 아트카 시안을 소개합니다</b></div></a></li>
       </ul>
