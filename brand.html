@@ -151,6 +151,47 @@ main{width:100%}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
+/* 구역마다 배경과 구도를 다르게. 얇은 줄과 똑같은 여백으로 나누지 않음 */
+.b,.b.top{border:0}
+.b p+p{margin-top:2px}
+.b h2{margin-bottom:12px}
+.name{background:var(--red);color:#fff;grid-template-columns:1fr;gap:20px;padding-top:56px;padding-bottom:52px}
+.name .sum{order:-1;color:#fff;border:0;padding:0;display:flex;align-items:baseline;gap:.28em;font-size:clamp(56px,8.6vw,150px);line-height:1.1;letter-spacing:-.04em;text-align:left}
+.name .sum i{color:rgba(255,255,255,.55);font-weight:500}
+.name .sum b{color:var(--ink)}
+:lang(en) .name .sum,:lang(ja) .name .sum,:lang(zh) .name .sum{font-size:clamp(40px,5.6vw,104px)}
+.name h2{font-size:clamp(24px,2vw,32px);margin-bottom:6px}
+.name div p{color:#fff}
+.cup{padding:0;gap:0;grid-template-columns:1.15fr 1fr}
+.cup .pic{border-radius:0;height:100%}
+.cup .pic img{height:100%;object-fit:cover}
+.cup>div:last-child{padding:48px var(--pad) 48px 64px}
+.who{background:#fff;padding-top:64px;padding-bottom:56px;gap:28px}
+.who .chars{gap:48px;align-items:end}
+.who .chars li{background:none;border:0;border-radius:0;padding:0;aspect-ratio:auto;height:300px}
+.who .chars img{object-position:50% 100%}
+.two{padding:0;gap:0;color:#fff;background:linear-gradient(90deg,var(--ink) 50%,var(--red) 50%)}
+.two>div{padding:72px 56px 72px var(--pad)}
+.two p{color:#CFCAC0}
+.two .mark{padding:48px;display:flex;justify-content:center}
+.two .mark img{width:min(60%,300px);filter:brightness(0) invert(1)}
+.pk{padding-top:64px;padding-bottom:64px;gap:20px}
+.packs div{border:0}
+@media (max-width:900px){
+  .name{padding:32px 20px 30px;gap:14px}
+  .name .sum{font-size:clamp(30px,11vw,64px)!important;gap:.18em;justify-content:flex-start!important;padding:0}
+  :lang(en) .name .sum{font-size:clamp(20px,6.9vw,48px)!important}
+  :lang(ja) .name .sum,:lang(zh) .name .sum{font-size:clamp(22px,7.4vw,48px)!important}
+  .name h2{font-size:21px}
+  .cup{grid-template-columns:1fr;padding:0;gap:0}
+  .cup>div:last-child{padding:24px 20px 32px}
+  .who{padding:32px 20px 28px;gap:16px}
+  .who .chars{gap:14px}.who .chars li{height:112px;padding:0}
+  .two{grid-template-columns:1fr;background:var(--ink);padding:0;gap:0}
+  .two>div{padding:30px 20px}
+  .two .mark{background:var(--red);padding:28px 20px}.two .mark img{width:150px}
+  .pk{padding:32px 20px 36px;gap:14px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"브랜드 소개","item":"https://bulkkae.com/brand.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -179,7 +220,7 @@ main{width:100%}
   </div>
 </section>
 
-<section class="b">
+<section class="b name">
   <div>
     <h2>불과 도깨비를 합친 이름</h2>
     <p>불깨는 ‘불’과 ‘도깨비’를 합친 이름입니다. 영문으로는 BULKKAE라고 씁니다.</p>
@@ -187,7 +228,7 @@ main{width:100%}
   <p class="sum"><span>불</span><i>+</i><span>도깨비</span><i>=</i><b>불깨</b></p>
 </section>
 
-<section class="b">
+<section class="b cup">
   <div class="pic"><img src="assets/brand-cup.webp" width="768" height="504" alt="도깨비와 소나무, 불깨 로고를 그린 검정 갓 용기에 담긴 치즈볼과 대왕치즈 떡볶이" loading="lazy"></div>
   <div>
     <h2 id="cup">갓을 닮은 용기</h2>
@@ -196,7 +237,7 @@ main{width:100%}
   </div>
 </section>
 
-<section class="b">
+<section class="b who">
   <div class="full">
     <h2 id="char">갓 쓴 도깨비 캐릭터</h2>
     <p>갓을 쓴 도깨비가 용기와 패키지, 홍보물에 함께 나옵니다.</p>
@@ -208,15 +249,15 @@ main{width:100%}
   </ul>
 </section>
 
-<section class="b">
+<section class="b two">
   <div>
     <h2>블랙과 레드</h2>
     <p>캐릭터와 용기, 매장 그래픽까지 블랙과 레드 두 가지 색으로 맞춥니다.</p>
   </div>
-  <div class="cols"><div style="background:#111">블랙</div><div style="background:#D81E14">레드</div></div>
+  <div class="mark"><img src="assets/logo-brush.svg" alt="불깨 BULKKAE" loading="lazy"></div>
 </section>
 
-<section class="b">
+<section class="b pk">
   <div class="full">
     <h2 id="pack">패키지</h2>
     <p>갓 쓴 도깨비와 불깨 붓글씨 로고를 은색 파우치와 쇼핑백에 담았습니다.</p>

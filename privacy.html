@@ -47,6 +47,31 @@ dd,li,td,th,p{text-wrap:pretty}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
+/* 왼쪽 바로가기 목차 + 오른쪽 본문. 줄 대신 간격으로 구분 */
+html{scroll-behavior:smooth}
+main{max-width:none;margin:0;padding:52px clamp(20px,6vw,160px) 72px;display:grid;grid-template-columns:300px minmax(0,780px);column-gap:72px}
+.head{grid-column:1/-1;margin-bottom:36px}
+.head h1{margin-bottom:12px}
+.intro{border:0;padding:0;max-width:860px;font-size:16.5px;line-height:1.65}
+.toc{position:sticky;top:28px;align-self:start;display:flex;flex-direction:column}
+.toc a{font-size:15px;line-height:1.4;padding:6px 0;color:#6B665C;text-decoration:none}
+.toc a:hover{color:var(--red)}
+section{border:0;padding:0;scroll-margin-top:24px}
+section+section{margin-top:28px}
+h2{font-size:19px;line-height:1.35;margin-bottom:6px}
+.doc p,.doc li,.doc td,.doc th{line-height:1.65}
+.doc table{background:#fff;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.doc th,.doc td,.doc tr:first-child th,.doc tr:first-child td{border:0;padding:9px 18px}
+.doc tr:nth-child(even)>*{background:#FBF9F4}
+.date{margin-top:20px}
+@media (max-width:900px){
+  main{display:block;padding:32px 20px 48px}
+  .head{margin-bottom:24px}.toc{display:none}
+  section+section{margin-top:22px}h2{font-size:17px}
+  .doc p,.doc li,.doc td,.doc th{font-size:15px}
+  .doc th,.doc td,.doc tr:first-child th,.doc tr:first-child td{padding:9px 14px}
+}
+@media (max-width:900px){main .doc a{display:inline;padding:0}}
 </style>
 </head>
 <body>
@@ -56,15 +81,16 @@ dd,li,td,th,p{text-wrap:pretty}
 </header>
 
 <main>
-  <h1>개인정보처리방침</h1>
-  <p class="intro">케이 로건(Logan)(이하 <span style="white-space:nowrap">‘회사’)은</span> 불깨 웹사이트(bulkkae.com)의 창업 문의를 받으면서 개인정보 보호법 등 관련 법령을 지킵니다. 회사는 「개인정보 보호법」 제30조에 따라 개인정보를 어떻게 처리하는지 다음과 같이 알려 드립니다.</p>
-
-  <section>
+<div class="head"><h1>개인정보처리방침</h1>
+  <p class="intro">케이 로건(Logan)(이하 <span style="white-space:nowrap">‘회사’)은</span> 불깨 웹사이트(bulkkae.com)의 창업 문의를 받으면서 개인정보 보호법 등 관련 법령을 지킵니다. 회사는 「개인정보 보호법」 제30조에 따라 개인정보를 어떻게 처리하는지 다음과 같이 알려 드립니다.</p></div>
+<nav class="toc" aria-label="목차"><a href="#s1">1. 개인정보의 처리 목적</a><a href="#s2">2. 처리하는 개인정보 항목과 수집 방법</a><a href="#s3">3. 개인정보의 처리 및 보유 기간</a><a href="#s4">4. 개인정보의 제3자 제공</a><a href="#s5">5. 개인정보 처리의 위탁과 국외 이전</a><a href="#s6">6. 개인정보의 파기 절차와 방법</a><a href="#s7">7. 정보주체의 권리와 행사 방법</a><a href="#s8">8. 개인정보의 안전성 확보 조치</a><a href="#s9">9. 자동 수집 장치의 설치·운영과 거부</a><a href="#s10">10. 개인정보 보호책임자</a><a href="#s11">11. 권익침해 구제 방법</a><a href="#s12">12. 개인정보처리방침의 변경</a></nav>
+<div class="doc">
+<section id="s1">
     <h2>1. 개인정보의 처리 목적</h2>
     <p>가맹 모집 안내와 창업 상담에만 개인정보를 이용합니다. 이 목적 외에는 이용하지 않으며, 목적이 바뀌면 미리 동의를 받습니다.</p>
   </section>
 
-  <section>
+  <section id="s2">
     <h2>2. 처리하는 개인정보 항목과 수집 방법</h2>
     <table>
       <tr><th>필수 항목</th><td>성함, 연락처</td></tr>
@@ -74,17 +100,17 @@ dd,li,td,th,p{text-wrap:pretty}
     <p style="margin-top:12px">회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>
   </section>
 
-  <section>
+  <section id="s3">
     <h2>3. 개인정보의 처리 및 보유 기간</h2>
     <p>문의일로부터 1년 동안 보유한 뒤 파기합니다. 이용자가 그 전에 삭제를 요청하면 지체 없이 파기합니다.</p>
   </section>
 
-  <section>
+  <section id="s4">
     <h2>4. 개인정보의 제3자 제공</h2>
     <p>회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있는 경우는 예외입니다.</p>
   </section>
 
-  <section>
+  <section id="s5">
     <h2>5. 개인정보 처리의 위탁과 국외 이전</h2>
     <p>회사는 문의 메일을 받고 보관하기 위해 다음 서비스를 이용합니다.</p>
     <table>
@@ -98,7 +124,7 @@ dd,li,td,th,p{text-wrap:pretty}
     <p style="margin-top:12px">국외 이전을 원하지 않으시면 문의 양식 대신 아래 개인정보 보호책임자에게 다른 연락 방법을 요청하실 수 있습니다.</p>
   </section>
 
-  <section>
+  <section id="s6">
     <h2>6. 개인정보의 파기 절차와 방법</h2>
     <ul>
       <li>보유 기간이 지나거나 처리 목적을 이루면 지체 없이 파기합니다.</li>
@@ -107,12 +133,12 @@ dd,li,td,th,p{text-wrap:pretty}
     </ul>
   </section>
 
-  <section>
+  <section id="s7">
     <h2>7. 정보주체의 권리와 행사 방법</h2>
     <p>이용자는 언제든지 자신의 개인정보를 열람하거나 정정, 삭제, 처리 정지를 요구할 수 있고 동의를 철회할 수 있습니다. 아래 개인정보 보호책임자에게 이메일로 요청하시면 지체 없이 조치하고 결과를 알려 드립니다. 대리인을 통해서도 요청하실 수 있습니다.</p>
   </section>
 
-  <section>
+  <section id="s8">
     <h2>8. 개인정보의 안전성 확보 조치</h2>
     <ul>
       <li>문의 메일 계정에 2단계 인증을 설정하고 비밀번호를 정기적으로 바꿉니다.</li>
@@ -121,12 +147,12 @@ dd,li,td,th,p{text-wrap:pretty}
     </ul>
   </section>
 
-  <section>
+  <section id="s9">
     <h2>9. 자동 수집 장치의 설치·운영과 거부</h2>
     <p>이 웹사이트는 쿠키 등 이용자 정보를 자동으로 수집하는 장치를 사용하지 않습니다.</p>
   </section>
 
-  <section>
+  <section id="s10">
     <h2>10. 개인정보 보호책임자</h2>
     <table>
       <tr><th>성명</th><td>이성일 (대표)</td></tr>
@@ -134,7 +160,7 @@ dd,li,td,th,p{text-wrap:pretty}
     </table>
   </section>
 
-  <section>
+  <section id="s11">
     <h2>11. 권익침해 구제 방법</h2>
     <p>개인정보 침해에 대한 신고나 상담이 필요하시면 아래 기관에 문의하실 수 있습니다.</p>
     <ul>
@@ -145,11 +171,12 @@ dd,li,td,th,p{text-wrap:pretty}
     </ul>
   </section>
 
-  <section>
+  <section id="s12">
     <h2>12. 개인정보처리방침의 변경</h2>
     <p>이 방침의 내용이 바뀌면 시행 7일 전부터 이 페이지에 알려 드립니다.</p>
     <p class="date">공고일 2026년 12월 14일<br>시행일 2026년 12월 14일</p>
   </section>
+</div>
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>

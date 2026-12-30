@@ -208,6 +208,40 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
+/* 제목 바로 아래 설명, 사진은 칸을 꽉 채움. 구역은 줄 대신 배경색으로 구분 */
+.group{border:0}
+.group header{display:block}
+.group header p{margin-top:6px}
+.slot{border:0}
+#outdoor{background:var(--ink);color:var(--paper)}
+#outdoor header p{color:#CFCAC0}
+#outdoor .note{color:#A9A49A}
+#outdoor .slot img{width:100%;height:100%;object-fit:cover;padding:0}
+#package{background:#fff}
+#goods{background:var(--red);color:#fff}
+#goods header p,#goods .note{color:#fff}
+@media (min-width:901px){
+  :root{--pad:max(40px,calc((100vw - 1200px)/2))}
+  .top{grid-template-columns:1fr 640px;gap:56px;padding:44px var(--pad)}
+  .head h1{font-size:52px}
+  .group{padding:56px var(--pad)}
+  .group h2{font-size:34px}
+  .group header{margin-bottom:22px}
+  .grid{gap:14px}
+  #outdoor .grid{display:flex}
+  #outdoor .slot{aspect-ratio:auto;min-width:0}
+  #outdoor .slot:nth-child(1){flex:.826}
+  #outdoor .slot:nth-child(2){flex:1.206}
+  #outdoor .slot:nth-child(3){flex:.926}
+  #outdoor .slot:nth-child(4){flex:.79}
+  #package .slot{height:300px;border-radius:0}
+  #package .slot img{padding:0}
+  #goods{display:grid;grid-template-columns:680px 1fr;column-gap:56px;align-content:center}
+  #goods .grid{grid-row:1/3;display:block}
+  #goods header{align-self:end;margin:0}
+  #goods .note{margin-top:14px}
+  #goods .slot.full img{width:100%;height:auto;padding:28px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"홍보 영상","item":"https://bulkkae.com/promo.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
