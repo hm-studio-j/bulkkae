@@ -70,7 +70,7 @@ main.still{transition:none}
 .gnb nav{display:flex;align-items:center;gap:44px;font-size:16px;font-weight:700}
 .gnb nav a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
 /* 상단 메뉴: 남는 공간에 맞춰 간격과 글자 크기가 정해짐 */
-@media (min-width:1101px) and (min-height:621px){.gnb nav{gap:clamp(12px,(1600px*var(--s) - 850px)/7,44px);font-size:clamp(14px,20px*var(--s),16px)}.gnb .ask{padding:9px clamp(13px,28px*var(--s),22px)!important}.gnb .logo{width:clamp(140px,210px*var(--s),168px)}}
+@media (min-width:1101px) and (min-height:621px){.gnb nav{gap:clamp(12px,(1600px*var(--s) - 930px)/8,44px);font-size:clamp(14px,20px*var(--s),16px)}.gnb .ask{padding:9px clamp(13px,28px*var(--s),22px)!important}.gnb .logo{width:clamp(140px,210px*var(--s),168px)}}
 .gnb nav a:hover,.gnb nav a.on{border-bottom-color:currentColor}
 .gnb .ask{border:1.5px solid currentColor;padding:9px 22px!important;border-radius:999px}
 .gnb .ask:hover{background:currentColor}
@@ -141,11 +141,6 @@ body.onpic .gnb .logo img{filter:invert(1)}
 .s-menu .sauce{display:flex;gap:36px;font-size:18px}
 .s-menu .sauce b{width:72px}
 .s-menu .sauce .hot{color:var(--red);font-weight:700}
-.s-menu .kit{display:grid;grid-template-columns:132px 1fr auto;gap:24px;align-items:center}
-.s-menu .kit img{width:132px;height:88px;object-fit:contain}
-.s-menu .kit h3{font-size:22px}
-.s-menu .kit p{font-size:16px;color:#555}
-.s-menu .kit .p{font-size:24px;font-weight:800}
 
 /* 팝업 공간 */
 .s-store{background:var(--paper)}
@@ -309,11 +304,6 @@ textarea{resize:none;height:64px}
   .s-menu .cupnote{font-size:15px}
   .s-menu .more{grid-template-columns:1fr;gap:18px;margin-top:20px}
   .s-menu .sauce{gap:20px;font-size:16px;flex-wrap:wrap}
-  .s-menu .kit{grid-template-columns:88px 1fr;gap:6px 16px}
-  .s-menu .kit img{width:88px;height:60px;grid-row:span 2}
-  .s-menu .kit h3{font-size:19px}
-  .s-menu .kit p{font-size:14px}
-  .s-menu .kit .p{font-size:18px;grid-column:2}
 
 
 
@@ -414,9 +404,6 @@ textarea{resize:none;height:64px}
   .s-menu .items h3{grid-column:2;grid-row:2;font-size:20px}
   .s-menu .items .p{grid-column:2;grid-row:3;font-size:19px;font-weight:800;margin:2px 0 4px}
   .s-menu .items .d{grid-column:2;grid-row:4;line-height:1.5}
-  .s-menu .kit{grid-template-columns:108px 1fr}
-  .s-menu .kit img{width:108px;height:auto;aspect-ratio:3/2;grid-row:span 2;align-self:center}
-  .s-menu .kit p{font-size:15px;line-height:1.5}
 
   .s-store .pics{gap:8px}
   .s-store .pics img{border-radius:12px}
@@ -450,7 +437,7 @@ textarea{resize:none;height:64px}
 }
 .tl{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .s-store .tl{display:inline-block;font-size:18px;margin-top:14px}
-@media (max-width:1100px),(max-height:620px){.tl{display:inline-block;padding:10px 0}.s-store .tl{font-size:16px;margin-top:8px}.s-menu .kit .tl{margin:-6px 0 -10px}}
+@media (max-width:1100px),(max-height:620px){.tl{display:inline-block;padding:10px 0}.s-store .tl{font-size:16px;margin-top:8px}}
 @media (max-width:1100px),(max-height:620px){.gnb .logo{padding:10px 0}.s-ask .pol{flex-wrap:wrap;gap:4px 22px}.s-ask .pol a,.s-ask .info a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}}
 /* 휴대폰 간격과 줄바꿈 정리 */
 @media (max-width:699px){
@@ -460,11 +447,6 @@ textarea{resize:none;height:64px}
   .s-menu .items{margin-top:18px}
   .s-menu .more{margin-top:16px;gap:0}
   .s-menu .sauce{padding-bottom:16px;border-bottom:1px solid var(--line)}
-  .s-menu .kit{grid-template-columns:88px 1fr;padding-top:16px;align-items:start}
-  .s-menu .kit img{width:88px;align-self:start;margin-top:4px}
-  .s-menu .kit h3{margin-bottom:4px}
-  .s-menu .kit p{text-wrap:wrap}
-  .s-menu .kit .tl{display:table;margin:0}
   .s-store .stage{display:flex;flex-direction:column}
   .s-store .txt{margin-top:0}
   .s-store .h2{margin-bottom:12px}
@@ -630,7 +612,7 @@ textarea{resize:none;height:64px}
   .s-hero .cta .sns .btn{font-size:14px}
   .s-hero .cta .btn.buy{font-size:15px}
 }
-@media (max-width:389px){html:not(:lang(ko)) .s-hero .cta .ask{font-size:14px;letter-spacing:-.02em}html:not(:lang(ko)) .s-hero .cta .ask svg,html:not(:lang(ko)) .s-hero .cta .buy svg,html:not(:lang(ko)) .s-hero .cta .store svg{display:none}}
+@media (max-width:389px){html:not(:lang(ko)) .s-hero .cta .pop{font-size:14px;letter-spacing:-.02em}html:not(:lang(ko)) .s-hero .cta .pop svg,html:not(:lang(ko)) .s-hero .cta .buy svg,html:not(:lang(ko)) .s-hero .cta .store svg{display:none}}
 @media (max-width:350px){.s-hero .cta .sns svg{display:none}}
 @media (max-width:600px){
   .s-hero .stage{padding:92px 20px 150px}
@@ -666,6 +648,49 @@ textarea{resize:none;height:64px}
 }
 /* 팝업 외벽 4면: 휴대폰에서는 옆으로 넘겨 크게 보기 */
 @media (max-width:640px){.s-store .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:-20px;padding-right:20px;scrollbar-width:none}.s-store .pics::-webkit-scrollbar{display:none}.s-store .pics img{flex:0 0 88%;width:88%;scroll-snap-align:start}}
+/* 영상이 들어오기 전 칸: 검은 바탕에 흰 불깨 로고 */
+.s-media div.reel{background:#111;display:flex;align-items:center;justify-content:center}
+.s-media div.reel img{width:56%;height:auto;object-fit:contain;filter:brightness(0) invert(1);transform:none}
+.s-media div.reel span{background:none;text-align:center}
+/* 첫 화면 날짜 줄은 팝업 안내로 연결 */
+.s-hero .copy a.t2:hover .ev{text-decoration:underline;text-underline-offset:6px}
+/* 밀키트 */
+.s-kit{background:var(--paper)}
+.s-kit .pic{position:absolute;left:160px;top:210px;width:784px;height:748px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center}
+.s-kit .pic img{width:660px;height:auto}
+.s-kit .pic p{position:absolute;left:28px;bottom:22px;font-size:15px;color:#777}
+.s-kit .txt{position:absolute;left:1008px;top:210px;width:752px}
+.s-kit .h2{font-size:56px}
+.s-kit .lead{margin-top:14px}
+.s-kit .price{font-size:40px;font-weight:800;line-height:1.2;margin-top:28px}
+.s-kit .two{font-size:18px;font-weight:700;color:var(--red);margin-top:6px}
+.s-kit table{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px;border-top:2px solid var(--ink)}
+.s-kit th{text-align:left;width:120px;font-weight:700;vertical-align:top}
+.s-kit th,.s-kit td{padding:16px 0;border-bottom:1px solid var(--line)}
+.s-kit .go2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.s-kit .go2 a{display:flex;align-items:center;justify-content:center;height:64px;border-radius:999px;background:var(--ink);color:#fff;font-size:20px;font-weight:700;transition:background .2s}
+.s-kit .go2 .red{background:var(--red)}
+.s-kit .go2 a:hover{background:var(--ink)}
+.s-kit .go2 a+a:hover{background:var(--red)}
+.s-kit .tl{display:inline-block;font-size:18px;margin-top:20px}
+@media (max-width:1100px),(max-height:620px){
+  .s-hero .copy a.t2{line-height:1.25}
+  .s-kit .stage>.pic{position:relative!important;left:0;top:0;padding:28px 20px 44px}
+  .s-kit .pic img{width:100%;max-width:420px}
+  .s-kit .pic p{left:16px;bottom:12px;font-size:13px}
+  .s-kit .txt{margin-top:24px}
+  .s-kit .h2{font-size:clamp(27px,7.4vw,40px)}
+  .s-kit .lead{margin-top:8px}
+  .s-kit .price{font-size:28px;margin-top:16px}
+  .s-kit .two{font-size:15px}
+  .s-kit table{font-size:16px;margin-top:18px}
+  .s-kit th{width:72px}
+  .s-kit th,.s-kit td{padding:12px 0}
+  .s-kit td{text-wrap:wrap!important}
+  .s-kit .go2{gap:8px;margin-top:20px}
+  .s-kit .go2 a{height:52px;font-size:16px}
+  .s-kit .tl{font-size:16px;margin-top:8px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bulkkae.com/#org","name":"불깨","alternateName":"BULKKAE","url":"https://bulkkae.com/","logo":"https://bulkkae.com/assets/logo-mark.webp","image":"https://bulkkae.com/assets/og-image.jpg?v=3","description":"불과 도깨비를 합친 이름의 떡볶이 브랜드","parentOrganization":{"@type":"Organization","name":"케이 로건(Logan)","address":{"@type":"PostalAddress","streetAddress":"신흥로 265, 5층","addressLocality":"의정부시","addressRegion":"경기도","addressCountry":"KR"}},"sameAs":["https://www.instagram.com/bulkkae_official/","https://www.tiktok.com/@bulkkae","https://blog.naver.com/bulkkae","https://smartstore.naver.com/bulkkae"]},{"@type":"WebSite","@id":"https://bulkkae.com/#website","url":"https://bulkkae.com/","name":"불깨","alternateName":"BULKKAE","inLanguage":"ko-KR","publisher":{"@id":"https://bulkkae.com/#org"}},{"@type":"Menu","@id":"https://bulkkae.com/#menu-data","name":"불깨 메뉴","url":"https://bulkkae.com/#menu","inLanguage":"ko-KR","hasMenuSection":{"@type":"MenuSection","name":"시그니처 떡볶이","hasMenuItem":[{"@type":"MenuItem","name":"치즈볼","description":"치즈가 든 동그란 떡입니다.","image":"https://bulkkae.com/assets/menu-cheeseball.webp","offers":{"@type":"Offer","price":"9900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"대왕치즈","description":"굵은 떡을 가르면 치즈가 늘어납니다.","image":"https://bulkkae.com/assets/menu-daewang.webp","offers":{"@type":"Offer","price":"11900","priceCurrency":"KRW"}},{"@type":"MenuItem","name":"가래떡","description":"길고 굵은 가래떡을 통째로 담습니다.","image":"https://bulkkae.com/assets/menu-garae.webp","offers":{"@type":"Offer","price":"8900","priceCurrency":"KRW"}}]}}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -680,6 +705,7 @@ textarea{resize:none;height:64px}
     <a href="brand.html">브랜드 소개</a>
     <a href="#menu" data-cat="menu">메뉴</a>
     <a href="#store" data-cat="store">팝업 공간</a>
+    <a href="#kit" data-cat="kit">밀키트</a>
     <a href="#screen" data-cat="promo">홍보</a>
     <a href="#start" data-cat="start">창업 안내</a>
     <a class="ask" href="#ask"><span>창업 문의</span></a>
@@ -698,7 +724,7 @@ textarea{resize:none;height:64px}
     <div class="adbox"><img src="assets/logo-brush.svg" alt="불깨 붓글씨 로고"><p>영상 준비 중</p></div>
     <div class="copy">
       <p class="t1">갓 쓴 도깨비의 떡볶이, 불깨</p>
-      <p class="t2"><span class="dt">2027. 2. 1 ~ 2. 28</span><span class="bar" aria-hidden="true"></span><span class="ev">잠실 롯데월드몰 팝업 오픈</span></p>
+      <a class="t2" href="popup.html"><span class="dt">2027. 2. 1 ~ 2. 28</span><span class="bar" aria-hidden="true"></span><span class="ev">잠실 롯데월드몰 팝업 오픈</span></a>
       <div class="cta"><div class="cta-in">
         <!-- 카페24 몰의 밀키트 두 맛이 보이는 자리로 연결 -->
         <div class="btns">
@@ -706,7 +732,7 @@ textarea{resize:none;height:64px}
         <a class="btn store" href="https://smartstore.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">스마트스토어 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         </div>
         <div class="btns">
-        <a class="btn ask" href="#ask">창업 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <a class="btn pop" href="popup.html">팝업 안내 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a class="btn" href="faq.html" aria-label="자주 묻는 질문">FAQ</a>
         </div>
         <div class="btns sns">
@@ -722,20 +748,6 @@ textarea{resize:none;height:64px}
     <div class="land far"><img src="assets/hero-hills.svg" alt=""></div>
     <div class="land"><img src="assets/hero-hills.svg" alt=""><img class="tw" src="assets/hero-towers.svg" alt=""></div>
     <img class="tree" src="assets/hero-tree.svg" alt="">
-  </div>
-</section>
-
-<section class="sec s-news" id="news" data-label="신메뉴" data-cat="news">
-  <div class="stage">
-    <!-- 신메뉴가 정해지면 .hold 안의 그림을 <img src="assets/파일이름.webp" alt="메뉴 설명">으로, 아래 이름과 설명도 바꿈 -->
-    <div class="nm">
-      <div class="hold"><img src="assets/char-sit.svg" alt=""></div>
-      <div class="tx">
-        <h2 class="h2">신메뉴</h2>
-        <h3>신메뉴를 준비하고 있습니다</h3>
-        <p>메뉴가 정해지면 이곳에서 먼저 알려드리겠습니다.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -755,11 +767,6 @@ textarea{resize:none;height:64px}
     </div>
     <div class="more">
       <div class="sauce"><b>소스</b><span>보통맛</span><span class="hot">강렬한맛</span></div>
-      <div class="kit">
-        <img src="assets/mealkit-cut.webp" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장" loading="lazy">
-        <div><h3>대왕치즈 냉동 밀키트</h3><p>2~3인분, 구매 건당 라면사리 1개 증정. 불깨 온라인몰과 네이버 스마트스토어에서 판매하고 있으며, 잠실 팝업에서도 판매할 예정입니다. <a class="tl" href="mealkit.html">조리법 보기</a></p></div>
-        <span class="p">11,900원</span>
-      </div>
     </div>
   </div>
 </section>
@@ -788,39 +795,23 @@ textarea{resize:none;height:64px}
   </div>
 </section>
 
-<section class="sec s-screen" id="screen" data-label="해외 스크린" data-cat="promo" data-dark>
+<section class="sec s-kit" id="kit" data-label="밀키트" data-cat="kit">
   <div class="stage">
-    <h2 class="h2">해외 대형 스크린에 불깨를</h2>
-    <div class="cities">
-      <div class="city"><b>OSAKA</b><span>오사카 도톤보리 대형 스크린</span></div>
+    <div class="pic"><img src="assets/mealkit-cut.webp" width="800" height="522" alt="불깨 대왕치즈떡 밀키트 보통맛과 강렬한맛 포장 시안" loading="lazy"><p>포장 이미지는 디자인 시안입니다.</p></div>
+    <div class="txt">
+      <h2 class="h2">대왕치즈 냉동 밀키트</h2>
+      <p class="lead">집에서 끓여 드시는 2~3인분 냉동 제품입니다.</p>
+      <p class="price">11,900원</p>
+      <p class="two">온라인에서 2개 구매 시 19,900원 (같은 맛, 다른 맛 모두 적용)</p>
+      <table>
+        <tr><th>맛</th><td>보통맛, 강렬한맛</td></tr>
+        <tr><th>구성</th><td>대왕치즈떡, 분말 소스 + 라면사리 1개 (구매 건당 증정)</td></tr>
+        <tr><th>배송비</th><td>온라인 구매 시 3,500원, 2개 이상 무료</td></tr>
+        <tr><th>3+1</th><td>온라인에서 3개 구매 시 1개 추가 증정 (보통맛, 강렬한맛 중 랜덤 발송)</td></tr>
+      </table>
+      <div class="go2"><a class="red" href="https://klogan.cafe24.com/index.html#bkPrd" target="_blank" rel="noopener noreferrer">불깨 밀키트 구매</a><a href="https://smartstore.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">스마트스토어</a></div>
+      <a class="tl" href="mealkit.html">조리법 보기</a>
     </div>
-    <div class="screen" role="img" aria-label="대형 스크린에 띄울 불깨 광고 화면 시안">
-      <svg viewBox="0 0 1240 560" aria-hidden="true"><path id="arc2" d="M 30 500 Q 620 40 1210 500" fill="none"/><text font-size="236"><textPath href="#arc2" startOffset="50%" text-anchor="middle" textLength="1150" lengthAdjust="spacingAndGlyphs">BULKKAE</textPath></text></svg>
-      <img src="assets/char-sit.svg" alt="">
-      <video class="ad" src="assets/screen-ad-web.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-    <p class="flow">오사카 도톤보리의 대형 스크린에 불깨 광고를 띄울 예정입니다. <br>송출 현장을 촬영해 국내 SNS와 숏폼으로 다시 알립니다.</p>
-    <p class="note">스크린 화면은 시안입니다. 매체와 송출 일정은 협의를 거쳐 확정합니다.</p>
-  </div>
-</section>
-
-<section class="sec s-promo" id="promo" data-label="홍보 계획" data-cat="promo">
-  <div class="stage">
-    <h2 class="h2">불깨를 알리는 방법</h2>
-    <p class="lead head-lead">잠실 팝업 오픈에 맞춰 준비하고 있는 홍보 계획입니다. <br>차량과 옥외광고, 먹방 크리에이터 히밥과의 협업 콘텐츠로 불깨를 알리고 팝업으로 손님을 모읍니다.</p>
-    <div class="car"><img loading="lazy" src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 벤츠(SL63 모델) 불깨 아트카 측면 시안"></div>
-    <div class="ads">
-      <img loading="lazy" src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
-      <img loading="lazy" src="assets/ad-bus.webp" alt="불깨 그래픽을 입힌 버스 광고 시안">
-      <img loading="lazy" src="assets/ad-subway.webp" alt="지하철 역사 불깨 광고 시안">
-    </div>
-    <ul class="list">
-      <li><a class="more" href="promo.html#artcar" aria-label="브랜드 아트카 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>브랜드 아트카</h3><p>벤츠(SL63 모델) 차량을 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다. <br>도심을 달리며 불깨와 팝업 소식을 알립니다.</p></li>
-      <li><a class="more" href="promo.html#outdoor" aria-label="국내 옥외광고 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>국내 옥외광고</h3><p>버스 정류장과 버스, 지하철 역사 광고로 출퇴근길과 생활권에서 불깨를 알립니다.</p></li>
-      <li><h3>히밥 협업</h3><p>먹방 크리에이터 히밥과 3개월 동안 협업합니다. <br>히밥 공식 유튜브에서 불깨 영상 2편을 선보일 예정입니다.</p></li>
-      <li><h3>숏폼과 지역 커뮤니티</h3><p>먹방과 밀키트 조리 숏폼을 만들고, 잠실과 송파 생활권 커뮤니티에 팝업 위치와 운영 시간을 안내합니다.</p></li>
-    </ul>
-    <p class="note">차량과 옥외광고 이미지는 디자인 시안입니다. 매체와 집행 일정은 협의를 거쳐 확정합니다.</p>
   </div>
 </section>
 
@@ -843,19 +834,75 @@ textarea{resize:none;height:64px}
   </div>
 </section>
 
+<!-- 리뷰 영상: 자료가 나오면 아래 template 여는 줄과 닫는 줄만 지우면 이 화면이 다시 보임 -->
+<template>
 <section class="sec s-media rv" id="review" data-label="리뷰 영상" data-cat="promo">
   <div class="stage">
     <div class="top"><h2 class="h2">리뷰 영상</h2><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <!-- 지금은 메뉴 사진으로 채운 자리. 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 게시물로 바로 이동:
          <a class="reel" href="게시물 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
     <div class="reels">
-      <div class="reel"><img src="assets/menu-daewang.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-      <div class="reel"><img src="assets/menu-cheeseball.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-      <div class="reel"><img src="assets/menu-garae.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-      <div class="reel"><img src="assets/og-image.jpg" alt="" loading="lazy" style="object-position:31% 50%"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+      <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
       <!-- 블로그 글이 올라오면 링크를 글 주소로, b를 글 제목으로 바꿈 -->
       <a class="home" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer"><h3>블로그</h3><img src="assets/sns-blog.png" alt="" loading="lazy"><b>블로그 글을 준비하고 있습니다</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
+  </div>
+</section>
+</template>
+
+<!-- 신메뉴: 자료가 나오면 아래 template 여는 줄과 닫는 줄만 지우면 이 화면이 다시 보임 -->
+<template>
+<section class="sec s-news" id="news" data-label="신메뉴" data-cat="news">
+  <div class="stage">
+    <!-- 신메뉴가 정해지면 .hold 안의 그림을 <img src="assets/파일이름.webp" alt="메뉴 설명">으로, 아래 이름과 설명도 바꿈 -->
+    <div class="nm">
+      <div class="hold"><img src="assets/char-sit.svg" alt=""></div>
+      <div class="tx">
+        <h2 class="h2">신메뉴</h2>
+        <h3>신메뉴를 준비하고 있습니다</h3>
+        <p>메뉴가 정해지면 이곳에서 먼저 알려드리겠습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<section class="sec s-screen" id="screen" data-label="해외 스크린" data-cat="promo" data-dark>
+  <div class="stage">
+    <h2 class="h2">오사카에서도 만나는 불깨</h2>
+    <div class="cities">
+      <div class="city"><b>OSAKA</b><span>오사카 도톤보리 대형 스크린</span></div>
+    </div>
+    <div class="screen" role="img" aria-label="대형 스크린에 띄울 불깨 광고 화면 시안">
+      <svg viewBox="0 0 1240 560" aria-hidden="true"><path id="arc2" d="M 30 500 Q 620 40 1210 500" fill="none"/><text font-size="236"><textPath href="#arc2" startOffset="50%" text-anchor="middle" textLength="1150" lengthAdjust="spacingAndGlyphs">BULKKAE</textPath></text></svg>
+      <img src="assets/char-sit.svg" alt="">
+      <video class="ad" src="assets/screen-ad-web.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    </div>
+    <p class="flow">오사카 도톤보리의 대형 스크린에 불깨 광고를 띄울 예정입니다. <br>현장 모습은 불깨 인스타그램에서도 보여 드릴 예정입니다.</p>
+    <p class="note">스크린 화면은 시안입니다. 매체와 송출 일정은 협의를 거쳐 확정합니다.</p>
+  </div>
+</section>
+
+<section class="sec s-promo" id="promo" data-label="광고" data-cat="promo">
+  <div class="stage">
+    <h2 class="h2">곳곳에서 만나는 불깨</h2>
+    <p class="lead head-lead">도로와 지하철역, 히밥의 영상에서 불깨를 찾아보세요. <br>잠실 팝업 오픈에 맞춰 준비하고 있습니다.</p>
+    <div class="car"><img loading="lazy" src="assets/car-side-1217.jpg" alt="치즈가 늘어나는 대왕치즈 떡볶이와 불꽃, 불깨 로고로 래핑한 벤츠(SL63 모델) 불깨 아트카 측면 시안"></div>
+    <div class="ads">
+      <img loading="lazy" src="assets/ad-shelter.webp" alt="버스 정류장 불깨 광고 시안">
+      <img loading="lazy" src="assets/ad-bus.webp" alt="불깨 그래픽을 입힌 버스 광고 시안">
+      <img loading="lazy" src="assets/ad-subway.webp" alt="지하철 역사 불깨 광고 시안">
+    </div>
+    <ul class="list">
+      <li><a class="more" href="promo.html#artcar" aria-label="브랜드 아트카 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>브랜드 아트카</h3><p>벤츠(SL63 모델) 차량을 도깨비와 불꽃 그래픽, 시그니처 레드로 래핑합니다. <br>도심을 달리는 불깨를 만나실 수 있습니다.</p></li>
+      <li><a class="more" href="promo.html#outdoor" aria-label="국내 옥외광고 이미지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><h3>국내 옥외광고</h3><p>출퇴근길 버스와 정류장, 지하철역에서도 불깨를 보실 수 있습니다.</p></li>
+      <li><h3>히밥 협업</h3><p>먹방 크리에이터 히밥이 불깨와 함께합니다. <br>히밥 공식 유튜브에서 불깨 영상 2편을 선보일 예정입니다.</p></li>
+      <li><h3>짧은 영상</h3><p>먹방과 밀키트 조리 영상을 불깨 인스타그램과 틱톡에 올릴 예정입니다.</p></li>
+    </ul>
+    <p class="note">차량과 옥외광고 이미지는 디자인 시안입니다. 매체와 집행 일정은 협의를 거쳐 확정합니다.</p>
   </div>
 </section>
 
@@ -940,9 +987,9 @@ textarea{resize:none;height:64px}
 
     <div class="map">
       <div><h4>브랜드</h4><a href="brand.html">브랜드 소개</a><a href="showcase.html">브랜드 가이드</a></div>
-      <div><h4>메뉴</h4><a href="#menu">시그니처 떡볶이</a><a href="mealkit.html">냉동 밀키트</a><a href="origin.html">원산지·알레르기</a></div>
+      <div><h4>메뉴</h4><a href="#menu">시그니처 떡볶이</a><a href="#kit">냉동 밀키트</a><a href="origin.html">원산지·알레르기</a></div>
       <div><h4>팝업 공간</h4><a href="popup.html">잠실 팝업</a><a href="faq.html">메뉴·팝업 질문</a></div>
-      <div><h4>홍보</h4><a href="#screen">해외 스크린</a><a href="#promo">홍보 계획</a><a href="media.html">브랜드 홍보관</a></div>
+      <div><h4>홍보</h4><a href="#screen">해외 스크린</a><a href="#promo">광고와 협업</a><a href="media.html">브랜드 홍보관</a></div>
       <div><h4>창업 안내</h4><a href="#start">창업 절차</a><a href="faq.html">자주 묻는 질문</a><a href="#ask">창업 문의</a></div>
     </div>
 

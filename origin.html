@@ -163,8 +163,7 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;pa
 .side p{margin-top:16px;font-size:17px;line-height:1.55;max-width:360px}
 .body{padding:52px var(--pad) 56px 64px;align-self:center;width:100%}
 .side{background:var(--ink);color:#fff;padding-bottom:48px;justify-content:flex-end}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.side::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.82) 78%)}
+.side img{width:min(62%,300px);margin:auto;filter:brightness(0) invert(1)}
 .side div{position:relative;z-index:1}
 .side p{color:#EDE8DE}
 .in+.in{margin-top:36px}
@@ -181,7 +180,8 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;pa
 .g a{min-height:46px;padding:0 22px;border-width:1.5px;font-size:16px}
 @media (max-width:900px){
   main{display:block}
-  .side{position:relative;height:auto;min-height:250px;padding:28px 20px 24px}
+  .side{position:relative;top:0;height:auto;min-height:250px;padding:28px 20px 24px}
+  .side img{width:120px;margin:0 auto 20px}
   .side h1{font-size:30px}.side p{font-size:15.5px;margin-top:8px}
   .body{padding:28px 20px 40px}
   .in h2{font-size:22px}.in p{font-size:15.5px}.in table{font-size:15.5px}
@@ -204,7 +204,7 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;pa
 </header>
 
 <main>
-<div class="side"><img src="assets/menu-garae.webp" alt=""><div><h1>원산지·알레르기 안내</h1><p>원재료를 확정하는 중입니다. 확정한 내용은 팝업을 열기 전에 이 페이지에 올리겠습니다.</p></div></div>
+<div class="side"><img src="assets/logo-brush.svg" alt=""><div><h1>원산지·알레르기 안내</h1><p>원재료를 확정하는 중입니다. 확정한 내용은 팝업을 열기 전에 이 페이지에 올리겠습니다.</p></div></div>
 <div class="body">
 <section class="in"><h2>알레르기</h2><table><thead><tr><th>메뉴</th><th>지금 확인된 성분</th></tr></thead><tbody>
       <tr><th>치즈볼</th><td>우유(치즈)</td></tr>

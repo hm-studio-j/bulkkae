@@ -172,6 +172,17 @@ footer span{white-space:nowrap}
 @media (max-width:374px){.gnb .logo img{width:104px}.lang{font-size:12px}.lang a{min-width:24px}.gnb .ask{font-size:13px;padding:0 9px}.gnb .right{gap:5px}}
 @media (max-width:340px){.gnb .logo img{width:84px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 영상이 들어오기 전 칸: 검은 바탕에 흰 불깨 로고 */
+/* 리뷰와 블로그: 자료가 나오기 전에는 한 줄로 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo .home p{font-size:20px;text-wrap:balance}
+.duo .home svg{margin-right:28px;flex:none}
+.duo .dark{background:#111}
+.duo .dark img{width:120px;height:auto;margin:0 40px 0 64px;filter:brightness(0) invert(1)}
+@media (max-width:900px){.duo{grid-template-columns:1fr;gap:12px}.duo .home{min-height:112px}.duo .home img{width:112px;height:112px;margin:0}.duo .dark img{width:72px;height:auto;margin:0 20px}.duo .home p{font-size:17px;padding:12px 8px 12px 4px}.duo .home svg{width:24px;margin-right:16px}}
+div.reel{background:#111;display:flex;align-items:center;justify-content:center}
+div.reel img{width:56%;height:auto;object-fit:contain;filter:brightness(0) invert(1);transform:none}
+div.reel span{background:none;text-align:center}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"브랜드 홍보관","item":"https://bulkkae.com/media.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -205,23 +216,29 @@ footer span{white-space:nowrap}
   </ul>
 </section>
 
+<!-- 리뷰 영상: 자료가 나오면 아래 template 여는 줄과 닫는 줄만 지우면 이 화면이 다시 보임 -->
+<template>
 <section class="group" id="review">
   <header><h2>리뷰 영상</h2><a class="ln" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer">불깨 인스타그램<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
   <!-- 지금은 메뉴 사진으로 채운 자리. 인플루언서 영상이 나오면 div.reel 한 칸을 이렇게 바꿈. 누르면 그 게시물로 바로 이동:
        <a class="reel" href="게시물 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><span>@계정</span></a> -->
   <div class="reels">
-    <div class="reel"><img src="assets/menu-daewang.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-    <div class="reel"><img src="assets/menu-cheeseball.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-    <div class="reel"><img src="assets/menu-garae.webp" alt="" loading="lazy"><span>영상 준비 중</span></div>
-    <div class="reel"><img src="assets/og-image.jpg" alt="" style="object-position:31% 50%" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
+    <div class="reel"><img src="assets/logo-brush.svg" alt="" loading="lazy"><span>영상 준비 중</span></div>
   </div>
 </section>
+</template>
 
 <section class="group" id="blog">
-  <header><h2>블로그</h2><a class="ln" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer">불깨 네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></header>
+  <header><h2>리뷰 영상과 블로그</h2></header>
   <!-- 블로그 글이 올라오면 아래 a.home을 지우고 이 목록을 넣음. 누르면 그 글로 바로 이동:
        <ul class="blog"><li><a href="글 주소" target="_blank" rel="noopener noreferrer"><img src="assets/파일이름.webp" alt=""><div><h3>글 제목</h3><time>2027.01.05</time></div></a></li></ul> -->
+  <div class="duo">
+  <a class="home dark" href="https://www.instagram.com/bulkkae_official/" target="_blank" rel="noopener noreferrer"><img src="assets/logo-brush.svg" alt="" loading="lazy"><p>리뷰 영상을 준비하고 있습니다</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   <a class="home" href="https://blog.naver.com/bulkkae" target="_blank" rel="noopener noreferrer"><img src="assets/sns-blog.png" alt="" loading="lazy"><p>블로그 글을 준비하고 있습니다</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
 </section>
 </main>
 
