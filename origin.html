@@ -156,6 +156,38 @@ main{display:block;width:100%;padding:0}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
+/* 왼쪽 그림판 + 오른쪽 내용. 화면 하나에 들어오게 짬 */
+main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;padding:0;align-content:stretch}
+.side{position:sticky;top:72px;align-self:start;height:calc(100vh - 72px);min-height:560px;overflow:hidden;padding:56px 40px 0 var(--pad);display:flex;flex-direction:column}
+.side h1{font-size:clamp(38px,3.9vw,60px);line-height:1.12;margin:0}
+.side p{margin-top:16px;font-size:17px;line-height:1.55;max-width:360px}
+.body{padding:52px var(--pad) 56px 64px;align-self:center;width:100%}
+.side{background:var(--ink);color:#fff;padding-bottom:48px;justify-content:flex-end}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.82) 78%)}
+.side div{position:relative;z-index:1}
+.side p{color:#EDE8DE}
+.in+.in{margin-top:36px}
+.in h2{font-size:26px;margin-bottom:12px}
+.in p{font-size:16.5px;line-height:1.6;color:#444}
+.in p+p{margin-top:2px}
+.in .n{font-size:14.5px;color:var(--sub);margin-top:12px}
+.in table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:17px}
+.in th,.in td{text-align:left;padding:11px 22px;line-height:1.45}
+.in thead th{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:9px 22px}
+.in tbody th{width:34%;font-weight:700}
+.in tbody tr:nth-child(even)>*{background:#FBF9F4}
+.g{padding:30px 0 0;gap:10px}
+.g a{min-height:46px;padding:0 22px;border-width:1.5px;font-size:16px}
+@media (max-width:900px){
+  main{display:block}
+  .side{position:relative;height:auto;min-height:250px;padding:28px 20px 24px}
+  .side h1{font-size:30px}.side p{font-size:15.5px;margin-top:8px}
+  .body{padding:28px 20px 40px}
+  .in h2{font-size:22px}.in p{font-size:15.5px}.in table{font-size:15.5px}
+  .in th,.in td{padding:10px 16px}.in thead th{padding:8px 16px}
+  .g{padding:24px 0 0}.g a{flex:1 1 0}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"원산지·알레르기 안내","item":"https://bulkkae.com/origin.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -172,34 +204,19 @@ main{display:block;width:100%;padding:0}
 </header>
 
 <main>
-<section class="t">
-  <h1>원산지·알레르기 안내</h1>
-  <p>원재료를 확정하는 중입니다. 확정한 내용은 팝업을 열기 전에 이 페이지에 올리겠습니다.</p>
-</section>
-
-<section class="w">
-  <h2>알레르기</h2>
-  <div>
-    <table><thead><tr><th>메뉴</th><th>지금 확인된 성분</th></tr></thead><tbody>
+<div class="side"><img src="assets/menu-garae.webp" alt=""><div><h1>원산지·알레르기 안내</h1><p>원재료를 확정하는 중입니다. 확정한 내용은 팝업을 열기 전에 이 페이지에 올리겠습니다.</p></div></div>
+<div class="body">
+<section class="in"><h2>알레르기</h2><table><thead><tr><th>메뉴</th><th>지금 확인된 성분</th></tr></thead><tbody>
       <tr><th>치즈볼</th><td>우유(치즈)</td></tr>
       <tr><th>대왕치즈</th><td>우유(치즈)</td></tr>
       <tr><th>가래떡</th><td>확인 중</td></tr>
       <tr><th>소스 2종</th><td>확인 중</td></tr>
       <tr><th>밀키트</th><td>우유(치즈), 나머지는 확인 중</td></tr>
-    </tbody></table>
-    <p class="n">전체 성분이 아닙니다. 표에 없는 성분도 들어갈 수 있습니다. 알레르기가 있으시면 주문하기 전에 직원에게 꼭 말씀해 주세요.</p>
-  </div>
-</section>
-
-<section class="w">
-  <h2>원산지</h2>
-  <div>
-    <p>떡과 치즈, 고춧가루 등 주요 재료의 원산지는 확정하는 대로 메뉴별로 적겠습니다.</p>
-    <p>팝업 현장에서는 메뉴판에서, 밀키트는 제품 포장에서도 확인하실 수 있게 하겠습니다.</p>
-  </div>
-</section>
-
+    </tbody></table><p class="n">전체 성분이 아닙니다. 표에 없는 성분도 들어갈 수 있습니다. 알레르기가 있으시면 주문하기 전에 직원에게 꼭 말씀해 주세요.</p></section>
+<section class="in"><h2>원산지</h2><p>떡과 치즈, 고춧가루 등 주요 재료의 원산지는 확정하는 대로 메뉴별로 적겠습니다.</p>
+    <p>팝업 현장에서는 메뉴판에서, 밀키트는 제품 포장에서도 확인하실 수 있게 하겠습니다.</p></section>
 <div class="g"><a href="popup.html">팝업 안내</a><a href="mealkit.html">밀키트 안내</a></div>
+</div>
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
