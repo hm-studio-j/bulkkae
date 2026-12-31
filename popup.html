@@ -84,14 +84,12 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
 .bs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
 .bs::-webkit-scrollbar{display:none}
 .bs img{flex:0 0 100%;width:100%;aspect-ratio:2000/1060;object-fit:cover;scroll-snap-align:start}
-.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.th button{padding:0;border:0;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.55;transition:opacity .2s}
-.th button:hover,.th button[aria-current]{opacity:1}
-.th button[aria-current]:not(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
-.th img{width:100%;aspect-ratio:2000/1060;object-fit:cover}
+.th{display:flex;justify-content:center;margin-top:4px}
+.th button{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.th button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;background:#B9B3A7}
+.th button:hover::after,.th button[aria-current]::after{background:var(--ink)}
 .top h1{font-size:34px}
 .top .day{margin-top:8px;font-size:22px;font-weight:800;color:var(--red);letter-spacing:-.01em}
-.top .lead{margin-top:10px;font-size:16px}
 .top dl{margin-top:20px;font-size:15px}
 .top dl div{display:flex;gap:16px;padding:3px 0}
 .top dt{flex:none;min-width:62px;font-weight:700}
@@ -100,14 +98,12 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
 .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-bottom:14px}
 .hd h2{font-size:22px}
 .menu{margin-top:36px}
-.menu ul{grid-column:1/-1;display:grid;grid-template-columns:subgrid;list-style:none}
+.menu ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;list-style:none}
 .menu img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:10px}
-.menu .kit{background:#fff;object-fit:contain;padding:8px}
 .menu b,.menu span{display:block;font-size:16px;line-height:1.45}
-.menu a:hover b{text-decoration:underline;text-underline-offset:4px}
 /* 오시는 길: 직접 그린 지도(OpenStreetMap 자료). 외부 지도를 불러오지 않아 쿠키가 없음 */
 .way{margin-top:36px;scroll-margin-top:16px}
-.mp{grid-column:1/-1;position:relative;height:520px;border-radius:var(--rd);overflow:hidden;background:#F1EDE4}
+.mp{grid-column:1/-1;position:relative;height:420px;border-radius:var(--rd);overflow:hidden;background:#F1EDE4}
 .mp>svg{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .mp>svg.on{cursor:grabbing}
 .mp .k{transform:scale(var(--k,1))}
@@ -143,18 +139,19 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
 }
 @media (max-width:699px){
   .way{margin-top:26px}
-  .mp{height:360px}
+  .mp{height:300px}
   .mp .zm{right:10px;top:10px}
   .go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .go a,.go button{padding:0 8px}
   main{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:20px;padding-bottom:20px}
   .top h1{font-size:26px}
   .top .day{margin-top:4px;font-size:19px}
-  .top .lead{margin-top:6px;font-size:15px}
   .top dl{margin-top:12px}
   .bt{margin-top:16px}
   .menu{margin-top:26px}
-  .menu ul{row-gap:18px}
+  .menu ul{gap:0 10px}
+  .menu img{aspect-ratio:1;object-fit:contain;background:#fff}
+  .menu b,.menu span{font-size:15px}
   .hd{margin-bottom:12px}
   .hd h2{font-size:20px}
   .menu img{margin-bottom:8px}
@@ -200,7 +197,6 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
   <div>
     <h1>잠실 롯데월드몰 팝업</h1>
     <p class="day">2027년 2월 1일 ~ 2월 28일</p>
-    <p class="lead">떡볶이를 현장에서 바로 조리해 갓 모양 용기에 담아 드립니다.</p>
     <dl>
       <div><dt>운영 시간</dt><dd>10:30 ~ 22:00</dd></div>
       <div><dt>주소</dt><dd>서울 송파구 올림픽로 300 롯데월드몰 지하 1층</dd></div>
@@ -215,10 +211,10 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
       <img src="assets/popup-booth-4.webp" width="2000" height="1085" alt="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안">
     </div>
     <div class="th">
-      <button type="button" aria-current="true"><img src="assets/popup-booth-1.webp" width="2000" height="1052" alt="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안"></button>
-      <button type="button"><img src="assets/popup-booth-2.webp" width="2000" height="1060" alt="떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안"></button>
-      <button type="button"><img src="assets/popup-booth-3.webp" width="2000" height="1070" alt="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안"></button>
-      <button type="button"><img src="assets/popup-booth-4.webp" width="2000" height="1085" alt="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안"></button>
+      <button type="button" aria-current="true" aria-label="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안"></button>
+      <button type="button" aria-label="떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안"></button>
+      <button type="button" aria-label="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안"></button>
+      <button type="button" aria-label="서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안"></button>
     </div>
     <p class="note">팝업 공간 이미지는 디자인 시안입니다.</p>
   </div>
@@ -230,7 +226,7 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
     <div class="zm"><button type="button" data-z="in" aria-label="지도 확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="out" aria-label="지도 축소" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
     <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
   </div>
-  <p class="go"><a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">네이버지도</a><a href="https://map.kakao.com/link/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">카카오맵</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte%20World%20Mall%20Seoul" target="_blank" rel="noopener noreferrer">구글 지도</a><button type="button" data-copy="서울 송파구 올림픽로 300 롯데월드몰 지하 1층">주소 복사</button></p>
+  <p class="go"><a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">네이버지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte%20World%20Mall%20Seoul" target="_blank" rel="noopener noreferrer">구글 지도</a></p>
 </section>
 
 <section class="menu">
@@ -239,11 +235,10 @@ main section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
     <li><img src="assets/menu-cheeseball.webp" width="900" height="675" alt="갓 용기에 담긴 치즈볼 떡볶이"><b>치즈볼</b><span>9,900원</span></li>
     <li><img src="assets/menu-daewang.webp" width="900" height="675" alt="갓 용기에 담긴 대왕치즈 떡볶이"><b>대왕치즈</b><span>11,900원</span></li>
     <li><img src="assets/menu-garae.webp" width="900" height="675" alt="갓 용기에 담긴 가래떡 떡볶이"><b>가래떡</b><span>8,900원</span></li>
-    <li><a href="mealkit.html"><img class="kit" src="assets/mealkit-cut.webp" width="800" height="522" alt="대왕치즈 밀키트"><b>대왕치즈 밀키트</b><span>11,900원</span></a></li>
   </ul>
 </section>
 
-<p class="more"><a href="popup-showcase.html">팝업 둘러보기</a><a href="faq.html">자주 묻는 질문</a><a href="origin.html">원산지·알레르기</a></p>
+<p class="more"><a href="faq.html">자주 묻는 질문</a><a href="origin.html">원산지·알레르기</a></p>
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>
@@ -257,7 +252,7 @@ s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/s.clientWidth);
 }
 </script>
 <script>
-// 지도: 버튼으로 확대, 끌어서 이동. 주소 복사
+// 지도: 버튼으로 확대, 끌어서 이동
 {
 const s=document.querySelector('.mp>svg'),X=-900,Y=-600,W=1840,H=1200,MAX=2.4,b=[...document.querySelectorAll('.mp [data-z]')];
 let p,cx,cy,g=null,lp=0,mv=0;
@@ -280,8 +275,6 @@ s.addEventListener('pointerdown',e=>{g=[e.clientX,e.clientY];s.setPointerCapture
 s.addEventListener('pointermove',e=>{if(!g)return;mv=1;cx-=(e.clientX-g[0])/px();cy-=(e.clientY-g[1])/px();g=[e.clientX,e.clientY];set()});
 ['pointerup','pointercancel'].forEach(n=>s.addEventListener(n,()=>{g=null;s.classList.remove('on')}));
 addEventListener('resize',set);home();document.fonts&&document.fonts.ready.then(tidy);
-const c=document.querySelector('[data-copy]'),o=c.textContent;
-c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent=T('복사했습니다')}catch(_){c.textContent=c.dataset.copy}setTimeout(()=>c.textContent=o,2500)});
 }
 </script>
 <script>
