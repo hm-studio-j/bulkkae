@@ -35,7 +35,7 @@
 @font-face{font-family:"Montserrat";font-weight:900;font-display:swap;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
 :root{--ink:#111;--paper:#F6F3EC;--line:#D9D3C7;--red:#D81E14;--kr:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;--pad:max(20px,8.333vw)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--kr);color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.6}
+body{font-family:var(--kr);color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.45}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2{line-height:1.2;font-weight:800;letter-spacing:-.02em}
@@ -82,10 +82,10 @@ dd,li,td,th,p{text-wrap:pretty}
 main{display:block;width:100%;padding:0}
 .t{padding:64px var(--pad)}
 .t h1{font-size:clamp(30px,3.4vw,52px);margin-bottom:16px}
-.t p{font-size:19px;line-height:1.7;max-width:720px}
+.t p{font-size:19px;line-height:1.45;max-width:720px}
 .w{padding:72px var(--pad);display:grid;grid-template-columns:1fr 2fr;gap:28px 64px;border-top:1px solid var(--line)}
 .w h2{font-size:30px}
-.w p{font-size:17px;line-height:1.7}
+.w p{font-size:17px;line-height:1.45}
 .w p+p{margin-top:10px}
 .w .n{font-size:15px;color:var(--sub);margin-top:16px}
 .w table{width:100%;border-collapse:collapse;border-top:2px solid currentColor;font-size:17px}
@@ -97,19 +97,19 @@ main{display:block;width:100%;padding:0}
 .w .c b{display:block;font-size:20px;font-weight:800}
 .w .c span{display:block;font-size:18px;font-weight:700}
 .w ol{list-style:none;border-top:2px solid currentColor}
-.w ol li{padding:20px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.65}
+.w ol li{padding:20px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
 .w ol b{display:block;font-size:20px;font-weight:800}
 .w dl{border-top:2px solid currentColor}
 .w dl div{padding:20px 0;border-bottom:1px solid var(--line)}
 .w dt{font-size:19px;font-weight:800;margin-bottom:6px}
-.w dd{font-size:17px;line-height:1.65}
+.w dd{font-size:17px;line-height:1.45}
 .g{padding:0 var(--pad) 88px;display:flex;flex-wrap:wrap;gap:12px}
 .g a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:2px solid var(--fg);border-radius:var(--rb);font-weight:700}
 .g a:first-child{background:var(--fg);color:#fff}
 @media (max-width:900px){
   .t{padding:40px 20px 36px}
   .t h1{margin-bottom:12px}
-  .t p{font-size:16px;line-height:1.65}
+  .t p{font-size:16px;line-height:1.45}
   .w{grid-template-columns:1fr;gap:18px;padding:44px 20px}
   .w h2{font-size:24px}
   .w p,.w table,.w dd,.w ol li{font-size:16px}
@@ -148,39 +148,39 @@ main{display:block;width:100%;padding:0}
 @media (max-width:340px){.gnb .logo img{width:84px}}
 /* 휴대폰 글 정리(모든 페이지 공통): 행간은 좁게, 마지막 줄에 한 단어만 남지 않게 */
 @media (max-width:900px){
-  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.5!important;text-wrap:balance!important}
+  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.45!important;text-wrap:balance!important}
   h1,h2,h3,h4{text-wrap:balance!important}
   .s-hero .copy p{line-height:1.25!important}
   .agree div,.s-start .path div:first-child p{text-wrap:pretty!important}
-  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer p,.s-ask .info p{line-height:1.45!important;text-wrap:wrap!important}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
 /* 왼쪽 그림판 + 오른쪽 내용. 화면 하나에 들어오게 짬 */
 main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;padding:0;align-content:stretch}
-.side{position:sticky;top:72px;align-self:start;height:calc(100vh - 72px);min-height:560px;overflow:hidden;padding:56px 40px 0 var(--pad);display:flex;flex-direction:column}
+.side{position:relative;min-height:calc(100vh - 121px);overflow:hidden;padding:56px 40px 0 var(--pad);display:flex;flex-direction:column}
 .side h1{font-size:clamp(38px,3.9vw,60px);line-height:1.12;margin:0}
-.side p{margin-top:16px;font-size:17px;line-height:1.55;max-width:360px}
-.body{padding:52px var(--pad) 56px 64px;align-self:center;width:100%}
+.side p{margin-top:16px;font-size:17px;line-height:1.45;max-width:360px}
+.body{padding:24px var(--pad) 24px 64px;align-self:center;width:100%}
 .side{background:var(--ink);color:#fff;padding-bottom:48px;justify-content:flex-end}
 .side img{width:min(62%,300px);margin:auto;filter:brightness(0) invert(1)}
 .side div{position:relative;z-index:1}
 .side p{color:#EDE8DE}
-.in+.in{margin-top:36px}
-.in h2{font-size:26px;margin-bottom:12px}
-.in p{font-size:16.5px;line-height:1.6;color:#444}
+.in+.in{margin-top:22px}
+.in h2{font-size:24px;margin-bottom:8px}
+.in p{font-size:16.5px;line-height:1.45;color:#444}
 .in p+p{margin-top:2px}
-.in .n{font-size:14.5px;color:var(--sub);margin-top:12px}
+.in .n{font-size:14.5px;color:var(--sub);margin-top:8px}
 .in table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;font-size:17px}
-.in th,.in td{text-align:left;padding:11px 22px;line-height:1.45}
-.in thead th{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:9px 22px}
+.in th,.in td{text-align:left;padding:7px 22px;line-height:1.45}
+.in thead th{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:7px 22px}
 .in tbody th{width:34%;font-weight:700}
 .in tbody tr:nth-child(even)>*{background:#FBF9F4}
-.g{padding:30px 0 0;gap:10px}
+.g{padding:18px 0 0;gap:10px}
 .g a{min-height:46px;padding:0 22px;border-width:1.5px;font-size:16px}
 @media (max-width:900px){
   main{display:block}
-  .side{position:relative;top:0;height:auto;min-height:250px;padding:28px 20px 24px}
+  .side{min-height:250px;padding:28px 20px 24px}
   .side img{width:120px;margin:0 auto 20px}
   .side h1{font-size:30px}.side p{font-size:15.5px;margin-top:8px}
   .body{padding:28px 20px 40px}
@@ -188,6 +188,31 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;pa
   .in th,.in td{padding:10px 16px}.in thead th{padding:8px 16px}
   .g{padding:24px 0 0}.g a{flex:1 1 0}
 }
+.in .n{text-wrap:balance}
+/* PC: 왼쪽 로고와 제목은 같은 왼쪽 선. 로고 위끝과 설명 아래끝은 오른쪽 내용의 위아래 끝과 같음. 표 글자는 제목과 같은 선에서 시작 */
+.in table{background:none;border-radius:0;overflow:visible;border-top:2px solid var(--ink)}
+.in thead th{background:none;color:var(--sub)}
+.in th,.in td,.in thead th{padding-left:0;border-bottom:1px solid var(--line)}
+.in tbody tr:nth-child(even)>*{background:none}
+@media (min-width:901px){
+  main{min-height:calc(100vh - 121px);align-content:center;background:linear-gradient(90deg,var(--ink) 40%,transparent 40%);padding:28px 0}
+  .side{min-height:0;padding:0 40px 0 var(--pad);justify-content:space-between}
+  .side img{width:min(60%,280px);margin:0}
+  .side h1{margin-left:-.04em;font-size:clamp(30px,3.4vw,60px)}
+  .side img{margin-left:-7.5px}
+  .body{padding-top:0;padding-bottom:0}
+  .in h2{line-height:1}
+}
+@media (max-width:900px){.side img{margin:0 0 20px -3px}.in th,.in td,.in thead th{padding-left:0}}
+/* 페이지를 옮길 때 앞 화면은 옅어지고 새 화면이 떠오름 */
+@view-transition{navigation:auto}
+@keyframes vo{to{opacity:0}}
+@keyframes vi{from{opacity:0;transform:translateY(28px)}}
+::view-transition-old(root){animation:vo .25s ease-out both}
+::view-transition-new(root){animation:vi .55s cubic-bezier(.16,1,.3,1) .08s both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+html.sw::view-transition-old(root){display:none}html.sw::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"원산지·알레르기 안내","item":"https://bulkkae.com/origin.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -204,18 +229,21 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:0;pa
 </header>
 
 <main>
-<div class="side"><img src="assets/logo-brush.svg" alt=""><div><h1>원산지·알레르기 안내</h1><p>원재료를 확인하고 있습니다. 확정된 내용은 팝업 오픈 전에 이 페이지에서 안내해 드리겠습니다.</p></div></div>
+<div class="side"><img src="assets/logo-brush.svg" alt=""><div><h1>원산지·알레르기 안내</h1><p>확인된 재료부터 안내해 드립니다. 나머지는 팝업 오픈 전에 이 페이지에 추가하겠습니다.</p></div></div>
 <div class="body">
 <section class="in"><h2>알레르기</h2><table><thead><tr><th>메뉴</th><th>지금 확인된 성분</th></tr></thead><tbody>
       <tr><th>치즈볼</th><td>우유(치즈)</td></tr>
       <tr><th>대왕치즈</th><td>우유(치즈)</td></tr>
       <tr><th>가래떡</th><td>확인 중</td></tr>
       <tr><th>소스 2종</th><td>확인 중</td></tr>
-      <tr><th>냉동 떡볶이</th><td>우유(치즈), 나머지는 확인 중</td></tr>
+      <tr><th>대왕치즈 떡볶이 (포장 제품)</th><td>우유(치즈), 나머지는 확인 중</td></tr>
     </tbody></table><p class="n">현재까지 확인된 내용이며, 표에 없는 성분이 들어갈 수 있습니다. 알레르기가 있으시면 주문하시기 전에 직원에게 꼭 말씀해 주세요.</p></section>
-<section class="in"><h2>원산지</h2><p>떡과 치즈, 고춧가루 등 주요 재료의 원산지는 확정되는 대로 메뉴별로 안내해 드리겠습니다.</p>
-    <p>팝업에서는 메뉴판, 냉동 떡볶이는 제품 포장에서도 확인하실 수 있도록 준비하겠습니다.</p></section>
-<div class="g"><a href="popup.html">팝업 안내</a><a href="mealkit.html">냉동 떡볶이 안내</a></div>
+<section class="in"><h2>원산지</h2><table><tbody>
+      <tr><th>떡(쌀)</th><td>국내산</td></tr>
+      <tr><th>고춧가루</th><td>국내산</td></tr>
+      <tr><th>치즈</th><td>확인 중</td></tr>
+    </tbody></table><p class="n">팝업에서는 메뉴판, 포장 제품은 제품 포장에서도 확인하실 수 있도록 준비하겠습니다.</p></section>
+<div class="g"><a href="popup.html">팝업 안내</a><a href="https://bulkkae.co.kr/#bkPrd" target="_blank" rel="noopener noreferrer">떡볶이 구매</a></div>
 </div>
 </main>
 

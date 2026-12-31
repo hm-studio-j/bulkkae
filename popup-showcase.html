@@ -7,6 +7,7 @@
 <title>불깨 팝업 | 잠실 롯데월드몰</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
 @font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2')}
 @font-face{font-family:Paperlogy;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2) format('woff2')}
@@ -56,7 +57,7 @@ svg{display:block}
 .nav-i i{width:26px;height:26px;border-radius:7px;background-size:cover;margin-right:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .nav-i em{margin-left:auto;padding-right:8px;font-style:normal;font-size:11px;color:var(--soft)}
 .nav-i:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
-.nav-i.on{background:var(--card)}
+.nav-i.on{background:var(--card)}.nav-i.ext{text-decoration:none}
 .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .sub.open{grid-template-rows:1fr}
 .sub>div{overflow:hidden;position:relative;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .4s}
@@ -750,17 +751,23 @@ h1,h2,.sum,.sp p,.sc p{letter-spacing:-.02em}
 /* 메뉴를 바꿔도 카드 높이가 그대로 */
 @container pg (max-width:900px){#order .ln{min-height:44px}.bill{min-height:350px!important}}
 
+/* 서체: 큰 글자(제목)는 페이퍼로지, 작은 글자(본문)는 프리텐다드 */
+:root{--ft:Paperlogy,"Malgun Gothic",system-ui,sans-serif;--fb:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif}
+body,.fc.mt b,.fc.mt span,.sc p.pt,.panel h3{font-family:var(--fb)}
+h1,h2,h3,.sum,.tilt .w,.sp p,.sc p,.fc.kr,.swc>b,.so>b,.fold b,.total strong,#order .ln b,.pouch.gift>span,#dday strong,#dday p{font-family:var(--ft)}
+/* 브랜드 가이드에서 넘어온 표지는 이미 움직였으니 다시 움직이지 않음 */
+.still .hero .l,.still .hero .imp .art{animation:none!important}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <aside class="side" id="side">
-    <div class="brand"><span class="ic"><span class="art a-flame"></span></span><div><b>불깨</b><span>Jamsil Pop-up</span></div>
+    <div class="brand"><span class="ic"><span class="art a-flame"></span></span><div><b>불깨</b><span>Brand Guide</span></div>
       <button class="icon-btn" id="collapse" aria-label="메뉴 접기" title="메뉴 접기  ["><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="12" height="10" rx="2"/><path d="M6 2.5v10"/></svg></button></div>
     <label class="search"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.6" cy="5.6" r="4"/><path d="m8.6 8.6 3 3"/></svg><input id="q" placeholder="Search" aria-label="메뉴에서 찾기" autocomplete="off"><span>/</span></label>
     <nav class="nav" id="nav"></nav>
     <div class="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
-    <div class="foot-links"><a class="now" href="showcase.html">Brand Guide</a><a href="index.html">Home</a><a href="faq.html">FAQ</a></div>
+    <div class="foot-links"><a class="now" href="brand.html">About</a><a href="index.html">Home</a><a href="faq.html">FAQ</a></div>
   </aside>
   <main class="stage" id="stage">
     <div class="bar hide" id="bar">
@@ -927,9 +934,9 @@ const CH=[
   {n:'Menu',q:'메뉴 떡볶이 치즈볼 대왕치즈 가래떡',k:'sauce',id:'menu',s:[['pick','Tteokbokki']]},
 ];
 const PAGES=[
-()=>cover(['Jamsil','Pop-up'],['Lotte World Mall B1F','2027. 2. 1 ~ 2. 28'])
-  +sec('when','Date',['10:30 ~ 22:00. 설날 당일인 2월 7일은 12:00에 오픈 예정입니다.'],`<div class="row when"><div class="card" id="dday" data-host>${cv('fire')}<p></p><strong></strong></div><div class="card cal" role="img" aria-label="2027년 2월 1일 월요일부터 28일 일요일까지 매일"><b>February 2027</b><div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<i>${d}</i>`).join('')}${Array.from({length:28},(_,i)=>`<span style="--i:${i}">${i+1}</span>`).join('')}</div></div></div>`)
-  +sec('booth','Booth',['이미지는 디자인 시안입니다.'],`<div class="row two bth">${['주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안','떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안','매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안','서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안'].map((a,i)=>`<div class="card"><img src="assets/popup-booth-${i+1}.webp" width="2000" height="1060" alt="${a}" loading="lazy"></div>`).join('')}</div>`)
+()=>cover(['@logo','Jamsil Pop-up'],['Lotte World Mall B1F','2027. 2. 1 ~ 2. 28'])
+  +sec('when','Date',['10:30 ~ 22:00. 설날 당일인 2월 7일은 12:00에 오픈 예정입니다.<br>운영 시간은 롯데월드몰 운영 시간에 맞춰 변경될 수 있습니다.'],`<div class="row when"><div class="card" id="dday" data-host>${cv('fire')}<p></p><strong></strong></div><div class="card cal" role="img" aria-label="2027년 2월 1일 월요일부터 28일 일요일까지 매일"><b>February 2027</b><div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<i>${d}</i>`).join('')}${Array.from({length:28},(_,i)=>`<span style="--i:${i}">${i+1}</span>`).join('')}</div></div></div>`)
+  +sec('booth','Booth',[],`<div class="row two bth">${['주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안','떡을 든 도깨비와 소나무, BULKKAE 로고가 그려진 팝업 매대 시안','매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안','서울의 산과 타워, 소나무, 불깨 로고가 그려진 팝업 매대 시안'].map((a,i)=>`<div class="card"><img src="assets/popup-booth-${i+1}.webp" width="2000" height="1060" alt="${a}" loading="lazy"></div>`).join('')}</div>`)
   +sec('where','Map',[],`<div class="card mapc"><div class="mp">${MAP}<a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div><div class="ad"><div><h3>Lotte World Mall B1F</h3><p>서울 송파구 올림픽로 300 롯데월드몰 지하 1층<br>지하철 2호선, 8호선 잠실역에서 연결됩니다.</p></div><p class="btns"><a class="btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" target="_blank" rel="noopener noreferrer">Naver Map</a><button class="btn line" data-copy="서울 송파구 올림픽로 300 롯데월드몰 지하 1층">Copy Address</button></p></div></div>`),
 ()=>hero(1)+pickSec('Tteokbokki'),
 ];
@@ -1105,16 +1112,29 @@ CH.forEach((c,i)=>{
   const s=el(`<div class="sub" data-i="${i}"><div><span class="rail"></span>${c.s.map(n=>`<button>${n[1]}</button>`).join('')}</div></div>`);
   $$('button',s).forEach((x,k)=>x.onclick=async()=>{if(narrow())toggleSide(true);if(cur!==i)await go(i);$('#'+c.s[k][0],page).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});nav.append(s);
 });
+// 브랜드 가이드(showcase.html)와 잠실 팝업(popup-showcase.html)은 한 가이드로 이어짐. 다른 파일에 있는 장도 같은 메뉴에 넣음
+const EXT=[['Intro','fire','home'],['Logo','ember','logo'],['Graphic','fire','graphic'],['Color','smoke','color'],['Typography','dusk','type']].map(([n,k,h])=>[n,k,'showcase.html#'+h]).map(([n,k,u])=>{const a=el(`<a class="nav-i ext" href="${u}"><i></i><span>${n}</span></a>`);$('i',a).style.backgroundImage=tex(k,64,64,false);return a});
+nav.prepend(...EXT);
+const keep=(k,v)=>{try{if(v===undefined){const x=sessionStorage.getItem(k);if(k==='guide')sessionStorage.removeItem(k);return x}sessionStorage.setItem(k,v)}catch(e){}};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 function bar(){$('#bar').classList.toggle('hide',cur===0&&page.scrollTop<60)}
 function sync(){
-  $$('.nav-i').forEach((b,j)=>{b.classList.toggle('on',j===cur);j===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  $$('.nav-i:not(.ext)').forEach((b,j)=>{b.classList.toggle('on',j===cur);j===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   $$('.sub').forEach(s=>s.classList.toggle('open',+s.dataset.i===cur));
   const b=$('#bar .mid b');b.textContent=CH[cur].n;$('#bar .mid i').style.backgroundImage=tex(CH[cur].k,64,64,false);
   b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap');
-  [['#prev',!cur],['#next',cur===CH.length-1]].forEach(([s,off])=>{$(s).disabled=off;$(s).style.opacity=off?.3:1});
+  [['#prev',false],['#next',cur===CH.length-1]].forEach(([s,off])=>{$(s).disabled=off;$(s).style.opacity=off?.3:1});
+}
+// 첫 장 앞은 브랜드 가이드의 마지막 장(Typography)
+async function leave(){
+  if(busy)return;busy=true;tip.classList.remove('on');
+  if(!RM){const o={duration:520,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'};page.animate([{transform:'none'},{transform:'translateY(100%)'}],o);await wait(540)}
+  keep('guide','end');location.href='showcase.html#type';
 }
 async function go(i,first,end){
-  if(i<0||i>=CH.length)return;
+  if(i<0)return leave();
+  if(i>=CH.length)return;
+  if(!first)document.documentElement.classList.remove('still');
   if(i===cur){page.scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
   if(busy){queued=i;return}
   busy=true;const dir=i>cur?1:-1,old=page;cur=i;tip.classList.remove('on');
@@ -1137,7 +1157,7 @@ async function go(i,first,end){
 /* 장 끝에서 더 스크롤하면 다음 장, 맨 위에서 올리면 이전 장.
    빠르게 내려오던 관성으로 저절로 넘어가지 않게, 끝에 닿은 뒤 새로 굴린 것만 셈 */
 const edge=d=>d>0?page.scrollTop+page.clientHeight>=page.scrollHeight-2:page.scrollTop<=1;
-const turn=d=>{const n=cur+d;if(busy||n<0||n>=CH.length)return false;go(n,false,d<0);return true};
+const turn=d=>{const n=cur+d;if(busy||n>=CH.length)return false;go(n,false,d<0);return true};
 let wLast=0,wSum=0,wDir=0,wAt=0,wArm=false,wLock=false;
 stage.addEventListener('wheel',e=>{
   if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
@@ -1157,9 +1177,11 @@ stage.addEventListener('touchend',e=>{if(tY0===null)return;const m=tY0-e.changed
 const toggleSide=v=>document.body.classList.toggle('collapsed',v);
 $('#collapse').onclick=()=>toggleSide(true);$('#reopen').onclick=()=>toggleSide(false);
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-$$('.theme button').forEach(b=>b.onclick=()=>document.documentElement.dataset.theme=b.dataset.t);
+$$('.theme button').forEach(b=>b.onclick=()=>keep('theme',document.documentElement.dataset.theme=b.dataset.t));
+if(keep('theme'))document.documentElement.dataset.theme=keep('theme');
 $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();
-  $$('.nav-i').forEach((b,i)=>{const hit=!q||[CH[i].n,CH[i].q||'',...CH[i].s.map(s=>s[1])].join(' ').toLowerCase().includes(q),s=$(`.sub[data-i="${i}"]`);b.style.display=s.style.display=hit?'':'none';s.classList.toggle('open',q?hit:i===cur)})};
+  $$('.ext').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none');
+  $$('.nav-i:not(.ext)').forEach((b,i)=>{const hit=!q||[CH[i].n,CH[i].q||'',...CH[i].s.map(s=>s[1])].join(' ').toLowerCase().includes(q),s=$(`.sub[data-i="${i}"]`);b.style.display=s.style.display=hit?'':'none';s.classList.toggle('open',q?hit:i===cur)})};
 addEventListener('keydown',e=>{
   if(e.target.matches('input')){if(e.key==='Escape')e.target.blur();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1167,6 +1189,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='/'){e.preventDefault();toggleSide(false);$('#q').focus()}else if(e.key==='[')toggleSide();
 });
 if(narrow())toggleSide(true);
+if(keep('guide')==='still')document.documentElement.classList.add('still');
 go(Math.max(0,CH.findIndex(c=>'#'+c.id===location.hash)),true);
 </script>
 </body>

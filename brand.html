@@ -32,10 +32,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
-@font-face{font-family:"Montserrat";font-weight:900;font-display:swap;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
 :root{--ink:#111;--paper:#F6F3EC;--line:#D9D3C7;--red:#D81E14;--kr:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;--pad:max(20px,8.333vw)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--kr);color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.6}
+body{font-family:var(--kr);color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.45}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2{line-height:1.2;font-weight:800;letter-spacing:-.02em}
@@ -76,61 +75,9 @@ footer .corp{display:flex;flex-wrap:wrap;gap:2px 14px}footer .corp span{white-sp
 dd,li,td,th,p{text-wrap:pretty}
 /* 브랜드 소개 */
 main{width:100%}
-.b{padding:112px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:center;border-bottom:1px solid var(--line)}
-.b h2{font-size:clamp(27px,3vw,44px);margin-bottom:20px}
-.b p{font-size:18px;color:#444;line-height:1.7}
-.b p+p{margin-top:12px}
-.b .full{grid-column:1/-1}
-.b h2[id]{scroll-margin-top:32px}
-.b.top{background:var(--ink);color:var(--paper);border:0;padding-top:72px;padding-bottom:72px}
-.b.top h1{font-size:clamp(30px,4vw,60px);margin-bottom:24px}
-.b.top p{color:#CFCAC0}
-.b.top .go{margin-top:28px}
-.b.top .go a{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.b.top .art{position:relative;max-width:620px;width:100%;margin:0 auto}
-.b.top .art svg{display:block;width:100%}
-.b.top .art text{font-family:"Montserrat",var(--kr);font-weight:900;fill:var(--red)}
-.b.top .art img{width:56%;margin:-22% auto 0;filter:invert(1);position:relative}
-.pic{border-radius:18px;overflow:hidden}
-.pic img{width:100%}
-.b .sum{color:var(--ink);display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:32px 0;font-weight:800;font-size:clamp(22px,2.4vw,34px)}
-.sum i{font-style:normal;color:#8E897F}
-.sum b{color:var(--red)}
-.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
-.chars li{background:#fff;border:1px solid var(--line);border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:14%}
-.chars img{width:100%;height:100%;object-fit:contain}
-.cols{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;color:#fff;font-weight:800;font-size:20px}
-.cols div{min-height:220px;padding:24px;display:flex;align-items:flex-end}
-.packs{display:grid;grid-template-columns:1.52fr 1fr;gap:16px}
-.packs div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;align-items:center}
-.go{display:flex;flex-wrap:wrap;gap:12px}
-.go a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;font-weight:700}
-.go a:first-child{background:var(--ink);color:var(--paper)}
 @media (max-width:900px){
-  .b{grid-template-columns:1fr;gap:28px;padding:56px 20px}
-  .b.top{padding:48px 20px 40px}
-  .b h2{margin-bottom:12px}
-  .b.top h1{margin-bottom:16px}
-  .b p{font-size:16px;line-height:1.65}
-  .b p br{display:none}
-  .b.top .art{max-width:400px}
-  .chars{gap:8px}
-  .chars li{border-radius:12px;padding:10%}
-  .cols div{min-height:120px;padding:18px;font-size:18px}
-  .packs{grid-template-columns:1fr;gap:12px}
-  .b .sum{padding:22px 0;font-size:22px}
-  .go a{flex:1 1 100%}
   .gnb .logo{padding:12px 0}
   .gnb .ask,.gnb .back{min-height:44px;display:inline-flex;align-items:center}
-}
-/* 휴대폰 간격 정리 */
-@media (max-width:699px){
-  .b{gap:20px;padding:36px 20px}
-  .b.top{padding:36px 20px 32px}
-  .b.top .art{max-width:280px}
-  .b p+p{margin-top:8px}
-  .b .sum{padding:18px 0}
-  .cols div{min-height:92px}
 }
 /* 언어 선택. 휴대폰에서는 메인으로 자리에 놓임(로고가 메인 링크) */
 .lang{display:flex;align-items:center;font-size:14px;letter-spacing:.02em}
@@ -143,54 +90,53 @@ main{width:100%}
 @media (max-width:340px){.gnb .logo img{width:84px}}
 /* 휴대폰 글 정리(모든 페이지 공통): 행간은 좁게, 마지막 줄에 한 단어만 남지 않게 */
 @media (max-width:900px){
-  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.5!important;text-wrap:balance!important}
+  p,li,dt,dd,td,th,label,.agree,.agree div{line-height:1.45!important;text-wrap:balance!important}
   h1,h2,h3,h4{text-wrap:balance!important}
   .s-hero .copy p{line-height:1.25!important}
   .agree div,.s-start .path div:first-child p{text-wrap:pretty!important}
-  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer p,.s-ask .info p{line-height:1.45!important;text-wrap:wrap!important}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
-/* 구역마다 배경과 구도를 다르게. 얇은 줄과 똑같은 여백으로 나누지 않음 */
-.b,.b.top{border:0}
-.b p+p{margin-top:2px}
-.b h2{margin-bottom:12px}
-.name{background:var(--red);color:#fff;grid-template-columns:1fr;gap:20px;padding-top:56px;padding-bottom:52px}
-.name .sum{order:-1;color:#fff;border:0;padding:0;display:flex;align-items:baseline;gap:.28em;font-size:clamp(56px,8.6vw,150px);line-height:1.1;letter-spacing:-.04em;text-align:left}
-.name .sum i{color:rgba(255,255,255,.55);font-weight:500}
-.name .sum b{color:var(--ink)}
-:lang(en) .name .sum,:lang(ja) .name .sum,:lang(zh) .name .sum{font-size:clamp(40px,5.6vw,104px)}
-.name h2{font-size:clamp(24px,2vw,32px);margin-bottom:6px}
-.name div p{color:#fff}
-.cup{padding:0;gap:0;grid-template-columns:1.15fr 1fr}
-.cup .pic{border-radius:0;height:100%}
-.cup .pic img{height:100%;object-fit:cover}
-.cup>div:last-child{padding:48px var(--pad) 48px 64px}
-.who{background:#fff;padding-top:64px;padding-bottom:56px;gap:28px}
-.who .chars{gap:48px;align-items:end}
-.who .chars li{background:none;border:0;border-radius:0;padding:0;aspect-ratio:auto;height:300px}
-.who .chars img{object-position:50% 100%}
-.two{padding:0;gap:0;color:#fff;background:var(--ink)}
-.two>div{padding:72px 56px 72px var(--pad)}
-.two p{color:#CFCAC0}
-.two .pic{padding:0;border-radius:0;height:100%}
-.two .pic img{height:100%;object-fit:cover}
-.pk{padding-top:64px;padding-bottom:64px;gap:20px}
-.packs div{border:0}
+/* 타일 다섯 개. 위 두 칸과 아래 세 칸의 세로선이 맞고, 제목 크기와 화살표 자리가 모두 같음 */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding:24px var(--pad) 24px;height:max(640px,calc(100vh - 122px));max-height:900px}
+.t{position:relative;overflow:hidden;border-radius:28px;background:#fff;padding:28px 30px;min-width:0;min-height:0;display:block}
+.t h2{position:relative;z-index:1;font-size:clamp(20px,1.7vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.ar{position:absolute;z-index:1;right:24px;top:24px;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.ar svg{width:20px}
+.t:hover .ar{background:var(--red);border-color:var(--red);color:#fff}
+.hero{grid-column:span 2;background:var(--ink);color:#fff}
+.hero h1{font-size:clamp(34px,4vw,66px);line-height:1.12;letter-spacing:-.045em}
+.hero img{position:absolute;right:6%;bottom:0;height:88%;width:auto;filter:invert(1)}
+.hero a{position:absolute;left:30px;bottom:30px;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;transition:background .2s,color .2s}
+.hero a:hover{background:var(--red);color:#fff}
+.cup p{position:relative;z-index:1;margin-top:4px;font-size:clamp(14px,1.05vw,17px);font-weight:300;letter-spacing:-.02em}
+.cup img{position:absolute;left:5%;bottom:3%;width:90%;height:70%;object-fit:contain}
+.name{background:var(--red);color:#fff}
+.name img{position:absolute;left:0;right:0;bottom:16%;margin:auto;height:48%;width:auto;filter:brightness(0) invert(1)}
+.booth{color:#fff}
+.booth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.booth::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 55%)}
+.pack img{position:absolute;left:0;right:0;bottom:7%;margin:auto;height:62%;width:auto}
 @media (max-width:900px){
-  .name{padding:32px 20px 30px;gap:14px}
-  .name .sum{font-size:clamp(30px,11vw,64px)!important;gap:.18em;justify-content:flex-start!important;padding:0}
-  :lang(en) .name .sum{font-size:clamp(20px,6.9vw,48px)!important}
-  :lang(ja) .name .sum,:lang(zh) .name .sum{font-size:clamp(22px,7.4vw,48px)!important}
-  .name h2{font-size:21px}
-  .cup{grid-template-columns:1fr;padding:0;gap:0}
-  .cup>div:last-child{padding:24px 20px 32px}
-  .who{padding:32px 20px 28px;gap:16px}
-  .who .chars{gap:14px}.who .chars li{height:112px;padding:0}
-  .two{grid-template-columns:1fr;background:var(--ink);padding:0;gap:0}
-  .two>div{padding:30px 20px}
-  .pk{padding:32px 20px 36px;gap:14px}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px;padding:14px 16px 20px;height:auto;max-height:none}
+  .t{border-radius:20px;padding:18px;grid-column:1/-1}
+  .hero{height:300px}.hero h1{font-size:33px}.hero a{left:18px;bottom:18px}.hero img{height:55%;right:4%}
+  .cup{height:300px}.cup p{font-size:15px}.cup img{height:72%}
+  .name{height:170px}
+  .booth,.pack{grid-column:auto;height:180px}
+  .ar{width:36px;height:36px;right:14px;top:14px}
+  .pack img{height:auto;width:84%}
 }
+/* 페이지를 옮길 때 앞 화면은 옅어지고 새 화면이 떠오름 */
+@view-transition{navigation:auto}
+@keyframes vo{to{opacity:0}}
+@keyframes vi{from{opacity:0;transform:translateY(28px)}}
+::view-transition-old(root){animation:vo .25s ease-out both}
+::view-transition-new(root){animation:vi .55s cubic-bezier(.16,1,.3,1) .08s both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+html.sw::view-transition-old(root){display:none}html.sw::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"불깨","item":"https://bulkkae.com/"},{"@type":"ListItem","position":2,"name":"브랜드 소개","item":"https://bulkkae.com/brand.html"}]}]}</script>
 <script>window.T=s=>s;if(/[?&]lang=(en|ja|zh)\b/.test(location.search))document.write('<script src="lang.js"><\/script>')</script>
@@ -207,67 +153,21 @@ main{width:100%}
 </header>
 
 <main>
-<section class="b top">
-  <div>
-    <h1>매운맛을 깨우는 도깨비</h1>
-    <p>도깨비는 한국 설화 속에서 자유롭고 장난기 많은 존재입니다. <br>불깨는 도깨비처럼 화끈하고 장난기 있는 떡볶이를 만듭니다.</p>
-    <div class="go"><a href="showcase.html">브랜드 가이드 보기</a></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 1240 560"><path id="arc" d="M 30 500 Q 620 40 1210 500" fill="none"/><text font-size="236"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="1150" lengthAdjust="spacingAndGlyphs">BULKKAE</textPath></text></svg>
-    <img src="assets/char-sit.svg" alt="">
-  </div>
-</section>
-
-<section class="b name">
-  <div>
-    <h2>불과 도깨비를 합친 이름</h2>
-    <p>불깨는 ‘불’과 ‘도깨비’를 합친 이름입니다. 영문으로는 BULKKAE라고 씁니다.</p>
-  </div>
-  <p class="sum"><span>불</span><i>+</i><span>도깨비</span><i>=</i><b>불깨</b></p>
-</section>
-
-<section class="b cup">
-  <div class="pic"><img src="assets/brand-cup.webp" width="768" height="504" alt="도깨비와 소나무, 불깨 로고를 그린 검정 갓 용기에 담긴 치즈볼과 대왕치즈 떡볶이" loading="lazy"></div>
-  <div>
-    <h2 id="cup">갓을 닮은 용기</h2>
-    <p>컵에 챙 모양 홀더를 끼우면 전통 갓 모양이 됩니다.</p>
-    <p>챙에는 떡을 든 도깨비와 소나무, 불깨 로고를 그렸습니다.</p>
-  </div>
-</section>
-
-<section class="b who">
-  <div class="full">
-    <h2 id="char">갓 쓴 도깨비 캐릭터</h2>
-    <p>갓을 쓴 도깨비가 용기와 패키지, 홍보물에 함께 나옵니다.</p>
-  </div>
-  <ul class="chars full">
-    <li><img src="assets/char-sit.svg" alt="앉아 있는 불깨 도깨비" loading="lazy"></li>
-    <li><img src="assets/char-cheese.svg" alt="떡을 든 불깨 도깨비" loading="lazy"></li>
-    <li><img src="assets/char-run.svg" alt="달리는 불깨 도깨비" loading="lazy"></li>
-  </ul>
-</section>
-
-<section class="b two">
-  <div>
-    <h2>블랙과 레드</h2>
-    <p>캐릭터와 용기, 매장 그래픽까지 블랙과 레드 두 가지 색으로 맞춥니다.</p>
-  </div>
-  <div class="pic"><img src="assets/popup-booth-3.webp" width="2000" height="1070" alt="매운맛을 깨우는 도깨비가 산다 문구와 도깨비가 그려진 팝업 매대 시안" loading="lazy"></div>
-</section>
-
-<section class="b pk">
-  <div class="full">
-    <h2 id="pack">패키지</h2>
-    <p>갓 쓴 도깨비와 불깨 붓글씨 로고를 은색 파우치와 쇼핑백에 담았습니다.</p>
-  </div>
-  <div class="packs full">
-    <div><img src="assets/promo/pack-bag.jpg" width="1600" height="694" alt="떡을 든 도깨비와 소나무 그래픽을 입힌 은색 불깨 쇼핑백 앞뒤 시안" loading="lazy"></div>
-    <div><img src="assets/promo/pack-pouch.jpg" width="1400" height="913" alt="대왕치즈 냉동 떡볶이 보통맛과 강렬한맛 파우치 시안" loading="lazy"></div>
-  </div>
-  <p class="full" style="font-size:14px;color:#777">패키지 이미지는 디자인 시안입니다.</p>
-  <div class="go full"><a href="index.html#menu">메뉴 보기</a><a href="index.html#store">팝업 공간 보기</a></div>
-</section>
+<div class="bento">
+  <section class="t hero" id="char">
+    <h1>매운맛을<br>깨우는 도깨비</h1>
+    <img src="assets/char-sit.svg" alt="갓을 쓰고 앉아 있는 불깨 도깨비">
+    <a href="showcase.html">브랜드 가이드 보기</a>
+  </section>
+  <section class="t cup" id="cup">
+    <h2>갓을 닮은 용기</h2>
+    <p>국내산 쌀, 모짜렐라 99.3%, 국내산 고춧가루</p>
+    <img src="assets/menu-daewang.webp" width="900" height="675" alt="도깨비와 소나무, 불깨 로고를 그린 검정 갓 용기에 담긴 대왕치즈 떡볶이">
+  </section>
+  <section class="t name"><h2>불 + 도깨비</h2><img src="assets/logo-brush.svg" alt="불깨"></section>
+  <a class="t booth" href="index.html#store"><img src="assets/popup-booth-1.webp" width="2000" height="1052" alt="주문하는 곳과 소나무, 장독대가 그려진 불깨 팝업 매대 시안"><h2>잠실 팝업</h2><i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <a class="t pack" id="pack" href="https://bulkkae.co.kr/#bkPrd" target="_blank" rel="noopener noreferrer"><h2>대왕치즈 떡볶이</h2><i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><img src="assets/mealkit-cut.webp" width="800" height="522" alt="대왕치즈 떡볶이 보통맛과 강렬한맛 파우치 시안"></a>
+</div>
 </main>
 
 <footer><p class="corp"><span>케이 로건(Logan)</span> <span>대표자 이성일</span> <span>사업자등록번호 301-37-28983</span> <span>경기도 의정부시 신흥로 265, 5층</span></p><p>© 2026 BULKKAE. All rights reserved.</p></footer>

@@ -12,7 +12,7 @@
 <style>
 :root{--red:#D81E14;--wine:#6E1F22;--ink:#111;--paper:#F6F3EC;--line:#D9D3C7}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);word-break:keep-all;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);word-break:keep-all;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,160px);border-bottom:1px solid var(--line)}
 header img{width:140px;display:block}
@@ -43,7 +43,7 @@ dd,li,td,th,p{text-wrap:pretty}
   h1,h2,h3,h4{text-wrap:balance!important}
   .s-hero .copy p{line-height:1.25!important}
   .agree div,.s-start .path div:first-child p{text-wrap:pretty!important}
-  footer p,.s-ask .info p{line-height:1.6!important;text-wrap:wrap!important}
+  footer p,.s-ask .info p{line-height:1.5!important;text-wrap:wrap!important}
   footer span{white-space:nowrap!important}
   :lang(ja) p,:lang(ja) li,:lang(ja) dd,:lang(ja) td,:lang(ja) .agree div{word-break:auto-phrase}
 }
@@ -52,14 +52,14 @@ html{scroll-behavior:smooth}
 main{max-width:none;margin:0;padding:52px clamp(20px,6vw,160px) 72px;display:grid;grid-template-columns:300px minmax(0,780px);column-gap:72px}
 .head{grid-column:1/-1;margin-bottom:36px}
 .head h1{margin-bottom:12px}
-.intro{border:0;padding:0;max-width:860px;font-size:16.5px;line-height:1.65}
+.intro{border:0;padding:0;max-width:860px;font-size:16.5px;line-height:1.5}
 .toc{position:sticky;top:28px;align-self:start;display:flex;flex-direction:column}
 .toc a{font-size:15px;line-height:1.4;padding:6px 0;color:#6B665C;text-decoration:none}
 .toc a:hover{color:var(--red)}
 section{border:0;padding:0;scroll-margin-top:24px}
 section+section{margin-top:28px}
 h2{font-size:19px;line-height:1.35;margin-bottom:6px}
-.doc p,.doc li,.doc td,.doc th{line-height:1.65}
+.doc p,.doc li,.doc td,.doc th{line-height:1.5}
 .doc table{background:#fff;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
 .doc th,.doc td,.doc tr:first-child th,.doc tr:first-child td{border:0;padding:9px 18px}
 .doc tr:nth-child(even)>*{background:#FBF9F4}
@@ -72,6 +72,15 @@ h2{font-size:19px;line-height:1.35;margin-bottom:6px}
   .doc th,.doc td,.doc tr:first-child th,.doc tr:first-child td{padding:9px 14px}
 }
 @media (max-width:900px){main .doc a{display:inline;padding:0}}
+/* 페이지를 옮길 때 앞 화면은 옅어지고 새 화면이 떠오름 */
+@view-transition{navigation:auto}
+@keyframes vo{to{opacity:0}}
+@keyframes vi{from{opacity:0;transform:translateY(28px)}}
+::view-transition-old(root){animation:vo .25s ease-out both}
+::view-transition-new(root){animation:vi .55s cubic-bezier(.16,1,.3,1) .08s both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+html.sw::view-transition-old(root){display:none}html.sw::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 </head>
 <body>
